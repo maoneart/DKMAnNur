@@ -3,9 +3,15 @@ package id.maoneart.dkmannur.quran
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -35,11 +41,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
@@ -112,6 +120,7 @@ fun QuranScreen(onBackToHome: () -> Unit) {
         currentSurah != null -> {
             SurahDetailView(
                 surah = currentSurah,
+                allSurahs = surahs,
                 initialAyah = scrollToAyah,
                 bookmark = bookmark,
                 arabicFontSize = arabicFontSize,
@@ -122,60 +131,38 @@ fun QuranScreen(onBackToHome: () -> Unit) {
                 onFontSizeChange = { arabicFontSize = it },
                 onToggleLatin = { surahShowLatin = !surahShowLatin },
                 onToggleTranslation = { surahShowTranslation = !surahShowTranslation },
-                onBookmarkAyah = { ayahNum ->
+                onBookmarkAyah = { targetSurah, ayahNum ->
                     QuranRepository.saveBookmark(
                         context,
-                        currentSurah.number,
-                        currentSurah.latinName,
+                        targetSurah.number,
+                        targetSurah.latinName,
                         ayahNum
                     )
                     QuranRepository.recordSurahHistory(
                         context,
-                        currentSurah.number,
-                        currentSurah.latinName,
-                        currentSurah.arabicName,
+                        targetSurah.number,
+                        targetSurah.latinName,
+                        targetSurah.arabicName,
                         ayahNum
                     )
                     bookmark = QuranRepository.getBookmark(context)
                     surahHistory = QuranRepository.getSurahHistory(context)
                     Toast.makeText(
                         context,
-                        "Ditandai: ${currentSurah.latinName} ayat $ayahNum",
+                        "Ditandai: ${targetSurah.latinName} ayat $ayahNum",
                         Toast.LENGTH_SHORT
                     ).show()
                 },
-                onRecordProgress = { ayahNum ->
+                onRecordProgress = { targetSurah, ayahNum ->
                     QuranRepository.recordSurahHistory(
                         context,
-                        currentSurah.number,
-                        currentSurah.latinName,
-                        currentSurah.arabicName,
+                        targetSurah.number,
+                        targetSurah.latinName,
+                        targetSurah.arabicName,
                         ayahNum
                     )
                     surahHistory = QuranRepository.getSurahHistory(context)
                 },
-                onPrevSurah = if (currentSurah.number > 1) {
-                    {
-                        val prev = surahs.getOrNull(currentSurah.number - 2)
-                        if (prev != null) {
-                            QuranRepository.recordSurahHistory(context, prev.number, prev.latinName, prev.arabicName, 1)
-                            surahHistory = QuranRepository.getSurahHistory(context)
-                        }
-                        selectedSurah = prev
-                        scrollToAyah = null
-                    }
-                } else null,
-                onNextSurah = if (currentSurah.number < surahs.size) {
-                    {
-                        val next = surahs.getOrNull(currentSurah.number)
-                        if (next != null) {
-                            QuranRepository.recordSurahHistory(context, next.number, next.latinName, next.arabicName, 1)
-                            surahHistory = QuranRepository.getSurahHistory(context)
-                        }
-                        selectedSurah = next
-                        scrollToAyah = null
-                    }
-                } else null,
                 onBack = {
                     selectedSurah = null
                     scrollToAyah = null
@@ -889,9 +876,35 @@ private fun QuranIndexView(
     }
 }
 
+data class MushafPageData(
+    val surah: SurahData,
+    val pageInSurah: Int,
+    val totalPagesInSurah: Int,
+    val ayahs: List<AyahData>
+)
+
+private fun buildAllMushafPages(allSurahs: List<SurahData>): List<MushafPageData> {
+    val result = ArrayList<MushafPageData>(700)
+    for (s in allSurahs) {
+        val pages = paginateSurahForMushaf(s)
+        pages.forEachIndexed { idx, ayahs ->
+            result.add(
+                MushafPageData(
+                    surah = s,
+                    pageInSurah = idx + 1,
+                    totalPagesInSurah = pages.size,
+                    ayahs = ayahs
+                )
+            )
+        }
+    }
+    return result
+}
+
 @Composable
 private fun SurahDetailView(
     surah: SurahData,
+    allSurahs: List<SurahData>,
     initialAyah: Int?,
     bookmark: QuranBookmark?,
     arabicFontSize: Float,
@@ -902,10 +915,8 @@ private fun SurahDetailView(
     onFontSizeChange: (Float) -> Unit,
     onToggleLatin: () -> Unit,
     onToggleTranslation: () -> Unit,
-    onBookmarkAyah: (Int) -> Unit,
-    onRecordProgress: (Int) -> Unit,
-    onPrevSurah: (() -> Unit)?,
-    onNextSurah: (() -> Unit)?,
+    onBookmarkAyah: (SurahData, Int) -> Unit,
+    onRecordProgress: (SurahData, Int) -> Unit,
     onBack: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
@@ -913,46 +924,66 @@ private fun SurahDetailView(
     val context = LocalContext.current
     var showJumpDialog by remember { mutableStateOf(false) }
     var highlightedAyah by remember(surah.number) { mutableStateOf(initialAyah) }
-    var tappedAyah by remember { mutableStateOf<AyahData?>(null) }
+    var tappedAyah by remember { mutableStateOf<Pair<SurahData, AyahData>?>(null) }
     var isNightMode by remember { mutableStateOf(false) }
+    var isFocusMode by remember { mutableStateOf(false) }
 
     val isMushafMode = !showLatin && !showTranslation
-    val hasBismillah = surah.number != 1 && surah.number != 9
 
-    // Paginate ayahs into clean Mushaf pages (~540 chars on page 1 with header, ~720 chars on next pages)
-    val mushafPages = remember(surah.number) {
-        paginateSurahForMushaf(surah)
+    val allMushafPages = remember(allSurahs) {
+        buildAllMushafPages(allSurahs)
     }
 
-    val initialPageIndex = remember(surah.number, initialAyah, mushafPages) {
-        if (initialAyah != null && initialAyah > 0) {
-            mushafPages.indexOfFirst { page -> page.any { it.number == initialAyah } }
-                .coerceAtLeast(0)
-        } else 0
+    val initialGlobalPage = remember(surah.number, initialAyah, allMushafPages) {
+        val idx = if (initialAyah != null && initialAyah > 0) {
+            allMushafPages.indexOfFirst { p ->
+                p.surah.number == surah.number && p.ayahs.any { it.number == initialAyah }
+            }
+        } else {
+            allMushafPages.indexOfFirst { p -> p.surah.number == surah.number }
+        }
+        idx.coerceAtLeast(0)
     }
 
     val pagerState = rememberPagerState(
-        initialPage = initialPageIndex,
-        pageCount = { mushafPages.size.coerceAtLeast(1) }
+        initialPage = initialGlobalPage,
+        pageCount = { allMushafPages.size.coerceAtLeast(1) }
     )
+
+    val currentPageData = allMushafPages.getOrNull(pagerState.currentPage)
+    val activeSurah = if (isMushafMode && currentPageData != null) currentPageData.surah else surah
+
     val listState = rememberLazyListState()
-    val cardOffset = if (hasBismillah) 1 else 0
+    val hasBismillahCard = activeSurah.number != 1 && activeSurah.number != 9
+    val cardOffset = if (hasBismillahCard) 1 else 0
+
+    // Auto-record reading history when swiping to a new surah
+    LaunchedEffect(activeSurah.number) {
+        val firstAyahOnPage = currentPageData?.ayahs?.firstOrNull()?.number ?: 1
+        onRecordProgress(activeSurah, firstAyahOnPage)
+    }
 
     LaunchedEffect(surah.number, initialAyah, isMushafMode) {
         highlightedAyah = initialAyah
         if (initialAyah != null && initialAyah > 0) {
             if (isMushafMode) {
-                val targetPage = mushafPages.indexOfFirst { p -> p.any { it.number == initialAyah } }
-                    .coerceAtLeast(0)
+                val targetPage = allMushafPages.indexOfFirst { p ->
+                    p.surah.number == surah.number && p.ayahs.any { it.number == initialAyah }
+                }.coerceAtLeast(0)
                 pagerState.scrollToPage(targetPage)
             } else {
                 val idx = (initialAyah - 1).coerceIn(0, (surah.ayahs.size - 1).coerceAtLeast(0))
                 listState.scrollToItem(idx + cardOffset)
             }
         } else {
-            if (isMushafMode) pagerState.scrollToPage(0) else listState.scrollToItem(0)
+            if (isMushafMode) pagerState.scrollToPage(initialGlobalPage) else listState.scrollToItem(0)
         }
     }
+
+    val zoomedFontSize by animateFloatAsState(
+        targetValue = if (isFocusMode) arabicFontSize + 5f else arabicFontSize,
+        label = "focusZoom"
+    )
 
     val pageBgColor = if (isNightMode) Color(0xFF131B18) else Color.White
     val pageTextColor = if (isNightMode) Color(0xFFEAF2EE) else Color(0xFF141A17)
@@ -964,157 +995,174 @@ private fun SurahDetailView(
             .background(pageBgColor)
             .navigationBarsPadding()
     ) {
-        // NU-style Emerald Top Bar
-        Surface(
-            color = Color(0xFF0B856A),
-            shadowElevation = 4.dp
+        // NU-style Emerald Top Bar (hidden in Focus/Zoom mode)
+        AnimatedVisibility(
+            visible = !isFocusMode,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically()
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .statusBarsPadding()
+            Surface(
+                color = Color(0xFF0B856A),
+                shadowElevation = 4.dp
             ) {
-                Row(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 8.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                        .statusBarsPadding()
                 ) {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Kembali",
-                            tint = Color.White
-                        )
-                    }
-
-                    // Surah & Page Dropdown Pill
-                    Surface(
-                        onClick = { showJumpDialog = true },
-                        shape = RoundedCornerShape(10.dp),
-                        color = Color.White.copy(alpha = 0.14f),
+                    Row(
                         modifier = Modifier
-                            .weight(1f)
-                            .border(
-                                1.dp,
-                                Color.White.copy(alpha = 0.35f),
-                                RoundedCornerShape(10.dp)
-                            )
+                            .fillMaxWidth()
+                            .padding(horizontal = 8.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = if (isMushafMode) {
-                                        "Halaman ${pagerState.currentPage + 1}/${mushafPages.size}"
-                                    } else {
-                                        "${surah.ayahCount} Ayat"
-                                    },
-                                    fontSize = 10.5.sp,
-                                    color = Color.White.copy(alpha = 0.85f)
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = "Kembali",
+                                tint = Color.White
+                            )
+                        }
+
+                        // Surah & Page Dropdown Pill
+                        Surface(
+                            onClick = { showJumpDialog = true },
+                            shape = RoundedCornerShape(10.dp),
+                            color = Color.White.copy(alpha = 0.14f),
+                            modifier = Modifier
+                                .weight(1f)
+                                .border(
+                                    1.dp,
+                                    Color.White.copy(alpha = 0.35f),
+                                    RoundedCornerShape(10.dp)
                                 )
-                                Text(
-                                    text = surah.latinName,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color.White,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = if (isMushafMode && currentPageData != null) {
+                                            "Hal ${currentPageData.pageInSurah}/${currentPageData.totalPagesInSurah} • Surat ${activeSurah.number}"
+                                        } else {
+                                            "${activeSurah.ayahCount} Ayat"
+                                        },
+                                        fontSize = 10.5.sp,
+                                        color = Color.White.copy(alpha = 0.85f)
+                                    )
+                                    Text(
+                                        text = activeSurah.latinName,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                                Icon(
+                                    imageVector = Icons.Rounded.KeyboardArrowDown,
+                                    contentDescription = "Pindah Ayat",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
+                        }
+
+                        Spacer(modifier = Modifier.width(4.dp))
+
+                        // aA Settings Button
+                        IconButton(onClick = onToggleSettings) {
+                            Text(
+                                text = "aA",
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (showSettingsPanel) GoldAccent else Color.White
+                            )
+                        }
+
+                        // Pindah Ayat Button
+                        IconButton(onClick = { showJumpDialog = true }) {
                             Icon(
-                                imageVector = Icons.Rounded.KeyboardArrowDown,
+                                imageVector = Icons.Rounded.FormatListBulleted,
                                 contentDescription = "Pindah Ayat",
-                                tint = Color.White,
-                                modifier = Modifier.size(18.dp)
+                                tint = Color.White
+                            )
+                        }
+
+                        // Night Mode Toggle
+                        IconButton(onClick = { isNightMode = !isNightMode }) {
+                            Icon(
+                                imageVector = if (isNightMode) Icons.Rounded.LightMode else Icons.Rounded.Bedtime,
+                                contentDescription = "Mode Malam",
+                                tint = Color.White
                             )
                         }
                     }
 
-                    Spacer(modifier = Modifier.width(4.dp))
-
-                    // aA Settings Button
-                    IconButton(onClick = onToggleSettings) {
-                        Text(
-                            text = "aA",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = if (showSettingsPanel) GoldAccent else Color.White
-                        )
-                    }
-
-                    // Pindah Ayat Button
-                    IconButton(onClick = { showJumpDialog = true }) {
-                        Icon(
-                            imageVector = Icons.Rounded.FormatListBulleted,
-                            contentDescription = "Pindah Ayat",
-                            tint = Color.White
-                        )
-                    }
-
-                    // Night Mode Toggle
-                    IconButton(onClick = { isNightMode = !isNightMode }) {
-                        Icon(
-                            imageVector = if (isNightMode) Icons.Rounded.LightMode else Icons.Rounded.Bedtime,
-                            contentDescription = "Mode Malam",
-                            tint = Color.White
-                        )
-                    }
+                    // Settings Panel
+                    ReadingSettingsPanel(
+                        visible = showSettingsPanel,
+                        arabicFontSize = arabicFontSize,
+                        showLatin = showLatin,
+                        showTranslation = showTranslation,
+                        onFontSizeChange = onFontSizeChange,
+                        onToggleLatin = onToggleLatin,
+                        onToggleTranslation = onToggleTranslation
+                    )
                 }
-
-                // Settings Panel
-                ReadingSettingsPanel(
-                    visible = showSettingsPanel,
-                    arabicFontSize = arabicFontSize,
-                    showLatin = showLatin,
-                    showTranslation = showTranslation,
-                    onFontSizeChange = onFontSizeChange,
-                    onToggleLatin = onToggleLatin,
-                    onToggleTranslation = onToggleTranslation
-                )
             }
         }
 
         if (isMushafMode) {
-            // RTL HorizontalPager: Swipe from RIGHT to LEFT to turn to next Quran page!
+            // RTL HorizontalPager spanning ALL 114 Surahs seamlessly (no prev/next buttons!)
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
                     .background(pageBgColor)
+                    .then(if (isFocusMode) Modifier.statusBarsPadding() else Modifier)
             ) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     HorizontalPager(
                         state = pagerState,
                         modifier = Modifier.fillMaxSize()
-                    ) { pageIndex ->
-                        val pageAyahs = mushafPages.getOrElse(pageIndex) { emptyList() }
+                    ) { globalIndex ->
+                        val pageData = allMushafPages.getOrNull(globalIndex) ?: return@HorizontalPager
+                        val pageSurah = pageData.surah
+                        val pageAyahs = pageData.ayahs
+                        val showBismillah = pageData.pageInSurah == 1 && pageSurah.number != 1 && pageSurah.number != 9
                         val bookmarkedInSurah =
-                            if (bookmark?.surahNumber == surah.number) bookmark.ayahNumber else null
+                            if (bookmark?.surahNumber == pageSurah.number) bookmark.ayahNumber else null
 
                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                             Column(
                                 modifier = Modifier
                                     .fillMaxSize()
+                                    .clickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = null
+                                    ) { isFocusMode = !isFocusMode }
                                     .verticalScroll(rememberScrollState())
-                                    .padding(horizontal = 18.dp, vertical = 14.dp),
+                                    .padding(
+                                        horizontal = if (isFocusMode) 14.dp else 18.dp,
+                                        vertical = if (isFocusMode) 18.dp else 14.dp
+                                    ),
                                 horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = if (surah.number == 1 || (mushafPages.size == 1 && pageAyahs.size <= 7)) {
+                                verticalArrangement = if (pageSurah.number == 1 || (pageData.totalPagesInSurah == 1 && pageAyahs.size <= 7)) {
                                     Arrangement.Center
                                 } else {
                                     Arrangement.Top
                                 }
                             ) {
-                                if (pageIndex == 0) {
-                                    MushafSurahHeaderCard(surah = surah, isNightMode = isNightMode)
+                                if (pageData.pageInSurah == 1) {
+                                    MushafSurahHeaderCard(surah = pageSurah, isNightMode = isNightMode)
                                     Spacer(modifier = Modifier.height(14.dp))
-                                    if (hasBismillah) {
+                                    if (showBismillah) {
                                         Text(
                                             text = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
-                                            fontSize = (arabicFontSize * 0.92f).sp,
+                                            fontSize = (zoomedFontSize * 0.92f).sp,
                                             fontWeight = FontWeight.Bold,
                                             color = pageTextColor,
                                             textAlign = TextAlign.Center,
@@ -1127,148 +1175,65 @@ private fun SurahDetailView(
 
                                 MushafPageFlowText(
                                     ayahs = pageAyahs,
-                                    arabicFontSize = arabicFontSize,
+                                    arabicFontSize = zoomedFontSize,
                                     textColor = pageTextColor,
                                     markerColor = ayahMarkerColor,
-                                    highlightedAyah = highlightedAyah,
+                                    highlightedAyah = if (activeSurah.number == pageSurah.number) highlightedAyah else null,
                                     bookmarkedAyah = bookmarkedInSurah,
-                                    centerAlign = surah.number == 1,
-                                    onAyahTap = { ayah -> tappedAyah = ayah }
+                                    centerAlign = pageSurah.number == 1,
+                                    onSingleTap = { isFocusMode = !isFocusMode },
+                                    onAyahLongPress = { ayah -> tappedAyah = pageSurah to ayah }
                                 )
 
                                 Spacer(modifier = Modifier.height(16.dp))
 
                                 Text(
-                                    text = "${pageIndex + 1}",
+                                    text = "${globalIndex + 1}",
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = if (isNightMode) Color(0xFF9CA3AF) else TextSecondary
                                 )
-
-                                // On last page, show Prev/Next Surah navigation buttons
-                                if (pageIndex == mushafPages.lastIndex) {
-                                    Spacer(modifier = Modifier.height(14.dp))
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                    ) {
-                                        if (onPrevSurah != null) {
-                                            OutlinedButton(
-                                                onClick = onPrevSurah,
-                                                shape = RoundedCornerShape(14.dp),
-                                                modifier = Modifier
-                                                    .weight(1f)
-                                                    .height(44.dp)
-                                            ) {
-                                                Text(
-                                                    text = "← Surat Sebelumnya",
-                                                    fontSize = 12.sp,
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    color = EmeraldDeep
-                                                )
-                                            }
-                                        }
-                                        if (onNextSurah != null) {
-                                            Button(
-                                                onClick = onNextSurah,
-                                                shape = RoundedCornerShape(14.dp),
-                                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0B856A)),
-                                                modifier = Modifier
-                                                    .weight(1f)
-                                                    .height(44.dp)
-                                            ) {
-                                                Text(
-                                                    text = "Surat Berikutnya →",
-                                                    fontSize = 12.sp,
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    color = Color.White
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
                             }
                         }
                     }
                 }
             }
 
-            // Subtle bottom bar showing swipe hint & active range
-            Surface(
-                color = if (isNightMode) Color(0xFF1A2420) else Color(0xFFF6FBF8),
-                shadowElevation = 6.dp
+            // Subtle bottom bar (hidden in Focus/Zoom mode, no left/right buttons!)
+            AnimatedVisibility(
+                visible = !isFocusMode,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
             ) {
-                val activeAyahs = mushafPages.getOrElse(pagerState.currentPage) { emptyList() }
-                val rangeLabel = if (activeAyahs.isNotEmpty()) {
-                    "Ayat ${activeAyahs.first().number}–${activeAyahs.last().number} / ${surah.ayahCount}"
-                } else {
-                    "${surah.ayahCount} Ayat"
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                Surface(
+                    color = if (isNightMode) Color(0xFF1A2420) else Color(0xFFF6FBF8),
+                    shadowElevation = 6.dp
                 ) {
-                    Column {
-                        Text(
-                            text = "${surah.latinName} • $rangeLabel",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = if (isNightMode) Color.White else TextPrimary
-                        )
-                        Text(
-                            text = if (mushafPages.size > 1) {
-                                "Geser kanan ke kiri untuk halaman berikutnya"
-                            } else {
-                                "Ketuk ayat untuk tandai atau salin"
-                            },
-                            fontSize = 11.sp,
-                            color = if (isNightMode) Color(0xFF9CA3AF) else TextSecondary
-                        )
+                    val activeAyahs = currentPageData?.ayahs ?: emptyList()
+                    val rangeLabel = if (activeAyahs.isNotEmpty()) {
+                        "Ayat ${activeAyahs.first().number}–${activeAyahs.last().number} / ${activeSurah.ayahCount}"
+                    } else {
+                        "${activeSurah.ayahCount} Ayat"
                     }
-
-                    if (mushafPages.size > 1) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Surface(
-                                onClick = {
-                                    if (pagerState.currentPage < mushafPages.lastIndex) {
-                                        scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
-                                    }
-                                },
-                                enabled = pagerState.currentPage < mushafPages.lastIndex,
-                                shape = CircleShape,
-                                color = EmeraldSoft,
-                                modifier = Modifier.size(34.dp)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
-                                        contentDescription = "Halaman Berikutnya",
-                                        tint = EmeraldDeep
-                                    )
-                                }
-                            }
-                            Surface(
-                                onClick = {
-                                    if (pagerState.currentPage > 0) {
-                                        scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
-                                    }
-                                },
-                                enabled = pagerState.currentPage > 0,
-                                shape = CircleShape,
-                                color = EmeraldSoft,
-                                modifier = Modifier.size(34.dp)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                                        contentDescription = "Halaman Sebelumnya",
-                                        tint = EmeraldDeep
-                                    )
-                                }
-                            }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column {
+                            Text(
+                                text = "${activeSurah.latinName} • $rangeLabel",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (isNightMode) Color.White else TextPrimary
+                            )
+                            Text(
+                                text = "Geser kanan untuk surat berikutnya • Ketuk 1x untuk zoom",
+                                fontSize = 11.sp,
+                                color = if (isNightMode) Color(0xFF9CA3AF) else TextSecondary
+                            )
                         }
                     }
                 }
@@ -1284,79 +1249,30 @@ private fun SurahDetailView(
                     .fillMaxWidth()
                     .background(MintBackground)
             ) {
-                if (hasBismillah) {
+                if (hasBismillahCard) {
                     item { BismillahBanner() }
                 }
 
-                items(surah.ayahs, key = { it.number }) { ayah ->
+                items(activeSurah.ayahs, key = { it.number }) { ayah ->
                     val isBookmarked =
-                        bookmark?.surahNumber == surah.number && bookmark.ayahNumber == ayah.number
+                        bookmark?.surahNumber == activeSurah.number && bookmark.ayahNumber == ayah.number
                     AyahCard(
                         badgeText = "Ayat ${ayah.number}",
                         arabic = ayah.arabic,
                         latin = ayah.latin,
                         indonesia = ayah.indonesia,
-                        arabicFontSize = arabicFontSize,
+                        arabicFontSize = zoomedFontSize,
                         showLatin = showLatin,
                         showTranslation = showTranslation,
                         isBookmarked = isBookmarked,
                         onCopy = {
                             val copied =
-                                "${surah.latinName} Ayat ${ayah.number}\n${ayah.arabic}\n\n\"${ayah.indonesia}\""
+                                "${activeSurah.latinName} Ayat ${ayah.number}\n${ayah.arabic}\n\n\"${ayah.indonesia}\""
                             clipboard.setText(AnnotatedString(copied))
                             Toast.makeText(context, "Ayat disalin", Toast.LENGTH_SHORT).show()
                         },
-                        onBookmark = { onBookmarkAyah(ayah.number) }
+                        onBookmark = { onBookmarkAyah(activeSurah, ayah.number) }
                     )
-                }
-
-                item {
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        if (onPrevSurah != null) {
-                            OutlinedButton(
-                                onClick = {
-                                    scope.launch { listState.scrollToItem(0) }
-                                    onPrevSurah()
-                                },
-                                shape = RoundedCornerShape(14.dp),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(46.dp)
-                            ) {
-                                Text(
-                                    text = "← Surat Sebelumnya",
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = EmeraldDeep
-                                )
-                            }
-                        }
-                        if (onNextSurah != null) {
-                            Button(
-                                onClick = {
-                                    scope.launch { listState.scrollToItem(0) }
-                                    onNextSurah()
-                                },
-                                shape = RoundedCornerShape(14.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = EmeraldDeep),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(46.dp)
-                            ) {
-                                Text(
-                                    text = "Surat Berikutnya →",
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = Color.White
-                                )
-                            }
-                        }
-                    }
-                    Spacer(modifier = Modifier.height(12.dp))
                 }
             }
         }
@@ -1364,19 +1280,20 @@ private fun SurahDetailView(
 
     if (showJumpDialog) {
         JumpToAyahDialog(
-            title = "Pindah Ayat (${surah.latinName})",
-            maxAyah = surah.ayahCount,
+            title = "Pindah Ayat (${activeSurah.latinName})",
+            maxAyah = activeSurah.ayahCount,
             onJump = { targetAyah ->
                 showJumpDialog = false
                 highlightedAyah = targetAyah
-                onRecordProgress(targetAyah)
+                onRecordProgress(activeSurah, targetAyah)
                 scope.launch {
                     if (isMushafMode) {
-                        val targetPage = mushafPages.indexOfFirst { p -> p.any { it.number == targetAyah } }
-                            .coerceAtLeast(0)
+                        val targetPage = allMushafPages.indexOfFirst { p ->
+                            p.surah.number == activeSurah.number && p.ayahs.any { it.number == targetAyah }
+                        }.coerceAtLeast(0)
                         pagerState.animateScrollToPage(targetPage)
                     } else {
-                        val idx = (targetAyah - 1).coerceIn(0, (surah.ayahs.size - 1).coerceAtLeast(0))
+                        val idx = (targetAyah - 1).coerceIn(0, (activeSurah.ayahs.size - 1).coerceAtLeast(0))
                         listState.animateScrollToItem(idx + cardOffset)
                     }
                 }
@@ -1387,17 +1304,18 @@ private fun SurahDetailView(
 
     val activeTapped = tappedAyah
     if (activeTapped != null) {
+        val (tSurah, tAyah) = activeTapped
         MushafAyahActionDialog(
-            surahName = surah.latinName,
-            ayah = activeTapped,
+            surahName = tSurah.latinName,
+            ayah = tAyah,
             onBookmark = {
-                onBookmarkAyah(activeTapped.number)
-                highlightedAyah = activeTapped.number
+                onBookmarkAyah(tSurah, tAyah.number)
+                highlightedAyah = tAyah.number
                 tappedAyah = null
             },
             onCopy = {
                 val copied =
-                    "${surah.latinName} Ayat ${activeTapped.number}\n${activeTapped.arabic}\n\n\"${activeTapped.indonesia}\""
+                    "${tSurah.latinName} Ayat ${tAyah.number}\n${tAyah.arabic}\n\n\"${tAyah.indonesia}\""
                 clipboard.setText(AnnotatedString(copied))
                 Toast.makeText(context, "Ayat disalin", Toast.LENGTH_SHORT).show()
                 tappedAyah = null
@@ -2281,7 +2199,8 @@ private fun MushafPageFlowText(
     highlightedAyah: Int?,
     bookmarkedAyah: Int?,
     centerAlign: Boolean,
-    onAyahTap: (AyahData) -> Unit
+    onSingleTap: () -> Unit,
+    onAyahLongPress: (AyahData) -> Unit
 ) {
     val annotatedText = remember(ayahs, arabicFontSize, textColor, markerColor, highlightedAyah, bookmarkedAyah) {
         buildAnnotatedString {
@@ -2315,25 +2234,34 @@ private fun MushafPageFlowText(
         }
     }
 
+    var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
+
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        @Suppress("DEPRECATION")
-        ClickableText(
+        Text(
             text = annotatedText,
             style = TextStyle(
                 fontSize = arabicFontSize.sp,
                 lineHeight = (arabicFontSize * 1.90f).sp,
                 textAlign = if (centerAlign) TextAlign.Center else TextAlign.Justify
             ),
-            modifier = Modifier.fillMaxWidth(),
-            onClick = { offset ->
-                annotatedText.getStringAnnotations(tag = "AYAH", start = offset, end = offset)
-                    .firstOrNull()
-                    ?.let { ann ->
-                        val ayahNum = ann.item.toIntOrNull()
-                        val found = ayahs.find { it.number == ayahNum }
-                        if (found != null) onAyahTap(found)
-                    }
-            }
+            onTextLayout = { layoutResult = it },
+            modifier = Modifier
+                .fillMaxWidth()
+                .pointerInput(ayahs) {
+                    detectTapGestures(
+                        onTap = { onSingleTap() },
+                        onLongPress = { pos ->
+                            val offset = layoutResult?.getOffsetForPosition(pos) ?: return@detectTapGestures
+                            annotatedText.getStringAnnotations(tag = "AYAH", start = offset, end = offset)
+                                .firstOrNull()
+                                ?.let { ann ->
+                                    val ayahNum = ann.item.toIntOrNull()
+                                    val found = ayahs.find { it.number == ayahNum }
+                                    if (found != null) onAyahLongPress(found)
+                                }
+                        }
+                    )
+                }
         )
     }
 }
