@@ -1,8 +1,8 @@
 package id.maoneart.dkmannur.tasbih
 
 import android.content.Context
-import android.media.AudioManager
-import android.media.ToneGenerator
+import android.media.AudioAttributes
+import android.media.SoundPool
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -152,12 +152,16 @@ private fun triggerTasbihVibration(context: Context, isTargetReached: Boolean) {
             context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
         } ?: return
 
-        val duration = if (isTargetReached) 140L else 40L
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val amp = if (isTargetReached) 255 else VibrationEffect.DEFAULT_AMPLITUDE
-            vibrator.vibrate(VibrationEffect.createOneShot(duration, amp))
+            if (isTargetReached) {
+                vibrator.vibrate(
+                    VibrationEffect.createWaveform(longArrayOf(0L, 120L, 60L, 180L), -1)
+                )
+            } else {
+                vibrator.vibrate(VibrationEffect.createOneShot(75L, 255))
+            }
         } else {
-            vibrator.vibrate(duration)
+            vibrator.vibrate(if (isTargetReached) 220L else 75L)
         }
     } catch (_: Exception) {
     }
@@ -177,12 +181,23 @@ fun TasbihScreen(onBackToHome: () -> Unit) {
 
     val pagerState = rememberPagerState(pageCount = { wirids.size.coerceAtLeast(1) })
 
-    val toneGen = remember {
-        runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 90) }.getOrNull()
+    val soundPool = remember {
+        SoundPool.Builder()
+            .setMaxStreams(4)
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+            )
+            .build()
     }
-    DisposableEffect(Unit) {
+    val clickSoundId = remember(soundPool) { soundPool.load(context, R.raw.tasbih_click, 1) }
+    val doneSoundId = remember(soundPool) { soundPool.load(context, R.raw.tasbih_done, 1) }
+
+    DisposableEffect(soundPool) {
         onDispose {
-            runCatching { toneGen?.release() }
+            runCatching { soundPool.release() }
         }
     }
 
@@ -295,11 +310,14 @@ fun TasbihScreen(onBackToHome: () -> Unit) {
                             }
                             if (soundEnabled) {
                                 runCatching {
-                                    if (reachedTarget) {
-                                        toneGen?.startTone(ToneGenerator.TONE_PROP_BEEP2, 160)
-                                    } else {
-                                        toneGen?.startTone(ToneGenerator.TONE_PROP_BEEP, 35)
-                                    }
+                                    soundPool.play(
+                                        if (reachedTarget) doneSoundId else clickSoundId,
+                                        1.0f,
+                                        1.0f,
+                                        1,
+                                        0,
+                                        1.0f
+                                    )
                                 }
                             }
                         }

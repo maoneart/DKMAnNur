@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import id.maoneart.dkmannur.calendar.HijriCalendarScreen
+import id.maoneart.dkmannur.media.MediaShareScreen
 import id.maoneart.dkmannur.menu.AllMenusScreen
 import id.maoneart.dkmannur.menu.DkmMenuItem
 import id.maoneart.dkmannur.menu.MenuCatalog
@@ -19,6 +20,7 @@ import id.maoneart.dkmannur.prayer.PrayerPreferences
 import id.maoneart.dkmannur.prayer.PrayerScheduleScreen
 import id.maoneart.dkmannur.prayer.PrayerTimeCalculator
 import id.maoneart.dkmannur.prayer.QiblaCompassScreen
+import id.maoneart.dkmannur.profile.MasjidProfileScreen
 import java.util.Calendar
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -126,6 +128,8 @@ fun DkmMainScreen() {
     var showAllMenusScreen by remember { mutableStateOf(false) }
     var showQiblaDirect by remember { mutableStateOf(false) }
     var showTasbihScreen by remember { mutableStateOf(false) }
+    var showMediaShareScreen by remember { mutableStateOf(false) }
+    var profileInitialTab by remember { mutableStateOf<Int?>(null) }
     var shortcutIds by remember { mutableStateOf(MenuPreferences.getHomeShortcutIds(context)) }
 
     var prayerLocation by remember { mutableStateOf(PrayerPreferences.getLocation(context)) }
@@ -197,6 +201,18 @@ fun DkmMainScreen() {
                 showAllMenusScreen = false
                 showTasbihScreen = true
             }
+            "media_share" -> {
+                showAllMenusScreen = false
+                showMediaShareScreen = true
+            }
+            "profil_masjid" -> {
+                showAllMenusScreen = false
+                profileInitialTab = 0
+            }
+            "pengurus" -> {
+                showAllMenusScreen = false
+                profileInitialTab = 1
+            }
             "calendar" -> {
                 showAllMenusScreen = false
                 showCalendarScreen = true
@@ -237,6 +253,20 @@ fun DkmMainScreen() {
 
     if (showTasbihScreen) {
         TasbihScreen(onBackToHome = { showTasbihScreen = false })
+        return
+    }
+
+    if (showMediaShareScreen) {
+        MediaShareScreen(onBackToHome = { showMediaShareScreen = false })
+        return
+    }
+
+    val pTab = profileInitialTab
+    if (pTab != null) {
+        MasjidProfileScreen(
+            initialTab = pTab,
+            onBackToHome = { profileInitialTab = null }
+        )
         return
     }
 

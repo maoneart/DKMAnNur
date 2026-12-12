@@ -97,6 +97,15 @@ object MenuCatalog {
             accentColor = Color(0xFF5634E6)
         ),
         DkmMenuItem(
+            id = "media_share",
+            gridLabel = "Media\nShare",
+            fullTitle = "Media Share Dakwah",
+            category = MenuCategory.DAKWAH,
+            icon = Icons.Rounded.Share,
+            bgBrush = Brush.linearGradient(listOf(Color(0xFFF97316), Color(0xFFEA580C))),
+            accentColor = Color(0xFFEA580C)
+        ),
+        DkmMenuItem(
             id = "artikel",
             gridLabel = "Artikel\nIslami",
             fullTitle = "Artikel Islami",
@@ -187,7 +196,7 @@ object MenuCatalog {
         "calendar",
         "profil_masjid",
         "pengurus",
-        "artikel"
+        "media_share"
     )
 
     fun getById(id: String): DkmMenuItem? = allMenus.find { it.id == id }
