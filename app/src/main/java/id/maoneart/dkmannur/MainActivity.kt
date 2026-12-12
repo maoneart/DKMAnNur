@@ -194,7 +194,7 @@ fun DkmMainScreen() {
             modifier = Modifier.fillMaxSize()
         )
 
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
@@ -202,9 +202,9 @@ fun DkmMainScreen() {
             // Scrollable main body
             Column(
                 modifier = Modifier
-                    .weight(1f)
+                    .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(bottom = 18.dp)
+                    .padding(bottom = 106.dp)
             ) {
                 // Top Header
                 DkmHeader(
@@ -310,19 +310,25 @@ fun DkmMainScreen() {
                 Spacer(modifier = Modifier.height(12.dp))
             }
 
-            // Bottom Navigation Bar
-            DkmBottomNavBar(
-                onTabClick = { tabName, icon ->
-                    if (tabName != "Beranda") {
-                        openComingSoon(
-                            "Menu $tabName",
-                            "Halaman $tabName sedang dipersiapkan oleh tim pengembang DKM An-Nur.",
-                            icon,
-                            EmeraldDeep
-                        )
+            // Floating Bottom Navigation Bar
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+            ) {
+                DkmBottomNavBar(
+                    onTabClick = { tabName, icon ->
+                        if (tabName != "Beranda") {
+                            openComingSoon(
+                                "Menu $tabName",
+                                "Halaman $tabName sedang dipersiapkan oleh tim pengembang DKM An-Nur.",
+                                icon,
+                                EmeraldDeep
+                            )
+                        }
                     }
-                }
-            )
+                )
+            }
         }
 
         // Coming Soon Glassmorphic Modal
@@ -930,41 +936,49 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center
     ) {
         Surface(
-            color = Color.White,
-            shadowElevation = 12.dp,
+            shape = RoundedCornerShape(34.dp),
+            color = Color.White.copy(alpha = 0.98f),
+            shadowElevation = 14.dp,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 14.dp)
-                .height(64.dp)
+                .height(62.dp)
+                .border(
+                    width = 1.dp,
+                    color = Color(0xFFE5F1EC),
+                    shape = RoundedCornerShape(34.dp)
+                )
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 10.dp),
+                    .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceAround
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                // Beranda (Active Pill)
-                Row(
+                // Beranda (Active Pill Capsule)
+                Column(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(50))
+                        .clip(RoundedCornerShape(26.dp))
                         .background(EmeraldDeep)
                         .clickable { onTabClick("Beranda", Icons.Rounded.Home) }
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(horizontal = 15.dp, vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Home,
                         contentDescription = "Beranda",
                         tint = Color.White,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(20.dp)
                     )
-                    Spacer(modifier = Modifier.width(5.dp))
+                    Spacer(modifier = Modifier.height(1.dp))
                     Text(
                         text = "Beranda",
-                        fontSize = 12.sp,
+                        fontSize = 10.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
@@ -977,8 +991,8 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
                     onClick = { onTabClick("Kajian", Icons.Rounded.PlayCircle) }
                 )
 
-                // Spacer for Center Elevated Mosque Button
-                Spacer(modifier = Modifier.width(58.dp))
+                // Spacer for Center Floating Mosque Button
+                Spacer(modifier = Modifier.width(66.dp))
 
                 // Kegiatan
                 BottomNavItem(
@@ -996,12 +1010,11 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
             }
         }
 
-        // Elevated Center Mosque Button
+        // Floating Elevated Center Mosque Button
         Box(
             modifier = Modifier
-                .align(Alignment.TopCenter)
-                .size(62.dp)
-                .shadow(8.dp, CircleShape)
+                .size(68.dp)
+                .shadow(12.dp, CircleShape)
                 .clip(CircleShape)
                 .background(Color.White)
                 .padding(4.dp)
@@ -1018,7 +1031,7 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
                 imageVector = Icons.Rounded.Mosque,
                 contentDescription = "Masjid",
                 tint = Color.White,
-                modifier = Modifier.size(30.dp)
+                modifier = Modifier.size(32.dp)
             )
         }
     }
