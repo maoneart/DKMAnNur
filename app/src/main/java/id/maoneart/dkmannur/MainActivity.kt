@@ -1,6 +1,9 @@
 package id.maoneart.dkmannur
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -37,6 +40,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -96,6 +100,7 @@ data class AdBannerItem(
 
 @Composable
 fun DkmMainScreen() {
+    val context = LocalContext.current
     var activeComingSoon by remember { mutableStateOf<ComingSoonFeature?>(null) }
     var showQuranScreen by remember { mutableStateOf(false) }
 
@@ -254,16 +259,32 @@ fun DkmMainScreen() {
                 FeatureMenuGrid(
                     items = menuItems,
                     onItemClick = { item ->
-                        if (item.title.startsWith("Al-Qur'an")) {
-                            showQuranScreen = true
-                        } else {
-                            val cleanTitle = item.title.replace("\n", " ")
-                            openComingSoon(
-                                cleanTitle,
-                                "Layanan $cleanTitle Masjid An-Nur PT. Indonesia Chemi-Con sedang dalam tahap pengembangan.",
-                                item.icon,
-                                item.accentColor
-                            )
+                        when {
+                            item.title.startsWith("Al-Qur'an") -> {
+                                showQuranScreen = true
+                            }
+                            item.title.startsWith("Video") -> {
+                                val ytUrl = "https://youtube.com/@an-nurmediacenter813?si=PyaXKczC6vaLJBWz"
+                                try {
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(ytUrl))
+                                    context.startActivity(intent)
+                                } catch (e: Exception) {
+                                    Toast.makeText(
+                                        context,
+                                        "Tidak dapat membuka YouTube",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            }
+                            else -> {
+                                val cleanTitle = item.title.replace("\n", " ")
+                                openComingSoon(
+                                    cleanTitle,
+                                    "Layanan $cleanTitle Masjid An-Nur PT. Indonesia Chemi-Con sedang dalam tahap pengembangan.",
+                                    item.icon,
+                                    item.accentColor
+                                )
+                            }
                         }
                     }
                 )
