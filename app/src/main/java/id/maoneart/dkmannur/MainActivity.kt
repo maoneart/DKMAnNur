@@ -1309,24 +1309,14 @@ private fun HomePrayerCountdownBar(
                 onClick = onClick
             )
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(
-                text = "${nextPrayer.prayerName} ${nextPrayer.prayerTimeFormatted} ${nextPrayer.timeZoneLabel}",
-                fontSize = 18.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = TextPrimary
-            )
-            Spacer(modifier = Modifier.width(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 imageVector = Icons.Rounded.LocationOn,
                 contentDescription = null,
                 tint = Color(0xFFEF4444),
                 modifier = Modifier.size(13.dp)
             )
-            Spacer(modifier = Modifier.width(2.dp))
+            Spacer(modifier = Modifier.width(3.dp))
             Text(
                 text = locationName,
                 fontSize = 11.5.sp,
@@ -1336,6 +1326,13 @@ private fun HomePrayerCountdownBar(
                 overflow = TextOverflow.Ellipsis
             )
         }
+
+        Text(
+            text = "${nextPrayer.prayerName} ${nextPrayer.prayerTimeFormatted} ${nextPrayer.timeZoneLabel}",
+            fontSize = 18.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = TextPrimary
+        )
 
         Text(
             text = "${nextPrayer.countdownFormatted} menuju ${nextPrayer.prayerName}",

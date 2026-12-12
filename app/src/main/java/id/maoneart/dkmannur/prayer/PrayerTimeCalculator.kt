@@ -127,15 +127,15 @@ object PrayerTimeCalculator {
         maghrib += offset
         isha += offset
 
-        // Ihtiyat Kemenag RI (+2 menit untuk waktu wajib)
-        val subuhHm = toHourMinute(fajr, 2)
-        val imsakHm = toHourMinute(fajr, -8) // 10 menit sebelum Subuh
-        val terbitHm = toHourMinute(sunrise, -1)
+        // Tanpa ihtiyat +2m agar selaras dengan jadwal NU Online (Imsak -10m dari Subuh, Dhuha +25m dari Terbit)
+        val subuhHm = toHourMinute(fajr, 0)
+        val imsakHm = toHourMinute(fajr, -10)
+        val terbitHm = toHourMinute(sunrise, 0)
         val dhuhaHm = toHourMinute(sunrise, 25)
-        val zuhurHm = toHourMinute(dhuhr, 2)
-        val asharHm = toHourMinute(asr, 2)
-        val maghribHm = toHourMinute(maghrib, 2)
-        val isyaHm = toHourMinute(isha, 2)
+        val zuhurHm = toHourMinute(dhuhr, 0)
+        val asharHm = toHourMinute(asr, 0)
+        val maghribHm = toHourMinute(maghrib, 0)
+        val isyaHm = toHourMinute(isha, 0)
 
         val tzLabel = when (tzHours.roundToInt()) {
             7 -> "WIB"
