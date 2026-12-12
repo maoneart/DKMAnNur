@@ -388,17 +388,24 @@ fun TasbihScreen(onBackToHome: () -> Unit) {
                         }
                     }
 
-                    Spacer(modifier = Modifier.weight(1f))
+                    Spacer(modifier = Modifier.weight(0.4f))
 
-                    // Center Circular Tasbih Counter matching Tashbih.jpg
-                    Box(
+                    // Responsive Circular Tasbih Counter matching Tashbih.jpg
+                    BoxWithConstraints(
                         modifier = Modifier
-                            .size(256.dp)
-                            .shadow(10.dp, CircleShape)
-                            .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.96f)),
+                            .fillMaxWidth()
+                            .weight(2.6f),
                         contentAlignment = Alignment.Center
                     ) {
+                        val ringSize = minOf(maxWidth * 0.72f, maxHeight * 0.92f, 256.dp)
+                        Box(
+                            modifier = Modifier
+                                .size(ringSize)
+                                .shadow(10.dp, CircleShape)
+                                .clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.96f)),
+                            contentAlignment = Alignment.Center
+                        ) {
                         Canvas(modifier = Modifier.fillMaxSize().padding(10.dp)) {
                             val strokeW = 10.dp.toPx()
                             val arcSize = Size(size.width - strokeW, size.height - strokeW)
@@ -430,20 +437,21 @@ fun TasbihScreen(onBackToHome: () -> Unit) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
                                 text = "${wirid.count}",
-                                fontSize = 68.sp,
+                                fontSize = 62.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = TextPrimary
                             )
                             Text(
                                 text = "/ ${wirid.target}",
-                                fontSize = 22.sp,
+                                fontSize = 20.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = TextSecondary
                             )
                         }
                     }
+                    }
 
-                    Spacer(modifier = Modifier.weight(1f))
+                    Spacer(modifier = Modifier.weight(0.4f))
 
                     // Pager indicator dots
                     Row(

@@ -156,12 +156,11 @@ fun PrayerScheduleScreen(onBackToHome: () -> Unit) {
             .background(Color.White)
             .navigationBarsPadding()
     ) {
-        Box(modifier = Modifier.fillMaxWidth()) {
-            // Emerald Gradient Header + Mosque Silhouette
+        Column(modifier = Modifier.fillMaxWidth()) {
+            // Dynamic-height Emerald Gradient Header + Mosque Silhouette
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(265.dp)
                     .background(
                         Brush.verticalGradient(
                             listOf(Color(0xFF0E886D), Color(0xFF07614C))
@@ -200,7 +199,7 @@ fun PrayerScheduleScreen(onBackToHome: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .statusBarsPadding()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                        .padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 36.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     // Top Action Bar
@@ -380,7 +379,7 @@ fun PrayerScheduleScreen(onBackToHome: () -> Unit) {
                 }
             }
 
-            // Floating Date Card overlapping header bottom
+            // Floating Date Card cleanly overlapping bottom edge without covering Update / Arah Kiblat
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = Color.White,
@@ -388,7 +387,7 @@ fun PrayerScheduleScreen(onBackToHome: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp)
-                    .padding(top = 232.dp)
+                    .offset(y = (-24).dp)
             ) {
                 Row(
                     modifier = Modifier
@@ -447,8 +446,9 @@ fun PrayerScheduleScreen(onBackToHome: () -> Unit) {
         Column(
             modifier = Modifier
                 .weight(1f)
+                .offset(y = (-12).dp)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 14.dp)
+                .padding(horizontal = 20.dp, vertical = 4.dp)
         ) {
             daySchedule.entries.forEach { entry ->
                 val mode = notifyModes[entry.id] ?: PrayerNotifyMode.OFF

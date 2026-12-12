@@ -707,7 +707,7 @@ private fun FeatureMenuGrid(
                         shadowElevation = 3.dp,
                         modifier = Modifier
                             .weight(1f)
-                            .height(104.dp)
+                            .heightIn(min = 98.dp)
                     ) {
                         Column(
                             modifier = Modifier

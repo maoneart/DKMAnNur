@@ -259,17 +259,24 @@ fun QiblaCompassScreen(
                 color = Color.White
             )
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.weight(0.5f))
 
-            // Compass Dial
-            Box(
+            // Responsive Compass Dial
+            BoxWithConstraints(
                 modifier = Modifier
-                    .size(295.dp)
-                    .shadow(20.dp, CircleShape)
-                    .clip(CircleShape)
-                    .background(Color.White),
+                    .fillMaxWidth()
+                    .weight(3f),
                 contentAlignment = Alignment.Center
             ) {
+                val dialSize = minOf(maxWidth * 0.80f, maxHeight * 0.90f, 295.dp)
+                Box(
+                    modifier = Modifier
+                        .size(dialSize)
+                        .shadow(20.dp, CircleShape)
+                        .clip(CircleShape)
+                        .background(Color.White),
+                    contentAlignment = Alignment.Center
+                ) {
                 // Rotating Compass Rose (ticks + U/T/S/B)
                 Box(
                     modifier = Modifier
@@ -424,8 +431,9 @@ fun QiblaCompassScreen(
                     }
                 }
             }
+            }
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.weight(0.5f))
 
             // Status / Guidance Pill (no camera button as requested)
             Surface(
