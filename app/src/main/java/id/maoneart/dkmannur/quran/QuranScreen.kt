@@ -39,10 +39,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -1164,44 +1169,99 @@ private fun SurahDetailView(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                                        .padding(horizontal = 4.dp, vertical = 2.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     CordobaHeaderPill(
                                         text = "JUZ $juzNum",
-                                        isNightMode = isNightMode
+                                        isNightMode = isNightMode,
+                                        showWings = true
                                     )
                                     CordobaHeaderPill(
                                         text = "${globalIndex + 1}",
-                                        isNightMode = isNightMode
+                                        isNightMode = isNightMode,
+                                        showWings = false
                                     )
                                     CordobaHeaderPill(
                                         text = "${pageSurah.number}. ${pageSurah.latinName}",
-                                        isNightMode = isNightMode
+                                        isNightMode = isNightMode,
+                                        showWings = true
                                     )
                                 }
 
                                 Spacer(modifier = Modifier.height(4.dp))
 
-                                // Cordoba-style double ornamental Mushaf frame
+                                // Cordoba-style ornamental geometric Mushaf frame
+                                val frameBandBg = if (isNightMode) Color(0xFF172721) else Color(0xFFF3EBD6)
+                                val framePatternGold = if (isNightMode) Color(0xFFD4B26A) else Color(0xFFB88E3D)
                                 Box(
                                     modifier = Modifier
                                         .weight(1f)
                                         .fillMaxWidth()
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(pageBgColor)
-                                        .border(2.5.dp, outerFrameColor, RoundedCornerShape(10.dp))
-                                        .padding(3.dp)
-                                        .border(1.2.dp, innerFrameColor, RoundedCornerShape(7.dp))
+                                        .drawBehind {
+                                            drawCordobaOrnamentalFrame(
+                                                outerColor = outerFrameColor,
+                                                innerColor = innerFrameColor,
+                                                bandBgColor = frameBandBg,
+                                                goldColor = framePatternGold,
+                                                pageBgColor = pageBgColor
+                                            )
+                                        }
+                                        .padding(11.dp)
                                 ) {
+                                    // Subtle Mushaf side margin markers (۞ / ع) like printed Quran Cordoba
+                                    if (!isFocusMode) {
+                                        Column(
+                                            modifier = Modifier
+                                                .align(Alignment.CenterStart)
+                                                .fillMaxHeight()
+                                                .padding(vertical = 48.dp, horizontal = 2.dp),
+                                            verticalArrangement = Arrangement.SpaceBetween,
+                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        ) {
+                                            Text(
+                                                text = "۞",
+                                                fontSize = 10.sp,
+                                                color = framePatternGold.copy(alpha = 0.72f)
+                                            )
+                                            Text(
+                                                text = "ع",
+                                                fontSize = 11.sp,
+                                                fontFamily = quranFont,
+                                                fontWeight = FontWeight.Bold,
+                                                color = outerFrameColor.copy(alpha = 0.65f)
+                                            )
+                                        }
+                                        Column(
+                                            modifier = Modifier
+                                                .align(Alignment.CenterEnd)
+                                                .fillMaxHeight()
+                                                .padding(vertical = 48.dp, horizontal = 2.dp),
+                                            verticalArrangement = Arrangement.SpaceBetween,
+                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        ) {
+                                            Text(
+                                                text = "۩",
+                                                fontSize = 10.sp,
+                                                color = outerFrameColor.copy(alpha = 0.65f)
+                                            )
+                                            Text(
+                                                text = "۞",
+                                                fontSize = 10.sp,
+                                                color = framePatternGold.copy(alpha = 0.72f)
+                                            )
+                                        }
+                                    }
                                     Column(
                                         modifier = Modifier
                                             .fillMaxSize()
                                             .verticalScroll(rememberScrollState())
                                             .padding(
-                                                horizontal = if (isFocusMode) 10.dp else 12.dp,
-                                                vertical = if (isFocusMode) 12.dp else 10.dp
+                                                horizontal = if (isFocusMode) 10.dp else 14.dp,
+                                                vertical = if (isFocusMode) 10.dp else 8.dp
                                             ),
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                         verticalArrangement = if (pageSurah.number == 1 || (pageData.totalPagesInSurah == 1 && pageAyahs.size <= 7)) {
@@ -2273,20 +2333,176 @@ private fun getJuzForSurahAyah(surahNumber: Int, ayahNumber: Int): Int {
 }
 
 @Composable
-private fun CordobaHeaderPill(text: String, isNightMode: Boolean) {
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(if (isNightMode) Color(0xFF1A2521) else Color(0xFFFFFDF7))
-            .border(1.2.dp, Color(0xFFC8A45D), RoundedCornerShape(50))
-            .padding(horizontal = 12.dp, vertical = 3.dp)
+private fun CordobaHeaderPill(
+    text: String,
+    isNightMode: Boolean,
+    showWings: Boolean = false
+) {
+    val goldColor = if (isNightMode) Color(0xFFD4B26A) else Color(0xFFC8A45D)
+    val accentGreen = if (isNightMode) Color(0xFF66BB9A) else Color(0xFF1F7A54)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
     ) {
-        Text(
-            text = text,
-            fontSize = 11.5.sp,
-            fontWeight = FontWeight.Bold,
-            color = if (isNightMode) Color(0xFFEAF2EE) else TextPrimary
-        )
+        if (showWings) {
+            Text(
+                text = "❖",
+                fontSize = 9.sp,
+                color = goldColor,
+                modifier = Modifier.padding(end = 3.dp)
+            )
+        }
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(50))
+                .background(if (isNightMode) Color(0xFF1A2521) else Color(0xFFFFFDF7))
+                .border(1.2.dp, goldColor, RoundedCornerShape(50))
+                .padding(1.5.dp)
+                .border(0.6.dp, accentGreen.copy(alpha = 0.45f), RoundedCornerShape(50))
+                .padding(horizontal = 11.dp, vertical = 2.5.dp)
+        ) {
+            Text(
+                text = text,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                color = if (isNightMode) Color(0xFFEAF2EE) else TextPrimary
+            )
+        }
+        if (showWings) {
+            Text(
+                text = "❖",
+                fontSize = 9.sp,
+                color = goldColor,
+                modifier = Modifier.padding(start = 3.dp)
+            )
+        }
+    }
+}
+
+private fun DrawScope.drawCordobaOrnamentalFrame(
+    outerColor: Color,
+    innerColor: Color,
+    bandBgColor: Color,
+    goldColor: Color,
+    pageBgColor: Color
+) {
+    val frameWidth = 9.5.dp.toPx()
+    val cornerRadius = 10.dp.toPx()
+    val innerCorner = 5.dp.toPx()
+
+    // Outer ornamental band background
+    drawRoundRect(
+        color = bandBgColor,
+        topLeft = Offset.Zero,
+        size = size,
+        cornerRadius = CornerRadius(cornerRadius, cornerRadius)
+    )
+
+    // Repeating geometric diamond-lattice motif along Top & Bottom edges
+    val step = 12.dp.toPx()
+    val halfBand = frameWidth / 2f
+    val diamondHalf = 3.2.dp.toPx()
+
+    var x = frameWidth + step * 0.5f
+    while (x < size.width - frameWidth - step * 0.3f) {
+        // Top diamond
+        val topDiamond = Path().apply {
+            moveTo(x, halfBand - diamondHalf)
+            lineTo(x + diamondHalf, halfBand)
+            lineTo(x, halfBand + diamondHalf)
+            lineTo(x - diamondHalf, halfBand)
+            close()
+        }
+        drawPath(topDiamond, color = outerColor.copy(alpha = 0.72f))
+        drawCircle(color = goldColor, radius = 1.2.dp.toPx(), center = Offset(x, halfBand))
+
+        // Bottom diamond
+        val bottomY = size.height - halfBand
+        val bottomDiamond = Path().apply {
+            moveTo(x, bottomY - diamondHalf)
+            lineTo(x + diamondHalf, bottomY)
+            lineTo(x, bottomY + diamondHalf)
+            lineTo(x - diamondHalf, bottomY)
+            close()
+        }
+        drawPath(bottomDiamond, color = outerColor.copy(alpha = 0.72f))
+        drawCircle(color = goldColor, radius = 1.2.dp.toPx(), center = Offset(x, bottomY))
+
+        x += step
+    }
+
+    // Repeating geometric diamond motif along Left & Right edges
+    var y = frameWidth + step * 0.5f
+    while (y < size.height - frameWidth - step * 0.3f) {
+        // Left diamond
+        val leftDiamond = Path().apply {
+            moveTo(halfBand, y - diamondHalf)
+            lineTo(halfBand + diamondHalf, y)
+            lineTo(halfBand, y + diamondHalf)
+            lineTo(halfBand - diamondHalf, y)
+            close()
+        }
+        drawPath(leftDiamond, color = outerColor.copy(alpha = 0.72f))
+        drawCircle(color = goldColor, radius = 1.2.dp.toPx(), center = Offset(halfBand, y))
+
+        // Right diamond
+        val rightX = size.width - halfBand
+        val rightDiamond = Path().apply {
+            moveTo(rightX, y - diamondHalf)
+            lineTo(rightX + diamondHalf, y)
+            lineTo(rightX, y + diamondHalf)
+            lineTo(rightX - diamondHalf, y)
+            close()
+        }
+        drawPath(rightDiamond, color = outerColor.copy(alpha = 0.72f))
+        drawCircle(color = goldColor, radius = 1.2.dp.toPx(), center = Offset(rightX, y))
+
+        y += step
+    }
+
+    // Inner parchment area
+    drawRoundRect(
+        color = pageBgColor,
+        topLeft = Offset(frameWidth, frameWidth),
+        size = Size(size.width - frameWidth * 2f, size.height - frameWidth * 2f),
+        cornerRadius = CornerRadius(innerCorner, innerCorner)
+    )
+
+    // Outer & inner crisp Cordoba border lines
+    drawRoundRect(
+        color = outerColor,
+        topLeft = Offset(1.dp.toPx(), 1.dp.toPx()),
+        size = Size(size.width - 2.dp.toPx(), size.height - 2.dp.toPx()),
+        cornerRadius = CornerRadius(cornerRadius, cornerRadius),
+        style = Stroke(width = 1.6.dp.toPx())
+    )
+    drawRoundRect(
+        color = innerColor,
+        topLeft = Offset(frameWidth, frameWidth),
+        size = Size(size.width - frameWidth * 2f, size.height - frameWidth * 2f),
+        cornerRadius = CornerRadius(innerCorner, innerCorner),
+        style = Stroke(width = 1.1.dp.toPx())
+    )
+    drawRoundRect(
+        color = goldColor.copy(alpha = 0.65f),
+        topLeft = Offset(frameWidth + 2.dp.toPx(), frameWidth + 2.dp.toPx()),
+        size = Size(size.width - (frameWidth + 2.dp.toPx()) * 2f, size.height - (frameWidth + 2.dp.toPx()) * 2f),
+        cornerRadius = CornerRadius(innerCorner, innerCorner),
+        style = Stroke(width = 0.6.dp.toPx())
+    )
+
+    // 4 Corner Rosette Medallions
+    val cornerCenters = listOf(
+        Offset(halfBand, halfBand),
+        Offset(size.width - halfBand, halfBand),
+        Offset(halfBand, size.height - halfBand),
+        Offset(size.width - halfBand, size.height - halfBand)
+    )
+    val rosetteRadius = 4.2.dp.toPx()
+    cornerCenters.forEach { center ->
+        drawCircle(color = outerColor, radius = rosetteRadius, center = center)
+        drawCircle(color = goldColor, radius = rosetteRadius * 0.62f, center = center)
+        drawCircle(color = pageBgColor, radius = rosetteRadius * 0.28f, center = center)
     }
 }
 
@@ -2370,7 +2586,7 @@ private fun MushafPageFlowText(
             style = TextStyle(
                 fontSize = arabicFontSize.sp,
                 fontFamily = quranFont,
-                lineHeight = (arabicFontSize * 2.05f).sp,
+                lineHeight = (arabicFontSize * 1.82f).sp,
                 textAlign = if (centerAlign) TextAlign.Center else TextAlign.Justify
             ),
             onTextLayout = { layoutResult = it },
@@ -2379,13 +2595,25 @@ private fun MushafPageFlowText(
                 .drawBehind {
                     val lr = layoutResult ?: return@drawBehind
                     if (!centerAlign) {
+                        val tickLen = 3.5.dp.toPx()
                         for (line in 0 until lr.lineCount) {
-                            val y = lr.getLineBottom(line) - 2.dp.toPx()
+                            val y = lr.getLineBottom(line) - 1.5.dp.toPx()
                             drawLine(
                                 color = lineGuideColor,
                                 start = Offset(0f, y),
                                 end = Offset(size.width, y),
-                                strokeWidth = 0.8.dp.toPx()
+                                strokeWidth = 0.9.dp.toPx()
+                            )
+                            // Subtle Cordoba end-ticks on each line divider
+                            drawCircle(
+                                color = lineGuideColor.copy(alpha = 0.85f),
+                                radius = 1.3.dp.toPx(),
+                                center = Offset(tickLen, y)
+                            )
+                            drawCircle(
+                                color = lineGuideColor.copy(alpha = 0.85f),
+                                radius = 1.3.dp.toPx(),
+                                center = Offset(size.width - tickLen, y)
                             )
                         }
                     }
