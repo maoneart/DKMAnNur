@@ -8,6 +8,8 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import id.maoneart.dkmannur.calendar.HijriCalendarScreen
+import id.maoneart.dkmannur.hadith.DailyHadith
+import id.maoneart.dkmannur.hadith.DailyHadithRepository
 import id.maoneart.dkmannur.media.MediaShareScreen
 import id.maoneart.dkmannur.menu.AllMenusScreen
 import id.maoneart.dkmannur.menu.DkmMenuItem
@@ -134,6 +136,13 @@ fun DkmMainScreen() {
 
     var prayerLocation by remember { mutableStateOf(PrayerPreferences.getLocation(context)) }
     var nowCal by remember { mutableStateOf(Calendar.getInstance()) }
+    var dailyHadith by remember { mutableStateOf<DailyHadith?>(null) }
+    var hadithOffset by remember { mutableStateOf(0) }
+    var showHadithDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(showQuranScreen, hadithOffset) {
+        dailyHadith = DailyHadithRepository.getTodayHadith(context, hadithOffset)
+    }
 
     LaunchedEffect(showPrayerScreen) {
         prayerLocation = PrayerPreferences.getLocation(context)
@@ -424,16 +433,10 @@ fun DkmMainScreen() {
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Hadis Hari Ini Card
+                // Hadis Hari Ini Card (Auto-updated daily via API & personalized by last Quran read)
                 HadisHariIniCard(
-                    onClick = {
-                        openComingSoon(
-                            "Hadis Hari Ini",
-                            "Kumpulan hadis pilihan harian lengkap dengan penjelasan dan rujukan shahih.",
-                            Icons.Rounded.MenuBook,
-                            EmeraldDeep
-                        )
-                    }
+                    hadith = dailyHadith,
+                    onClick = { showHadithDialog = true }
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -501,6 +504,14 @@ fun DkmMainScreen() {
             ComingSoonDialog(
                 feature = activeComingSoon!!,
                 onDismiss = { activeComingSoon = null }
+            )
+        }
+
+        if (showHadithDialog && dailyHadith != null) {
+            DailyHadithDetailDialog(
+                hadith = dailyHadith!!,
+                onNextHadith = { hadithOffset += 1 },
+                onDismiss = { showHadithDialog = false }
             )
         }
     }
@@ -749,7 +760,10 @@ private fun FeatureMenuGrid(
 }
 
 @Composable
-private fun HadisHariIniCard(onClick: () -> Unit) {
+private fun HadisHariIniCard(
+    hadith: DailyHadith?,
+    onClick: () -> Unit
+) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(20.dp),
@@ -799,7 +813,7 @@ private fun HadisHariIniCard(onClick: () -> Unit) {
 
                     Icon(
                         imageVector = Icons.Rounded.MoreHoriz,
-                        contentDescription = "Lainnya",
+                        contentDescription = "Selengkapnya",
                         tint = TextSecondary,
                         modifier = Modifier.size(20.dp)
                     )
@@ -813,20 +827,32 @@ private fun HadisHariIniCard(onClick: () -> Unit) {
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "“Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lain.”",
-                            fontSize = 13.5.sp,
-                            lineHeight = 19.sp,
+                            text = if (hadith != null) "“${hadith.indonesia}”" else "Memuat hadis hari ini...",
+                            fontSize = 13.sp,
+                            lineHeight = 18.5.sp,
                             fontWeight = FontWeight.Medium,
                             fontStyle = FontStyle.Italic,
-                            color = TextPrimary
+                            color = TextPrimary,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "HR. Ahmad",
+                            text = hadith?.sourceLabel ?: "Hadis Arba'in Nawawi",
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = EmeraldDeep
                         )
+                        val qLabel = hadith?.basedOnQuranLabel
+                        if (!qLabel.isNullOrBlank()) {
+                            Text(
+                                text = qLabel,
+                                fontSize = 10.sp,
+                                color = TextSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
 
                     Spacer(modifier = Modifier.width(10.dp))
@@ -1413,5 +1439,155 @@ private fun HomePrayerCountdownBar(
             fontWeight = FontWeight.SemiBold,
             color = EmeraldDeep
         )
+    }
+}
+
+@Composable
+private fun DailyHadithDetailDialog(
+    hadith: DailyHadith,
+    onNextHadith: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    val context = LocalContext.current
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.45f))
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onDismiss
+                )
+                .padding(horizontal = 20.dp, vertical = 28.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Surface(
+                shape = RoundedCornerShape(24.dp),
+                color = Color.White,
+                shadowElevation = 16.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {}
+                    )
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .padding(22.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(EmeraldSoft)
+                                .padding(horizontal = 12.dp, vertical = 4.dp)
+                        ) {
+                            Text(
+                                text = hadith.sourceLabel,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = EmeraldDeep
+                            )
+                        }
+                        IconButton(
+                            onClick = {
+                                val txt = "${hadith.title}\n\n${hadith.arabic}\n\n${hadith.indonesia}\n(${hadith.sourceLabel})"
+                                clipboard.setText(androidx.compose.ui.text.AnnotatedString(txt))
+                                Toast.makeText(context, "Hadis disalin", Toast.LENGTH_SHORT).show()
+                            },
+                            modifier = Modifier.size(34.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.ContentCopy,
+                                contentDescription = "Salin",
+                                tint = EmeraldDeep,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Text(
+                        text = hadith.title,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextPrimary
+                    )
+
+                    if (!hadith.basedOnQuranLabel.isNullOrBlank()) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = hadith.basedOnQuranLabel,
+                            fontSize = 11.5.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = EmeraldPrimary
+                        )
+                    }
+
+                    if (hadith.arabic.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(14.dp))
+                        Text(
+                            text = hadith.arabic,
+                            fontSize = 21.sp,
+                            lineHeight = 36.sp,
+                            color = TextPrimary,
+                            textAlign = TextAlign.End,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Text(
+                        text = hadith.indonesia,
+                        fontSize = 13.5.sp,
+                        lineHeight = 20.sp,
+                        color = TextSecondary
+                    )
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = onNextHadith,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(46.dp)
+                        ) {
+                            Text("Hadis Lain", color = EmeraldDeep, fontWeight = FontWeight.SemiBold)
+                        }
+                        Button(
+                            onClick = onDismiss,
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = EmeraldDeep),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(46.dp)
+                        ) {
+                            Text("Tutup", color = Color.White, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
     }
 }
