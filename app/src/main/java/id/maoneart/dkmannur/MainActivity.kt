@@ -1299,98 +1299,49 @@ private fun HomePrayerCountdownBar(
     nextPrayer: NextPrayerCountdown,
     onClick: () -> Unit
 ) {
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(18.dp),
-        color = Color.White.copy(alpha = 0.96f),
-        shadowElevation = 4.dp,
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .border(1.dp, EmeraldSoft, RoundedCornerShape(18.dp))
+            .padding(horizontal = 18.dp, vertical = 2.dp)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick
+            )
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    Brush.horizontalGradient(
-                        listOf(Color.White, Color(0xFFEAF7F1))
-                    )
-                )
-                .padding(horizontal = 14.dp, vertical = 11.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(RoundedCornerShape(13.dp))
-                    .background(EmeraldDeep),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Schedule,
-                    contentDescription = "Jadwal Sholat",
-                    tint = Color.White,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.width(12.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Rounded.LocationOn,
-                        contentDescription = null,
-                        tint = Color(0xFFEF4444),
-                        modifier = Modifier.size(12.dp)
-                    )
-                    Spacer(modifier = Modifier.width(3.dp))
-                    Text(
-                        text = locationName,
-                        fontSize = 10.5.sp,
-                        color = TextSecondary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
-                Text(
-                    text = "${nextPrayer.prayerName} ${nextPrayer.prayerTimeFormatted} ${nextPrayer.timeZoneLabel}",
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = TextPrimary
-                )
-
-                Text(
-                    text = "${nextPrayer.countdownFormatted} menuju ${nextPrayer.prayerName}",
-                    fontSize = 11.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = EmeraldDeep
-                )
-            }
-
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(50))
-                    .background(EmeraldSoft)
-                    .padding(horizontal = 10.dp, vertical = 6.dp)
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = "Jadwal",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = EmeraldDeep
-                    )
-                    Icon(
-                        imageVector = Icons.Rounded.ChevronRight,
-                        contentDescription = null,
-                        tint = EmeraldDeep,
-                        modifier = Modifier.size(15.dp)
-                    )
-                }
-            }
+            Text(
+                text = "${nextPrayer.prayerName} ${nextPrayer.prayerTimeFormatted} ${nextPrayer.timeZoneLabel}",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = TextPrimary
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Icon(
+                imageVector = Icons.Rounded.LocationOn,
+                contentDescription = null,
+                tint = Color(0xFFEF4444),
+                modifier = Modifier.size(13.dp)
+            )
+            Spacer(modifier = Modifier.width(2.dp))
+            Text(
+                text = locationName,
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.Medium,
+                color = TextSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
+
+        Text(
+            text = "${nextPrayer.countdownFormatted} menuju ${nextPrayer.prayerName}",
+            fontSize = 12.5.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = EmeraldDeep
+        )
     }
 }
