@@ -1,0 +1,1172 @@
+package id.maoneart.dkmannur
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import id.maoneart.dkmannur.ui.theme.*
+import kotlinx.coroutines.delay
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(
+                android.graphics.Color.TRANSPARENT,
+                android.graphics.Color.TRANSPARENT
+            ),
+            navigationBarStyle = SystemBarStyle.light(
+                android.graphics.Color.WHITE,
+                android.graphics.Color.WHITE
+            )
+        )
+        setContent {
+            DKMAnNurTheme {
+                DkmMainScreen()
+            }
+        }
+    }
+}
+
+data class ComingSoonFeature(
+    val title: String,
+    val subtitle: String,
+    val icon: ImageVector,
+    val accentColor: Color
+)
+
+data class MenuGridItem(
+    val title: String,
+    val icon: ImageVector,
+    val bgBrush: Brush,
+    val iconTint: Color = Color.White,
+    val accentColor: Color
+)
+
+data class AdBannerItem(
+    val drawableRes: Int,
+    val featureTitle: String,
+    val featureSubtitle: String,
+    val icon: ImageVector,
+    val accentColor: Color
+)
+
+@Composable
+fun DkmMainScreen() {
+    var activeComingSoon by remember { mutableStateOf<ComingSoonFeature?>(null) }
+
+    val openComingSoon: (String, String, ImageVector, Color) -> Unit = { title, sub, icon, color ->
+        activeComingSoon = ComingSoonFeature(title, sub, icon, color)
+    }
+
+    val banners = remember {
+        listOf(
+            AdBannerItem(
+                drawableRes = R.drawable.iklan_1,
+                featureTitle = "Kegiatan Masjid An-Nur",
+                featureSubtitle = "Informasi lengkap agenda dakwah, kajian, dan kegiatan jamaah Masjid An-Nur.",
+                icon = Icons.Rounded.Mosque,
+                accentColor = EmeraldDeep
+            ),
+            AdBannerItem(
+                drawableRes = R.drawable.iklan_2,
+                featureTitle = "Info Kas Masjid",
+                featureSubtitle = "Laporan transparansi pemasukan, pengeluaran, dan saldo kas jamaah DKM An-Nur.",
+                icon = Icons.Rounded.AccountBalanceWallet,
+                accentColor = EmeraldPrimary
+            ),
+            AdBannerItem(
+                drawableRes = R.drawable.iklan_3,
+                featureTitle = "Sedekah & Infak Online",
+                featureSubtitle = "Salurkan infak dan sedekah terbaik untuk kemakmuran Masjid An-Nur dan sesama.",
+                icon = Icons.Rounded.VolunteerActivism,
+                accentColor = Color(0xFFD97706)
+            )
+        )
+    }
+
+    val menuItems = remember {
+        listOf(
+            MenuGridItem(
+                title = "Kajian\nIslam",
+                icon = Icons.Rounded.MenuBook,
+                bgBrush = Brush.linearGradient(listOf(Color(0xFF10A884), Color(0xFF0A7D61))),
+                accentColor = Color(0xFF0A7D61)
+            ),
+            MenuGridItem(
+                title = "Video\nDakwah",
+                icon = Icons.Rounded.PlayArrow,
+                bgBrush = Brush.linearGradient(listOf(Color(0xFF7B5CFA), Color(0xFF5634E6))),
+                accentColor = Color(0xFF5634E6)
+            ),
+            MenuGridItem(
+                title = "Jadwal\nKegiatan",
+                icon = Icons.Rounded.CalendarMonth,
+                bgBrush = Brush.linearGradient(listOf(Color(0xFFFFA534), Color(0xFFF2790C))),
+                accentColor = Color(0xFFF2790C)
+            ),
+            MenuGridItem(
+                title = "Donasi\nMasjid",
+                icon = Icons.Rounded.VolunteerActivism,
+                bgBrush = Brush.linearGradient(listOf(Color(0xFFFF5C8A), Color(0xFFE02B5F))),
+                accentColor = Color(0xFFE02B5F)
+            ),
+            MenuGridItem(
+                title = "Profil\nMasjid",
+                icon = Icons.Rounded.Mosque,
+                bgBrush = Brush.linearGradient(listOf(Color(0xFF289DF8), Color(0xFF0D74D1))),
+                accentColor = Color(0xFF0D74D1)
+            ),
+            MenuGridItem(
+                title = "Pengurus\nDKM",
+                icon = Icons.Rounded.Groups,
+                bgBrush = Brush.linearGradient(listOf(Color(0xFF39C16C), Color(0xFF1D964B))),
+                accentColor = Color(0xFF1D964B)
+            ),
+            MenuGridItem(
+                title = "Artikel\nIslami",
+                icon = Icons.Rounded.Article,
+                bgBrush = Brush.linearGradient(listOf(Color(0xFF3688FA), Color(0xFF1A62D6))),
+                accentColor = Color(0xFF1A62D6)
+            ),
+            MenuGridItem(
+                title = "Lainnya",
+                icon = Icons.Rounded.GridView,
+                bgBrush = Brush.linearGradient(listOf(Color(0xFFE2D9FB), Color(0xFFD2C4FA))),
+                iconTint = Color(0xFF6B46E5),
+                accentColor = Color(0xFF6B46E5)
+            )
+        )
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MintBackground)
+    ) {
+        // Background image from Bacground.jpg
+        Image(
+            painter = painterResource(id = R.drawable.bg_main),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+        ) {
+            // Scrollable main body
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = 18.dp)
+            ) {
+                // Top Header
+                DkmHeader(
+                    onSearchClick = {
+                        openComingSoon(
+                            "Pencarian",
+                            "Cari kajian, jadwal sholat, artikel islami, dan info kegiatan masjid dengan cepat.",
+                            Icons.Rounded.Search,
+                            EmeraldDeep
+                        )
+                    },
+                    onNotificationClick = {
+                        openComingSoon(
+                            "Notifikasi",
+                            "Pengingat waktu sholat, jadwal kajian rutin, dan pengumuman resmi DKM An-Nur.",
+                            Icons.Rounded.Notifications,
+                            EmeraldPrimary
+                        )
+                    }
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                // Hero Carousel (Iklan 1, 2, 3)
+                HeroBannerCarousel(
+                    banners = banners,
+                    onBannerClick = { banner ->
+                        openComingSoon(
+                            banner.featureTitle,
+                            banner.featureSubtitle,
+                            banner.icon,
+                            banner.accentColor
+                        )
+                    }
+                )
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // 4x2 Feature Grid
+                FeatureMenuGrid(
+                    items = menuItems,
+                    onItemClick = { item ->
+                        val cleanTitle = item.title.replace("\n", " ")
+                        openComingSoon(
+                            cleanTitle,
+                            "Layanan $cleanTitle Masjid An-Nur PT. Indonesia Chemi-Con sedang dalam tahap pengembangan.",
+                            item.icon,
+                            item.accentColor
+                        )
+                    }
+                )
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // Hadis Hari Ini Card
+                HadisHariIniCard(
+                    onClick = {
+                        openComingSoon(
+                            "Hadis Hari Ini",
+                            "Kumpulan hadis pilihan harian lengkap dengan penjelasan dan rujukan shahih.",
+                            Icons.Rounded.MenuBook,
+                            EmeraldDeep
+                        )
+                    }
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Info & Kegiatan Terbaru Section
+                InfoKegiatanSection(
+                    onSeeAllClick = {
+                        openComingSoon(
+                            "Semua Info & Kegiatan",
+                            "Daftar lengkap agenda kajian, peringatan hari besar Islam, dan kegiatan sosial Masjid An-Nur.",
+                            Icons.Rounded.EventNote,
+                            EmeraldPrimary
+                        )
+                    },
+                    onEventClick = {
+                        openComingSoon(
+                            "Kajian Rutin Mingguan",
+                            "Detail lokasi, pemateri, dan pendaftaran Kajian Rutin \"Fiqih Ibadah Sehari-hari\".",
+                            Icons.Rounded.CalendarToday,
+                            EmeraldDeep
+                        )
+                    }
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Didukung Oleh Section
+                SupportedBySection(
+                    onPartnerClick = { partnerName ->
+                        openComingSoon(
+                            partnerName,
+                            "Profil dukungan dan kolaborasi $partnerName bersama DKM Masjid An-Nur.",
+                            Icons.Rounded.Handshake,
+                            EmeraldDeep
+                        )
+                    }
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
+            // Bottom Navigation Bar
+            DkmBottomNavBar(
+                onTabClick = { tabName, icon ->
+                    if (tabName != "Beranda") {
+                        openComingSoon(
+                            "Menu $tabName",
+                            "Halaman $tabName sedang dipersiapkan oleh tim pengembang DKM An-Nur.",
+                            icon,
+                            EmeraldDeep
+                        )
+                    }
+                }
+            )
+        }
+
+        // Coming Soon Glassmorphic Modal
+        if (activeComingSoon != null) {
+            ComingSoonDialog(
+                feature = activeComingSoon!!,
+                onDismiss = { activeComingSoon = null }
+            )
+        }
+    }
+}
+
+@Composable
+private fun DkmHeader(
+    onSearchClick: () -> Unit,
+    onNotificationClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.logo_dkm),
+            contentDescription = "Logo DKM An-Nur",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(48.dp)
+        )
+
+        Spacer(modifier = Modifier.width(10.dp))
+
+        Column(modifier = Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "DKM AN-NUR",
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = TextPrimary,
+                    letterSpacing = (-0.3).sp
+                )
+                Spacer(modifier = Modifier.width(7.dp))
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(EmeraldPrimary)
+                        .padding(horizontal = 9.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        text = "Online",
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+            }
+            Text(
+                text = "Masjid An-Nur",
+                fontSize = 12.5.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = EmeraldDeep
+            )
+            Text(
+                text = "Media Dakwah, Informasi & Layanan Jamaah",
+                fontSize = 10.5.sp,
+                color = TextSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        Spacer(modifier = Modifier.width(6.dp))
+
+        // Search Button
+        Surface(
+            onClick = onSearchClick,
+            shape = CircleShape,
+            color = Color.White.copy(alpha = 0.94f),
+            shadowElevation = 3.dp,
+            modifier = Modifier.size(38.dp)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = Icons.Rounded.Search,
+                    contentDescription = "Cari",
+                    tint = TextPrimary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.width(8.dp))
+
+        // Notification Button with Red Badge
+        Surface(
+            onClick = onNotificationClick,
+            shape = CircleShape,
+            color = Color.White.copy(alpha = 0.94f),
+            shadowElevation = 3.dp,
+            modifier = Modifier.size(38.dp)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = Icons.Rounded.NotificationsNone,
+                    contentDescription = "Notifikasi",
+                    tint = TextPrimary,
+                    modifier = Modifier.size(20.dp)
+                )
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 8.dp, end = 9.dp)
+                        .size(7.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFFEF4444))
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeroBannerCarousel(
+    banners: List<AdBannerItem>,
+    onBannerClick: (AdBannerItem) -> Unit
+) {
+    val pagerState = rememberPagerState(pageCount = { banners.size })
+
+    LaunchedEffect(pagerState) {
+        while (true) {
+            delay(4500)
+            if (!pagerState.isScrollInProgress) {
+                val next = (pagerState.currentPage + 1) % banners.size
+                pagerState.animateScrollToPage(next)
+            }
+        }
+    }
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        HorizontalPager(
+            state = pagerState,
+            contentPadding = PaddingValues(horizontal = 14.dp),
+            pageSpacing = 10.dp,
+            modifier = Modifier.fillMaxWidth()
+        ) { page ->
+            val banner = banners[page]
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) { onBannerClick(banner) }
+            ) {
+                Image(
+                    painter = painterResource(id = banner.drawableRes),
+                    contentDescription = banner.featureTitle,
+                    contentScale = ContentScale.FillWidth,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(6.dp))
+
+        // Page indicator dots
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            repeat(banners.size) { index ->
+                val isSelected = pagerState.currentPage == index
+                Box(
+                    modifier = Modifier
+                        .height(7.dp)
+                        .width(if (isSelected) 20.dp else 7.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (isSelected) EmeraldDeep else EmeraldDeep.copy(alpha = 0.28f)
+                        )
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeatureMenuGrid(
+    items: List<MenuGridItem>,
+    onItemClick: (MenuGridItem) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        items.chunked(4).forEach { rowItems ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                rowItems.forEach { item ->
+                    Surface(
+                        onClick = { onItemClick(item) },
+                        shape = RoundedCornerShape(18.dp),
+                        color = Color.White,
+                        shadowElevation = 3.dp,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(104.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 4.dp, vertical = 10.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(44.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(item.bgBrush),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = item.icon,
+                                    contentDescription = item.title,
+                                    tint = item.iconTint,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(7.dp))
+                            Text(
+                                text = item.title,
+                                fontSize = 11.5.sp,
+                                lineHeight = 14.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = TextPrimary,
+                                textAlign = TextAlign.Center,
+                                maxLines = 2
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HadisHariIniCard(onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(20.dp),
+        color = Color.White,
+        shadowElevation = 4.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(Color.White, Color(0xFFEAF6F0))
+                    )
+                )
+                .padding(16.dp)
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(EmeraldDeep)
+                            .padding(horizontal = 11.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.MenuBook,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(13.dp)
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = "Hadis Hari Ini",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                    }
+
+                    Icon(
+                        imageVector = Icons.Rounded.MoreHoriz,
+                        contentDescription = "Lainnya",
+                        tint = TextSecondary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "“Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lain.”",
+                            fontSize = 13.5.sp,
+                            lineHeight = 19.sp,
+                            fontWeight = FontWeight.Medium,
+                            fontStyle = FontStyle.Italic,
+                            color = TextPrimary
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = "HR. Ahmad",
+                            fontSize = 11.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = EmeraldDeep
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.width(10.dp))
+
+                    Box(
+                        modifier = Modifier
+                            .size(58.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(
+                                Brush.linearGradient(
+                                    listOf(Color(0xFFD6EFE3), Color(0xFFB7E1CE))
+                                )
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.AutoStories,
+                            contentDescription = null,
+                            tint = EmeraldDeep,
+                            modifier = Modifier.size(30.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun InfoKegiatanSection(
+    onSeeAllClick: () -> Unit,
+    onEventClick: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(26.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(EmeraldDeep),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.EventNote,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = "Info & Kegiatan Terbaru",
+                    fontSize = 15.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+            }
+
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { onSeeAllClick() }
+                    .padding(horizontal = 4.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Lihat Semua",
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = EmeraldDeep
+                )
+                Icon(
+                    imageVector = Icons.Rounded.ChevronRight,
+                    contentDescription = null,
+                    tint = EmeraldDeep,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Surface(
+            onClick = onEventClick,
+            shape = RoundedCornerShape(18.dp),
+            color = Color.White,
+            shadowElevation = 3.dp,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // Event thumbnail box
+                Box(
+                    modifier = Modifier
+                        .width(96.dp)
+                        .height(78.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(
+                            Brush.linearGradient(
+                                listOf(Color(0xFF0E6E52), Color(0xFF179B74))
+                            )
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Mosque,
+                        contentDescription = null,
+                        tint = Color.White.copy(alpha = 0.92f),
+                        modifier = Modifier.size(38.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(12.dp))
+
+                Column(modifier = Modifier.weight(1f)) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(EmeraldPrimary)
+                            .padding(horizontal = 9.dp, vertical = 2.dp)
+                    ) {
+                        Text(
+                            text = "Kajian Rutin",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(5.dp))
+                    Text(
+                        text = "Kajian Rutin Mingguan\n“Fiqih Ibadah Sehari-hari”",
+                        fontSize = 13.sp,
+                        lineHeight = 17.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextPrimary,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Rounded.CalendarToday,
+                            contentDescription = null,
+                            tint = TextSecondary,
+                            modifier = Modifier.size(12.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = "Sabtu, 13 Des 2026",
+                            fontSize = 10.5.sp,
+                            color = TextSecondary
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Icon(
+                            imageVector = Icons.Rounded.Schedule,
+                            contentDescription = null,
+                            tint = TextSecondary,
+                            modifier = Modifier.size(12.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = "Ba'da Maghrib",
+                            fontSize = 10.5.sp,
+                            color = TextSecondary
+                        )
+                    }
+                }
+
+                Icon(
+                    imageVector = Icons.Rounded.ChevronRight,
+                    contentDescription = null,
+                    tint = TextSecondary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SupportedBySection(onPartnerClick: (String) -> Unit) {
+    val partners = remember {
+        listOf(
+            "An-Nur Media" to R.drawable.partner_annur_media,
+            "PT. Indonesia Chemi-Con" to R.drawable.partner_chemicon,
+            "SPSI LEM" to R.drawable.partner_spsi,
+            "Koperasi Karyawan Indonesia Chemi-Con" to R.drawable.partner_koperasi
+        )
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+    ) {
+        Surface(
+            shape = RoundedCornerShape(18.dp),
+            color = Color.White,
+            shadowElevation = 3.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 11.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 20.dp, bottom = 14.dp, start = 10.dp, end = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                partners.forEachIndexed { idx, (name, resId) ->
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(54.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { onPartnerClick(name) }
+                            .padding(4.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Image(
+                            painter = painterResource(id = resId),
+                            contentDescription = name,
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
+                    if (idx < partners.lastIndex) {
+                        Box(
+                            modifier = Modifier
+                                .width(1.dp)
+                                .height(36.dp)
+                                .background(DividerLight)
+                        )
+                    }
+                }
+            }
+        }
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .clip(RoundedCornerShape(50))
+                .background(EmeraldDeep)
+                .padding(horizontal = 14.dp, vertical = 3.dp)
+        ) {
+            Text(
+                text = "Didukung oleh:",
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+            )
+        }
+    }
+}
+
+@Composable
+private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+    ) {
+        Surface(
+            color = Color.White,
+            shadowElevation = 12.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 14.dp)
+                .height(64.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceAround
+            ) {
+                // Beranda (Active Pill)
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(EmeraldDeep)
+                        .clickable { onTabClick("Beranda", Icons.Rounded.Home) }
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Home,
+                        contentDescription = "Beranda",
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(5.dp))
+                    Text(
+                        text = "Beranda",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+
+                // Kajian
+                BottomNavItem(
+                    label = "Kajian",
+                    icon = Icons.Outlined.PlayCircle,
+                    onClick = { onTabClick("Kajian", Icons.Rounded.PlayCircle) }
+                )
+
+                // Spacer for Center Elevated Mosque Button
+                Spacer(modifier = Modifier.width(58.dp))
+
+                // Kegiatan
+                BottomNavItem(
+                    label = "Kegiatan",
+                    icon = Icons.Outlined.CalendarToday,
+                    onClick = { onTabClick("Kegiatan", Icons.Rounded.CalendarMonth) }
+                )
+
+                // Profil
+                BottomNavItem(
+                    label = "Profil",
+                    icon = Icons.Outlined.Person,
+                    onClick = { onTabClick("Profil", Icons.Rounded.Person) }
+                )
+            }
+        }
+
+        // Elevated Center Mosque Button
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .size(62.dp)
+                .shadow(8.dp, CircleShape)
+                .clip(CircleShape)
+                .background(Color.White)
+                .padding(4.dp)
+                .clip(CircleShape)
+                .background(
+                    Brush.linearGradient(
+                        listOf(EmeraldPrimary, EmeraldDeep)
+                    )
+                )
+                .clickable { onTabClick("Masjid An-Nur", Icons.Rounded.Mosque) },
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Mosque,
+                contentDescription = "Masjid",
+                tint = Color.White,
+                modifier = Modifier.size(30.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun BottomNavItem(
+    label: String,
+    icon: ImageVector,
+    onClick: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = label,
+            tint = TextPrimary,
+            modifier = Modifier.size(22.dp)
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = label,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Medium,
+            color = TextPrimary
+        )
+    }
+}
+
+@Composable
+private fun ComingSoonDialog(
+    feature: ComingSoonFeature,
+    onDismiss: () -> Unit
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.45f))
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onDismiss
+                )
+                .padding(horizontal = 24.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Surface(
+                shape = RoundedCornerShape(26.dp),
+                color = Color.White.copy(alpha = 0.97f),
+                shadowElevation = 16.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(
+                        width = 1.dp,
+                        color = EmeraldSoft,
+                        shape = RoundedCornerShape(26.dp)
+                    )
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {}
+                    )
+            ) {
+                Column(
+                    modifier = Modifier.padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(64.dp)
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(feature.accentColor.copy(alpha = 0.14f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = feature.icon,
+                            contentDescription = feature.title,
+                            tint = feature.accentColor,
+                            modifier = Modifier.size(34.dp)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(Color(0xFFFEF3C7))
+                            .padding(horizontal = 12.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = "FITUR COMING SOON",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Color(0xFFB45309),
+                            letterSpacing = 0.8.sp
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Text(
+                        text = feature.title,
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextPrimary,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Text(
+                        text = feature.subtitle,
+                        fontSize = 13.5.sp,
+                        lineHeight = 19.sp,
+                        color = TextSecondary,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Button(
+                        onClick = onDismiss,
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = EmeraldDeep),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                    ) {
+                        Text(
+                            text = "Tutup",
+                            fontSize = 14.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                    }
+                }
+            }
+        }
+    }
+}

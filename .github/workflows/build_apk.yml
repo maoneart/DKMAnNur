@@ -1,0 +1,60 @@
+name: Build DKM An-Nur APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Android Release APK
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Grant Execute Permission to Gradlew
+        run: chmod +x gradlew
+
+      - name: Build Android Release APK
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Prepare APK Asset
+        run: |
+          mkdir -p release-output
+          cp app/build/outputs/apk/release/app-release.apk release-output/DKMAnNur.apk
+          ls -la release-output/
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DKMAnNur-apk
+          path: release-output/DKMAnNur.apk
+          retention-days: 14
+
+      - name: Create GitHub Release & Upload Asset
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/heads/main')
+        with:
+          tag_name: "v1.0.${{ github.run_number }}"
+          name: "DKM An-Nur v1.0.${{ github.run_number }}"
+          body: |
+            ### 🕌 DKM AN-NUR — Media Dakwah, Informasi & Layanan Jamaah
+            - Beranda interaktif sesuai desain DKM An-Nur Masjid PT. Indonesia Chemi-Con
+            - Carousel Banner Iklan 3 slide (Selamat Datang, Info Kas Masjid, Sedekah & Infak)
+            - 8 Menu Utama, Hadis Hari Ini, Info & Kegiatan Terbaru, serta Daftar Mitra Pendukung
+            - Semua menu & navigasi interaktif dengan modal informasi "Fitur Coming Soon"
+          files: release-output/DKMAnNur.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
