@@ -2238,6 +2238,15 @@ private fun SmallCircleButton(text: String, onClick: () -> Unit) {
     }
 }
 
+private fun normalizeArabicForFont(text: String): String {
+    return text
+        .replace("\u08D6", "") // Kemenag Ruku' marker not in Amiri Quran
+        .replace("\u06D5", "") // Kemenag waqf carrier not in Amiri Quran
+        .replace("\u06D4", "") // Arabic full stop not in Amiri Quran
+        .replace("  ", " ")
+        .trim()
+}
+
 private fun toArabicDigits(number: Int): String {
     val arabicDigits = charArrayOf('٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩')
     return number.toString().map { ch ->
@@ -2574,7 +2583,7 @@ private fun MushafPageFlowText(
                 val isMarked = ayah.number == highlightedAyah || ayah.number == bookmarkedAyah
                 val hlBg = if (isMarked) Color(0xFFDDF3E8) else Color.Transparent
                 pushStringAnnotation(tag = "AYAH", annotation = ayah.number.toString())
-                appendCordobaTajweedArabic(ayah.arabic.trim(), textColor, hlBg)
+                appendCordobaTajweedArabic(normalizeArabicForFont(ayah.arabic), textColor, hlBg)
                 append(" ")
                 withStyle(
                     SpanStyle(
@@ -2709,7 +2718,7 @@ private fun MushafAyahActionDialog(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     Text(
-                        text = ayah.arabic,
+                        text = normalizeArabicForFont(ayah.arabic),
                         fontSize = 22.sp,
                         lineHeight = 36.sp,
                         color = TextPrimary,
