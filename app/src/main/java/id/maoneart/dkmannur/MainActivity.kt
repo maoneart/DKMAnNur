@@ -1,9 +1,19 @@
 package id.maoneart.dkmannur
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
+import androidx.core.content.ContextCompat
+import id.maoneart.dkmannur.prayer.NextPrayerCountdown
+import id.maoneart.dkmannur.prayer.PrayerAlarmScheduler
+import id.maoneart.dkmannur.prayer.PrayerLocationHelper
+import id.maoneart.dkmannur.prayer.PrayerPreferences
+import id.maoneart.dkmannur.prayer.PrayerScheduleScreen
+import id.maoneart.dkmannur.prayer.PrayerTimeCalculator
+import java.util.Calendar
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -103,10 +113,48 @@ fun DkmMainScreen() {
     val context = LocalContext.current
     var activeComingSoon by remember { mutableStateOf<ComingSoonFeature?>(null) }
     var showQuranScreen by remember { mutableStateOf(false) }
+    var showPrayerScreen by remember { mutableStateOf(false) }
+
+    var prayerLocation by remember { mutableStateOf(PrayerPreferences.getLocation(context)) }
+    var nowCal by remember { mutableStateOf(Calendar.getInstance()) }
+
+    LaunchedEffect(showPrayerScreen) {
+        prayerLocation = PrayerPreferences.getLocation(context)
+        PrayerAlarmScheduler.rescheduleAll(context)
+        val hasFine = ContextCompat.checkSelfPermission(
+            context, Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+        val hasCoarse = ContextCompat.checkSelfPermission(
+            context, Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+        if (hasFine || hasCoarse) {
+            val fetched = PrayerLocationHelper.fetchCurrentLocation(context)
+            if (fetched != null) {
+                prayerLocation = fetched
+                PrayerAlarmScheduler.rescheduleAll(context)
+            }
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            nowCal = Calendar.getInstance()
+            delay(1000L)
+        }
+    }
 
     if (showQuranScreen) {
         QuranScreen(onBackToHome = { showQuranScreen = false })
         return
+    }
+
+    if (showPrayerScreen) {
+        PrayerScheduleScreen(onBackToHome = { showPrayerScreen = false })
+        return
+    }
+
+    val nextPrayer = remember(nowCal.timeInMillis, prayerLocation) {
+        PrayerTimeCalculator.getNextPrayerCountdown(nowCal, prayerLocation.lat, prayerLocation.lon)
     }
 
     val openComingSoon: (String, String, ImageVector, Color) -> Unit = { title, sub, icon, color ->
@@ -154,8 +202,8 @@ fun DkmMainScreen() {
                 accentColor = Color(0xFF5634E6)
             ),
             MenuGridItem(
-                title = "Jadwal\nKegiatan",
-                icon = Icons.Rounded.CalendarMonth,
+                title = "Jadwal\nSholat",
+                icon = Icons.Rounded.Schedule,
                 bgBrush = Brush.linearGradient(listOf(Color(0xFFFFA534), Color(0xFFF2790C))),
                 accentColor = Color(0xFFF2790C)
             ),
@@ -238,7 +286,16 @@ fun DkmMainScreen() {
                     }
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(2.dp))
+
+                // Real-time Prayer Countdown Widget above Ads
+                HomePrayerCountdownBar(
+                    locationName = prayerLocation.name,
+                    nextPrayer = nextPrayer,
+                    onClick = { showPrayerScreen = true }
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
 
                 // Hero Carousel (Iklan 1, 2, 3)
                 HeroBannerCarousel(
@@ -262,6 +319,9 @@ fun DkmMainScreen() {
                         when {
                             item.title.startsWith("Al-Qur'an") -> {
                                 showQuranScreen = true
+                            }
+                            item.title.startsWith("Jadwal") -> {
+                                showPrayerScreen = true
                             }
                             item.title.startsWith("Video") -> {
                                 val ytUrl = "https://youtube.com/@an-nurmediacenter813?si=PyaXKczC6vaLJBWz"
@@ -1227,6 +1287,108 @@ private fun ComingSoonDialog(
                             color = Color.White
                         )
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HomePrayerCountdownBar(
+    locationName: String,
+    nextPrayer: NextPrayerCountdown,
+    onClick: () -> Unit
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(18.dp),
+        color = Color.White.copy(alpha = 0.96f),
+        shadowElevation = 4.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .border(1.dp, EmeraldSoft, RoundedCornerShape(18.dp))
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(Color.White, Color(0xFFEAF7F1))
+                    )
+                )
+                .padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(13.dp))
+                    .background(EmeraldDeep),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Schedule,
+                    contentDescription = "Jadwal Sholat",
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Rounded.LocationOn,
+                        contentDescription = null,
+                        tint = Color(0xFFEF4444),
+                        modifier = Modifier.size(12.dp)
+                    )
+                    Spacer(modifier = Modifier.width(3.dp))
+                    Text(
+                        text = locationName,
+                        fontSize = 10.5.sp,
+                        color = TextSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
+                Text(
+                    text = "${nextPrayer.prayerName} ${nextPrayer.prayerTimeFormatted} ${nextPrayer.timeZoneLabel}",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = TextPrimary
+                )
+
+                Text(
+                    text = "${nextPrayer.countdownFormatted} menuju ${nextPrayer.prayerName}",
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = EmeraldDeep
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(EmeraldSoft)
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = "Jadwal",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = EmeraldDeep
+                    )
+                    Icon(
+                        imageVector = Icons.Rounded.ChevronRight,
+                        contentDescription = null,
+                        tint = EmeraldDeep,
+                        modifier = Modifier.size(15.dp)
+                    )
                 }
             }
         }
