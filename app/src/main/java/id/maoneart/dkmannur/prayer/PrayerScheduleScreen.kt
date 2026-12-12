@@ -141,6 +141,15 @@ fun PrayerScheduleScreen(onBackToHome: () -> Unit) {
         PrayerTimeCalculator.calculateQiblaDirection(location.lat, location.lon)
     }
 
+    if (showQiblaDialog) {
+        QiblaCompassScreen(
+            location = location,
+            qiblaDegrees = qiblaDegrees,
+            onBack = { showQiblaDialog = false }
+        )
+        return
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -547,14 +556,6 @@ fun PrayerScheduleScreen(onBackToHome: () -> Unit) {
                 Toast.makeText(context, "Suara adzan dipilih: ${voice.title}", Toast.LENGTH_SHORT).show()
             },
             onDismiss = { showAdzanDialog = false }
-        )
-    }
-
-    if (showQiblaDialog) {
-        QiblaDirectionDialog(
-            locationName = location.name,
-            qiblaDegrees = qiblaDegrees,
-            onDismiss = { showQiblaDialog = false }
         )
     }
 
