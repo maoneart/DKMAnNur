@@ -43,6 +43,14 @@ data class QuranBookmark(
     val ayahNumber: Int
 )
 
+data class SurahHistoryItem(
+    val surahNumber: Int,
+    val surahName: String,
+    val arabicName: String,
+    val lastAyah: Int,
+    val updatedAt: Long
+)
+
 object QuranRepository {
     private var cachedSurahs: List<SurahData>? = null
     private var cachedJuzList: List<JuzData>? = null
@@ -172,6 +180,7 @@ object QuranRepository {
     private const val KEY_SURAH_NUM = "bm_surah_num"
     private const val KEY_SURAH_NAME = "bm_surah_name"
     private const val KEY_AYAH_NUM = "bm_ayah_num"
+    private const val KEY_HISTORY = "surah_read_history"
 
     fun getBookmark(context: Context): QuranBookmark? {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -190,6 +199,75 @@ object QuranRepository {
             .putInt(KEY_SURAH_NUM, surahNumber)
             .putString(KEY_SURAH_NAME, surahName)
             .putInt(KEY_AYAH_NUM, ayahNumber)
+            .apply()
+    }
+
+    fun getSurahHistory(context: Context): List<SurahHistoryItem> {
+        val raw = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+            .getString(KEY_HISTORY, null) ?: return emptyList()
+        return try {
+            val arr = JSONArray(raw)
+            val list = ArrayList<SurahHistoryItem>(arr.length())
+            for (i in 0 until arr.length()) {
+                val obj = arr.getJSONObject(i)
+                list.add(
+                    SurahHistoryItem(
+                        surahNumber = obj.getInt("s"),
+                        surahName = obj.getString("n"),
+                        arabicName = obj.optString("ar", ""),
+                        lastAyah = obj.optInt("a", 1),
+                        updatedAt = obj.optLong("t", 0L)
+                    )
+                )
+            }
+            list
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    fun recordSurahHistory(
+        context: Context,
+        surahNumber: Int,
+        surahName: String,
+        arabicName: String,
+        ayahNumber: Int
+    ) {
+        val current = getSurahHistory(context)
+            .filterNot { it.surahNumber == surahNumber }
+            .toMutableList()
+        current.add(
+            0,
+            SurahHistoryItem(
+                surahNumber = surahNumber,
+                surahName = surahName,
+                arabicName = arabicName,
+                lastAyah = ayahNumber,
+                updatedAt = System.currentTimeMillis()
+            )
+        )
+        val trimmed = current.take(15)
+        val arr = JSONArray()
+        for (item in trimmed) {
+            val obj = org.json.JSONObject().apply {
+                put("s", item.surahNumber)
+                put("n", item.surahName)
+                put("ar", item.arabicName)
+                put("a", item.lastAyah)
+                put("t", item.updatedAt)
+            }
+            arr.put(obj)
+        }
+        context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putString(KEY_HISTORY, arr.toString())
+            .apply()
+    }
+
+    fun clearSurahHistory(context: Context) {
+        context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .remove(KEY_HISTORY)
             .apply()
     }
 }

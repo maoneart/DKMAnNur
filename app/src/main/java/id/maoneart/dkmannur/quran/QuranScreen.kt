@@ -9,12 +9,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.ClickableText
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -31,13 +33,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -58,6 +65,7 @@ fun QuranScreen(onBackToHome: () -> Unit) {
     var selectedJuz by remember { mutableStateOf<JuzData?>(null) }
     var scrollToAyah by remember { mutableStateOf<Int?>(null) }
     var bookmark by remember { mutableStateOf(QuranRepository.getBookmark(context)) }
+    var surahHistory by remember { mutableStateOf(QuranRepository.getSurahHistory(context)) }
     var searchQuery by remember { mutableStateOf("") }
 
     // Reading settings
@@ -117,22 +125,50 @@ fun QuranScreen(onBackToHome: () -> Unit) {
                         currentSurah.latinName,
                         ayahNum
                     )
+                    QuranRepository.recordSurahHistory(
+                        context,
+                        currentSurah.number,
+                        currentSurah.latinName,
+                        currentSurah.arabicName,
+                        ayahNum
+                    )
                     bookmark = QuranRepository.getBookmark(context)
+                    surahHistory = QuranRepository.getSurahHistory(context)
                     Toast.makeText(
                         context,
                         "Ditandai: ${currentSurah.latinName} ayat $ayahNum",
                         Toast.LENGTH_SHORT
                     ).show()
                 },
+                onRecordProgress = { ayahNum ->
+                    QuranRepository.recordSurahHistory(
+                        context,
+                        currentSurah.number,
+                        currentSurah.latinName,
+                        currentSurah.arabicName,
+                        ayahNum
+                    )
+                    surahHistory = QuranRepository.getSurahHistory(context)
+                },
                 onPrevSurah = if (currentSurah.number > 1) {
                     {
-                        selectedSurah = surahs.getOrNull(currentSurah.number - 2)
+                        val prev = surahs.getOrNull(currentSurah.number - 2)
+                        if (prev != null) {
+                            QuranRepository.recordSurahHistory(context, prev.number, prev.latinName, prev.arabicName, 1)
+                            surahHistory = QuranRepository.getSurahHistory(context)
+                        }
+                        selectedSurah = prev
                         scrollToAyah = null
                     }
                 } else null,
                 onNextSurah = if (currentSurah.number < surahs.size) {
                     {
-                        selectedSurah = surahs.getOrNull(currentSurah.number)
+                        val next = surahs.getOrNull(currentSurah.number)
+                        if (next != null) {
+                            QuranRepository.recordSurahHistory(context, next.number, next.latinName, next.arabicName, 1)
+                            surahHistory = QuranRepository.getSurahHistory(context)
+                        }
+                        selectedSurah = next
                         scrollToAyah = null
                     }
                 } else null,
@@ -186,11 +222,25 @@ fun QuranScreen(onBackToHome: () -> Unit) {
                 activeTab = activeTab,
                 onTabChange = { activeTab = it },
                 bookmark = bookmark,
+                surahHistory = surahHistory,
                 searchQuery = searchQuery,
                 onSearchChange = { searchQuery = it },
                 onOpenSurah = { surah, ayah ->
+                    val targetAyah = ayah ?: 1
+                    QuranRepository.recordSurahHistory(
+                        context,
+                        surah.number,
+                        surah.latinName,
+                        surah.arabicName,
+                        targetAyah
+                    )
+                    surahHistory = QuranRepository.getSurahHistory(context)
                     selectedSurah = surah
                     scrollToAyah = ayah
+                },
+                onClearHistory = {
+                    QuranRepository.clearSurahHistory(context)
+                    surahHistory = emptyList()
                 },
                 onOpenJuz = { juz ->
                     selectedJuz = juz
@@ -209,9 +259,11 @@ private fun QuranIndexView(
     activeTab: Int,
     onTabChange: (Int) -> Unit,
     bookmark: QuranBookmark?,
+    surahHistory: List<SurahHistoryItem>,
     searchQuery: String,
     onSearchChange: (String) -> Unit,
     onOpenSurah: (SurahData, Int?) -> Unit,
+    onClearHistory: () -> Unit,
     onOpenJuz: (JuzData) -> Unit,
     onBack: () -> Unit
 ) {
@@ -485,6 +537,116 @@ private fun QuranIndexView(
                     }
                 }
 
+                // Riwayat Baca Per Surat
+                if (surahHistory.isNotEmpty() && searchQuery.isEmpty() && activeTab == 0) {
+                    item {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.History,
+                                        contentDescription = null,
+                                        tint = EmeraldDeep,
+                                        modifier = Modifier.size(17.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = "Riwayat Baca Per Surat",
+                                        fontSize = 13.5.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextPrimary
+                                    )
+                                }
+                                Text(
+                                    text = "Hapus",
+                                    fontSize = 11.5.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color(0xFFDC2626),
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .clickable { onClearHistory() }
+                                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+
+                            LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                items(surahHistory, key = { it.surahNumber }) { h ->
+                                    val hSurah = surahs.find { it.number == h.surahNumber }
+                                    Surface(
+                                        onClick = {
+                                            if (hSurah != null) {
+                                                onOpenSurah(hSurah, h.lastAyah)
+                                            }
+                                        },
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = Color.White,
+                                        shadowElevation = 2.dp,
+                                        modifier = Modifier
+                                            .width(142.dp)
+                                            .border(
+                                                1.dp,
+                                                EmeraldSoft,
+                                                RoundedCornerShape(14.dp)
+                                            )
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(
+                                                horizontal = 12.dp,
+                                                vertical = 10.dp
+                                            )
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Text(
+                                                    text = "${h.surahNumber}.",
+                                                    fontSize = 11.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = EmeraldDeep
+                                                )
+                                                Text(
+                                                    text = h.arabicName,
+                                                    fontSize = 15.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = EmeraldDeep
+                                                )
+                                            }
+                                            Spacer(modifier = Modifier.height(3.dp))
+                                            Text(
+                                                text = h.surahName,
+                                                fontSize = 13.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = TextPrimary,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                            Text(
+                                                text = "Ayat ${h.lastAyah}",
+                                                fontSize = 11.sp,
+                                                fontWeight = FontWeight.Medium,
+                                                color = TextSecondary
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                            Spacer(modifier = Modifier.height(2.dp))
+                        }
+                    }
+                }
+
                 if (activeTab == 0) {
                     items(filteredSurahs, key = { it.number }) { surah ->
                         Surface(
@@ -633,6 +795,7 @@ private fun SurahDetailView(
     onToggleLatin: () -> Unit,
     onToggleTranslation: () -> Unit,
     onBookmarkAyah: (Int) -> Unit,
+    onRecordProgress: (Int) -> Unit,
     onPrevSurah: (() -> Unit)?,
     onNextSurah: (() -> Unit)?,
     onBack: () -> Unit
@@ -642,14 +805,32 @@ private fun SurahDetailView(
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
     var showJumpDialog by remember { mutableStateOf(false) }
+    var highlightedAyah by remember(surah.number) { mutableStateOf(initialAyah) }
+    var tappedAyah by remember { mutableStateOf<AyahData?>(null) }
+
+    val isMushafMode = !showLatin && !showTranslation
+    val mushafBlockSize = 12
+    val mushafChunks = remember(surah.number) {
+        surah.ayahs.chunked(mushafBlockSize)
+    }
 
     val hasBismillah = surah.number != 1 && surah.number != 9
-    val itemOffset = if (hasBismillah) 1 else 0
+    // In Mushaf mode item 0 is MushafSurahHeaderCard (and Bismillah if hasBismillah), then chunks
+    // In Card mode item 0 is Bismillah (if hasBismillah), then individual ayahs
+    val cardOffset = if (hasBismillah) 1 else 0
+    val mushafOffset = if (hasBismillah) 2 else 1
 
-    LaunchedEffect(surah.number, initialAyah) {
+    LaunchedEffect(surah.number, initialAyah, isMushafMode) {
+        highlightedAyah = initialAyah
         if (initialAyah != null && initialAyah > 0) {
-            val idx = (initialAyah - 1).coerceIn(0, (surah.ayahs.size - 1).coerceAtLeast(0))
-            listState.scrollToItem(idx + itemOffset)
+            if (isMushafMode) {
+                val chunkIdx = ((initialAyah - 1) / mushafBlockSize)
+                    .coerceIn(0, (mushafChunks.size - 1).coerceAtLeast(0))
+                listState.scrollToItem(chunkIdx + mushafOffset)
+            } else {
+                val idx = (initialAyah - 1).coerceIn(0, (surah.ayahs.size - 1).coerceAtLeast(0))
+                listState.scrollToItem(idx + cardOffset)
+            }
         } else {
             listState.scrollToItem(0)
         }
@@ -773,39 +954,63 @@ private fun SurahDetailView(
             }
         }
 
-        // Ayahs List
+        // Ayahs List (Mode Mushaf vs Mode Kartu)
         LazyColumn(
             state = listState,
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.fillMaxSize()
+            contentPadding = PaddingValues(14.dp),
+            verticalArrangement = Arrangement.spacedBy(if (isMushafMode) 10.dp else 12.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .background(if (isMushafMode) Color(0xFFF7F2E7) else MintBackground)
         ) {
-            if (hasBismillah) {
+            if (isMushafMode) {
                 item {
-                    BismillahBanner()
+                    MushafSurahHeaderCard(surah = surah)
                 }
-            }
+                if (hasBismillah) {
+                    item {
+                        MushafBismillahBanner()
+                    }
+                }
+                itemsIndexed(mushafChunks, key = { idx, _ -> "mushaf_${surah.number}_$idx" }) { _, chunk ->
+                    val bookmarkedInSurah =
+                        if (bookmark?.surahNumber == surah.number) bookmark.ayahNumber else null
+                    MushafParagraphBlock(
+                        ayahs = chunk,
+                        arabicFontSize = arabicFontSize,
+                        highlightedAyah = highlightedAyah,
+                        bookmarkedAyah = bookmarkedInSurah,
+                        onAyahTap = { ayah -> tappedAyah = ayah }
+                    )
+                }
+            } else {
+                if (hasBismillah) {
+                    item {
+                        BismillahBanner()
+                    }
+                }
 
-            items(surah.ayahs, key = { it.number }) { ayah ->
-                val isBookmarked =
-                    bookmark?.surahNumber == surah.number && bookmark.ayahNumber == ayah.number
-                AyahCard(
-                    badgeText = "Ayat ${ayah.number}",
-                    arabic = ayah.arabic,
-                    latin = ayah.latin,
-                    indonesia = ayah.indonesia,
-                    arabicFontSize = arabicFontSize,
-                    showLatin = showLatin,
-                    showTranslation = showTranslation,
-                    isBookmarked = isBookmarked,
-                    onCopy = {
-                        val copied =
-                            "${surah.latinName} Ayat ${ayah.number}\n${ayah.arabic}\n\n\"${ayah.indonesia}\""
-                        clipboard.setText(AnnotatedString(copied))
-                        Toast.makeText(context, "Ayat disalin", Toast.LENGTH_SHORT).show()
-                    },
-                    onBookmark = { onBookmarkAyah(ayah.number) }
-                )
+                items(surah.ayahs, key = { it.number }) { ayah ->
+                    val isBookmarked =
+                        bookmark?.surahNumber == surah.number && bookmark.ayahNumber == ayah.number
+                    AyahCard(
+                        badgeText = "Ayat ${ayah.number}",
+                        arabic = ayah.arabic,
+                        latin = ayah.latin,
+                        indonesia = ayah.indonesia,
+                        arabicFontSize = arabicFontSize,
+                        showLatin = showLatin,
+                        showTranslation = showTranslation,
+                        isBookmarked = isBookmarked,
+                        onCopy = {
+                            val copied =
+                                "${surah.latinName} Ayat ${ayah.number}\n${ayah.arabic}\n\n\"${ayah.indonesia}\""
+                            clipboard.setText(AnnotatedString(copied))
+                            Toast.makeText(context, "Ayat disalin", Toast.LENGTH_SHORT).show()
+                        },
+                        onBookmark = { onBookmarkAyah(ayah.number) }
+                    )
+                }
             }
 
             // Bottom Surah Navigation
@@ -876,12 +1081,41 @@ private fun SurahDetailView(
             maxAyah = surah.ayahCount,
             onJump = { targetAyah ->
                 showJumpDialog = false
-                val idx = (targetAyah - 1).coerceIn(0, (surah.ayahs.size - 1).coerceAtLeast(0))
+                highlightedAyah = targetAyah
+                onRecordProgress(targetAyah)
                 scope.launch {
-                    listState.animateScrollToItem(idx + itemOffset)
+                    if (isMushafMode) {
+                        val chunkIdx = ((targetAyah - 1) / mushafBlockSize)
+                            .coerceIn(0, (mushafChunks.size - 1).coerceAtLeast(0))
+                        listState.animateScrollToItem(chunkIdx + mushafOffset)
+                    } else {
+                        val idx = (targetAyah - 1).coerceIn(0, (surah.ayahs.size - 1).coerceAtLeast(0))
+                        listState.animateScrollToItem(idx + cardOffset)
+                    }
                 }
             },
             onDismiss = { showJumpDialog = false }
+        )
+    }
+
+    val activeTapped = tappedAyah
+    if (activeTapped != null) {
+        MushafAyahActionDialog(
+            surahName = surah.latinName,
+            ayah = activeTapped,
+            onBookmark = {
+                onBookmarkAyah(activeTapped.number)
+                highlightedAyah = activeTapped.number
+                tappedAyah = null
+            },
+            onCopy = {
+                val copied =
+                    "${surah.latinName} Ayat ${activeTapped.number}\n${activeTapped.arabic}\n\n\"${activeTapped.indonesia}\""
+                clipboard.setText(AnnotatedString(copied))
+                Toast.makeText(context, "Ayat disalin", Toast.LENGTH_SHORT).show()
+                tappedAyah = null
+            },
+            onDismiss = { tappedAyah = null }
         )
     }
 }
@@ -1666,6 +1900,297 @@ private fun SmallCircleButton(text: String, onClick: () -> Unit) {
                 fontWeight = FontWeight.Bold,
                 color = EmeraldDeep
             )
+        }
+    }
+}
+
+private fun toArabicDigits(number: Int): String {
+    val arabicDigits = charArrayOf('٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩')
+    return number.toString().map { ch ->
+        if (ch in '0'..'9') arabicDigits[ch - '0'] else ch
+    }.joinToString("")
+}
+
+@Composable
+private fun MushafSurahHeaderCard(surah: SurahData) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(Color(0xFFFFFCF5))
+            .border(2.dp, EmeraldDeep, RoundedCornerShape(18.dp))
+            .padding(4.dp)
+            .border(1.dp, GoldAccent.copy(alpha = 0.75f), RoundedCornerShape(14.dp))
+            .background(
+                Brush.horizontalGradient(
+                    listOf(Color(0xFFECF7F1), Color(0xFFFFFCF5), Color(0xFFECF7F1))
+                ),
+                RoundedCornerShape(14.dp)
+            )
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(horizontalAlignment = Alignment.Start) {
+                Text(
+                    text = surah.revelationPlace,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = EmeraldDeep
+                )
+                Text(
+                    text = "${surah.ayahCount} Ayat",
+                    fontSize = 11.sp,
+                    color = TextSecondary
+                )
+            }
+
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    text = surah.arabicName,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = EmeraldDeep
+                )
+                Text(
+                    text = "${surah.latinName} (${surah.meaning})",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(EmeraldDeep),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = toArabicDigits(surah.number),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MushafBismillahBanner() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(Color(0xFFFFFCF5))
+            .border(1.dp, Color(0xFFD9CBB0), RoundedCornerShape(14.dp))
+            .padding(vertical = 12.dp, horizontal = 14.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+            fontSize = 25.sp,
+            fontWeight = FontWeight.Bold,
+            color = EmeraldDeep,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+@Composable
+private fun MushafParagraphBlock(
+    ayahs: List<AyahData>,
+    arabicFontSize: Float,
+    highlightedAyah: Int?,
+    bookmarkedAyah: Int?,
+    onAyahTap: (AyahData) -> Unit
+) {
+    val annotatedText = remember(ayahs, arabicFontSize, highlightedAyah, bookmarkedAyah) {
+        buildAnnotatedString {
+            ayahs.forEachIndexed { idx, ayah ->
+                val isMarked = ayah.number == highlightedAyah || ayah.number == bookmarkedAyah
+                pushStringAnnotation(tag = "AYAH", annotation = ayah.number.toString())
+                withStyle(
+                    SpanStyle(
+                        color = if (isMarked) EmeraldDeep else Color(0xFF151E1B),
+                        background = if (isMarked) Color(0xFFDDF3E8) else Color.Transparent,
+                        fontWeight = if (isMarked) FontWeight.SemiBold else FontWeight.Normal
+                    )
+                ) {
+                    append(ayah.arabic.trim())
+                }
+                append(" ")
+                withStyle(
+                    SpanStyle(
+                        color = EmeraldDeep,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = (arabicFontSize * 0.82f).sp
+                    )
+                ) {
+                    append("﴿${toArabicDigits(ayah.number)}﴾")
+                }
+                pop()
+                if (idx < ayahs.lastIndex) {
+                    append("  ")
+                }
+            }
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color(0xFFFFFCF5))
+            .border(1.5.dp, Color(0xFFD6C9AF), RoundedCornerShape(16.dp))
+            .padding(horizontal = 16.dp, vertical = 16.dp)
+    ) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            @Suppress("DEPRECATION")
+            ClickableText(
+                text = annotatedText,
+                style = TextStyle(
+                    fontSize = arabicFontSize.sp,
+                    lineHeight = (arabicFontSize * 1.85f).sp,
+                    textAlign = TextAlign.Justify
+                ),
+                modifier = Modifier.fillMaxWidth(),
+                onClick = { offset ->
+                    annotatedText.getStringAnnotations(tag = "AYAH", start = offset, end = offset)
+                        .firstOrNull()
+                        ?.let { ann ->
+                            val ayahNum = ann.item.toIntOrNull()
+                            val found = ayahs.find { it.number == ayahNum }
+                            if (found != null) onAyahTap(found)
+                        }
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun MushafAyahActionDialog(
+    surahName: String,
+    ayah: AyahData,
+    onBookmark: () -> Unit,
+    onCopy: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.45f))
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onDismiss
+                )
+                .padding(horizontal = 22.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Surface(
+                shape = RoundedCornerShape(24.dp),
+                color = Color.White,
+                shadowElevation = 16.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {}
+                    )
+            ) {
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(EmeraldSoft)
+                            .padding(horizontal = 12.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = "$surahName • Ayat ${ayah.number}",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = EmeraldDeep
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Text(
+                        text = ayah.arabic,
+                        fontSize = 22.sp,
+                        lineHeight = 36.sp,
+                        color = TextPrimary,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Text(
+                        text = ayah.indonesia,
+                        fontSize = 13.sp,
+                        lineHeight = 19.sp,
+                        color = TextSecondary,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Spacer(modifier = Modifier.height(18.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = onCopy,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(46.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.ContentCopy,
+                                contentDescription = null,
+                                tint = EmeraldDeep,
+                                modifier = Modifier.size(17.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Salin", color = EmeraldDeep, fontWeight = FontWeight.SemiBold)
+                        }
+                        Button(
+                            onClick = onBookmark,
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = EmeraldDeep),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(46.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Bookmark,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(17.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Tandai", color = Color.White, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
         }
     }
 }
