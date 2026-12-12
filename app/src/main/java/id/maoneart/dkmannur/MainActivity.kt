@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import id.maoneart.dkmannur.quran.QuranScreen
+import id.maoneart.dkmannur.tasbih.TasbihScreen
 import id.maoneart.dkmannur.ui.theme.*
 import kotlinx.coroutines.delay
 
@@ -124,6 +125,7 @@ fun DkmMainScreen() {
     var showCalendarScreen by remember { mutableStateOf(false) }
     var showAllMenusScreen by remember { mutableStateOf(false) }
     var showQiblaDirect by remember { mutableStateOf(false) }
+    var showTasbihScreen by remember { mutableStateOf(false) }
     var shortcutIds by remember { mutableStateOf(MenuPreferences.getHomeShortcutIds(context)) }
 
     var prayerLocation by remember { mutableStateOf(PrayerPreferences.getLocation(context)) }
@@ -191,6 +193,10 @@ fun DkmMainScreen() {
                 showAllMenusScreen = false
                 showQiblaDirect = true
             }
+            "tasbih" -> {
+                showAllMenusScreen = false
+                showTasbihScreen = true
+            }
             "calendar" -> {
                 showAllMenusScreen = false
                 showCalendarScreen = true
@@ -226,6 +232,11 @@ fun DkmMainScreen() {
             qiblaDegrees = deg,
             onBack = { showQiblaDirect = false }
         )
+        return
+    }
+
+    if (showTasbihScreen) {
+        TasbihScreen(onBackToHome = { showTasbihScreen = false })
         return
     }
 

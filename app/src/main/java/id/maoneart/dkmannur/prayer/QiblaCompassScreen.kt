@@ -10,6 +10,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -38,8 +39,10 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -47,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import id.maoneart.dkmannur.R
 import id.maoneart.dkmannur.ui.theme.*
 import java.util.Locale
 import kotlin.math.abs
@@ -154,43 +158,27 @@ fun QiblaCompassScreen(
 
     BackHandler { onBack() }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    listOf(Color(0xFF0E886D), Color(0xFF09755C), Color(0xFF065643))
+    Box(modifier = Modifier.fillMaxSize()) {
+        // Responsive Masjid An-Nur background
+        Image(
+            painter = painterResource(id = R.drawable.bg_masjid_soft),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color(0xFF0E886D).copy(alpha = 0.78f),
+                            Color(0xFF09755C).copy(alpha = 0.72f),
+                            Color(0xFF065643).copy(alpha = 0.80f)
+                        )
+                    )
                 )
-            )
-    ) {
-        // Subtle Makkah Clock Tower & Kaaba silhouette background
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val w = size.width
-            val h = size.height
-            val silColor = Color(0xFF044435).copy(alpha = 0.25f)
-            // Clock tower center-back silhouette
-            drawRect(
-                color = silColor,
-                topLeft = Offset(w * 0.42f, h * 0.12f),
-                size = Size(w * 0.16f, h * 0.50f)
-            )
-            drawRect(
-                color = silColor,
-                topLeft = Offset(w * 0.47f, h * 0.05f),
-                size = Size(w * 0.06f, h * 0.08f)
-            )
-            // Side wings
-            drawRect(
-                color = silColor,
-                topLeft = Offset(w * 0.10f, h * 0.36f),
-                size = Size(w * 0.28f, h * 0.45f)
-            )
-            drawRect(
-                color = silColor,
-                topLeft = Offset(w * 0.62f, h * 0.36f),
-                size = Size(w * 0.28f, h * 0.45f)
-            )
-        }
+        )
 
         Column(
             modifier = Modifier
