@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import id.maoneart.dkmannur.quran.QuranScreen
 import id.maoneart.dkmannur.ui.theme.*
 import kotlinx.coroutines.delay
 
@@ -96,6 +97,12 @@ data class AdBannerItem(
 @Composable
 fun DkmMainScreen() {
     var activeComingSoon by remember { mutableStateOf<ComingSoonFeature?>(null) }
+    var showQuranScreen by remember { mutableStateOf(false) }
+
+    if (showQuranScreen) {
+        QuranScreen(onBackToHome = { showQuranScreen = false })
+        return
+    }
 
     val openComingSoon: (String, String, ImageVector, Color) -> Unit = { title, sub, icon, color ->
         activeComingSoon = ComingSoonFeature(title, sub, icon, color)
@@ -130,7 +137,7 @@ fun DkmMainScreen() {
     val menuItems = remember {
         listOf(
             MenuGridItem(
-                title = "Kajian\nIslam",
+                title = "Al-Qur'an\nDigital",
                 icon = Icons.Rounded.MenuBook,
                 bgBrush = Brush.linearGradient(listOf(Color(0xFF10A884), Color(0xFF0A7D61))),
                 accentColor = Color(0xFF0A7D61)
@@ -247,13 +254,17 @@ fun DkmMainScreen() {
                 FeatureMenuGrid(
                     items = menuItems,
                     onItemClick = { item ->
-                        val cleanTitle = item.title.replace("\n", " ")
-                        openComingSoon(
-                            cleanTitle,
-                            "Layanan $cleanTitle Masjid An-Nur PT. Indonesia Chemi-Con sedang dalam tahap pengembangan.",
-                            item.icon,
-                            item.accentColor
-                        )
+                        if (item.title.startsWith("Al-Qur'an")) {
+                            showQuranScreen = true
+                        } else {
+                            val cleanTitle = item.title.replace("\n", " ")
+                            openComingSoon(
+                                cleanTitle,
+                                "Layanan $cleanTitle Masjid An-Nur PT. Indonesia Chemi-Con sedang dalam tahap pengembangan.",
+                                item.icon,
+                                item.accentColor
+                            )
+                        }
                     }
                 )
 
