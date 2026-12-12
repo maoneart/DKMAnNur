@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import id.maoneart.dkmannur.calendar.HijriCalendarScreen
 import id.maoneart.dkmannur.prayer.NextPrayerCountdown
 import id.maoneart.dkmannur.prayer.PrayerAlarmScheduler
 import id.maoneart.dkmannur.prayer.PrayerLocationHelper
@@ -114,6 +115,7 @@ fun DkmMainScreen() {
     var activeComingSoon by remember { mutableStateOf<ComingSoonFeature?>(null) }
     var showQuranScreen by remember { mutableStateOf(false) }
     var showPrayerScreen by remember { mutableStateOf(false) }
+    var showCalendarScreen by remember { mutableStateOf(false) }
 
     var prayerLocation by remember { mutableStateOf(PrayerPreferences.getLocation(context)) }
     var nowCal by remember { mutableStateOf(Calendar.getInstance()) }
@@ -150,6 +152,11 @@ fun DkmMainScreen() {
 
     if (showPrayerScreen) {
         PrayerScheduleScreen(onBackToHome = { showPrayerScreen = false })
+        return
+    }
+
+    if (showCalendarScreen) {
+        HijriCalendarScreen(onBackToHome = { showCalendarScreen = false })
         return
     }
 
@@ -208,8 +215,8 @@ fun DkmMainScreen() {
                 accentColor = Color(0xFFF2790C)
             ),
             MenuGridItem(
-                title = "Donasi\nMasjid",
-                icon = Icons.Rounded.VolunteerActivism,
+                title = "Kalender\nHijriah",
+                icon = Icons.Rounded.CalendarMonth,
                 bgBrush = Brush.linearGradient(listOf(Color(0xFFFF5C8A), Color(0xFFE02B5F))),
                 accentColor = Color(0xFFE02B5F)
             ),
@@ -322,6 +329,9 @@ fun DkmMainScreen() {
                             }
                             item.title.startsWith("Jadwal") -> {
                                 showPrayerScreen = true
+                            }
+                            item.title.startsWith("Kalender") -> {
+                                showCalendarScreen = true
                             }
                             item.title.startsWith("Video") -> {
                                 val ytUrl = "https://youtube.com/@an-nurmediacenter813?si=PyaXKczC6vaLJBWz"
