@@ -937,7 +937,7 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
             .fillMaxWidth()
             .navigationBarsPadding()
             .padding(horizontal = 14.dp, vertical = 10.dp),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.TopCenter
     ) {
         Surface(
             shape = RoundedCornerShape(34.dp),
@@ -945,66 +945,78 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
             shadowElevation = 14.dp,
             modifier = Modifier
                 .fillMaxWidth()
+                .padding(top = 6.dp)
                 .height(62.dp)
                 .border(
                     width = 1.dp,
-                    color = Color(0xFFE5F1EC),
+                    color = Color(0xFFE3F0EA),
                     shape = RoundedCornerShape(34.dp)
                 )
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                    .padding(horizontal = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                // Beranda (Active Pill Capsule)
-                Column(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(26.dp))
-                        .background(EmeraldDeep)
-                        .clickable { onTabClick("Beranda", Icons.Rounded.Home) }
-                        .padding(horizontal = 15.dp, vertical = 6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+                // Slot 1: Beranda (Active Pill Capsule)
+                Box(
+                    modifier = Modifier.weight(1f),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Home,
-                        contentDescription = "Beranda",
-                        tint = Color.White,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.height(1.dp))
-                    Text(
-                        text = "Beranda",
-                        fontSize = 10.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 2.dp, vertical = 5.dp)
+                            .clip(RoundedCornerShape(26.dp))
+                            .background(EmeraldDeep)
+                            .clickable { onTabClick("Beranda", Icons.Rounded.Home) }
+                            .padding(vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Home,
+                            contentDescription = "Beranda",
+                            tint = Color.White,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.height(1.dp))
+                        Text(
+                            text = "Beranda",
+                            fontSize = 10.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
                 }
 
-                // Kajian
+                // Slot 2: Kajian
                 BottomNavItem(
                     label = "Kajian",
                     icon = Icons.Outlined.PlayCircle,
+                    modifier = Modifier.weight(1f),
                     onClick = { onTabClick("Kajian", Icons.Rounded.PlayCircle) }
                 )
 
-                // Spacer for Center Floating Mosque Button
-                Spacer(modifier = Modifier.width(66.dp))
+                // Slot 3: Center Space for Elevated Mosque Button
+                Spacer(modifier = Modifier.weight(1f))
 
-                // Kegiatan
+                // Slot 4: Kegiatan
                 BottomNavItem(
                     label = "Kegiatan",
                     icon = Icons.Outlined.CalendarToday,
+                    modifier = Modifier.weight(1f),
                     onClick = { onTabClick("Kegiatan", Icons.Rounded.CalendarMonth) }
                 )
 
-                // Profil
+                // Slot 5: Profil
                 BottomNavItem(
                     label = "Profil",
                     icon = Icons.Outlined.Person,
+                    modifier = Modifier.weight(1f),
                     onClick = { onTabClick("Profil", Icons.Rounded.Person) }
                 )
             }
@@ -1013,7 +1025,8 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
         // Floating Elevated Center Mosque Button
         Box(
             modifier = Modifier
-                .size(68.dp)
+                .align(Alignment.TopCenter)
+                .size(66.dp)
                 .shadow(12.dp, CircleShape)
                 .clip(CircleShape)
                 .background(Color.White)
@@ -1031,7 +1044,7 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
                 imageVector = Icons.Rounded.Mosque,
                 contentDescription = "Masjid",
                 tint = Color.White,
-                modifier = Modifier.size(32.dp)
+                modifier = Modifier.size(30.dp)
             )
         }
     }
@@ -1041,13 +1054,15 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
 private fun BottomNavItem(
     label: String,
     icon: ImageVector,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     Column(
-        modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
+        modifier = modifier
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+            .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -1055,14 +1070,16 @@ private fun BottomNavItem(
             imageVector = icon,
             contentDescription = label,
             tint = TextPrimary,
-            modifier = Modifier.size(22.dp)
+            modifier = Modifier.size(21.dp)
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = label,
-            fontSize = 11.sp,
+            fontSize = 10.5.sp,
             fontWeight = FontWeight.Medium,
-            color = TextPrimary
+            color = TextPrimary,
+            maxLines = 1,
+            softWrap = false
         )
     }
 }
