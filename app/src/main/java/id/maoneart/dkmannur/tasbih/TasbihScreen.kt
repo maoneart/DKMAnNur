@@ -3,7 +3,10 @@ package id.maoneart.dkmannur.tasbih
 import android.content.Context
 import android.media.AudioManager
 import android.media.ToneGenerator
-import android.view.SoundEffectConstants
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
@@ -39,11 +42,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -142,11 +142,30 @@ object TasbihRepository {
     }
 }
 
+@Suppress("DEPRECATION")
+private fun triggerTasbihVibration(context: Context, isTargetReached: Boolean) {
+    try {
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val vm = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+            vm?.defaultVibrator
+        } else {
+            context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+        } ?: return
+
+        val duration = if (isTargetReached) 140L else 40L
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val amp = if (isTargetReached) 255 else VibrationEffect.DEFAULT_AMPLITUDE
+            vibrator.vibrate(VibrationEffect.createOneShot(duration, amp))
+        } else {
+            vibrator.vibrate(duration)
+        }
+    } catch (_: Exception) {
+    }
+}
+
 @Composable
 fun TasbihScreen(onBackToHome: () -> Unit) {
     val context = LocalContext.current
-    val haptic = LocalHapticFeedback.current
-    val view = LocalView.current
     val scope = rememberCoroutineScope()
 
     var wirids by remember { mutableStateOf(TasbihRepository.getWirids(context)) }
@@ -159,7 +178,7 @@ fun TasbihScreen(onBackToHome: () -> Unit) {
     val pagerState = rememberPagerState(pageCount = { wirids.size.coerceAtLeast(1) })
 
     val toneGen = remember {
-        runCatching { ToneGenerator(AudioManager.STREAM_SYSTEM, 45) }.getOrNull()
+        runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 90) }.getOrNull()
     }
     DisposableEffect(Unit) {
         onDispose {
@@ -268,18 +287,19 @@ fun TasbihScreen(onBackToHome: () -> Unit) {
                             indication = null
                         ) {
                             val nextCount = if (wirid.count >= wirid.target) 1 else wirid.count + 1
+                            val reachedTarget = nextCount == wirid.target
                             updateWiridAt(pageIndex) { it.copy(count = nextCount) }
 
                             if (vibrateEnabled) {
-                                haptic.performHapticFeedback(
-                                    if (nextCount == wirid.target) HapticFeedbackType.LongPress
-                                    else HapticFeedbackType.TextHandleMove
-                                )
+                                triggerTasbihVibration(context, reachedTarget)
                             }
                             if (soundEnabled) {
-                                view.playSoundEffect(SoundEffectConstants.CLICK)
-                                if (nextCount == wirid.target) {
-                                    runCatching { toneGen?.startTone(ToneGenerator.TONE_PROP_BEEP2, 120) }
+                                runCatching {
+                                    if (reachedTarget) {
+                                        toneGen?.startTone(ToneGenerator.TONE_PROP_BEEP2, 160)
+                                    } else {
+                                        toneGen?.startTone(ToneGenerator.TONE_PROP_BEEP, 35)
+                                    }
                                 }
                             }
                         }
