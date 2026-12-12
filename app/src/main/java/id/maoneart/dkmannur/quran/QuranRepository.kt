@@ -22,6 +22,21 @@ data class SurahData(
     val ayahs: List<AyahData>
 )
 
+data class JuzAyahItem(
+    val surahNumber: Int,
+    val surahName: String,
+    val surahArabicName: String,
+    val isSurahStart: Boolean,
+    val ayah: AyahData
+)
+
+data class JuzData(
+    val number: Int,
+    val startLabel: String,
+    val endLabel: String,
+    val ayahs: List<JuzAyahItem>
+)
+
 data class QuranBookmark(
     val surahNumber: Int,
     val surahName: String,
@@ -30,6 +45,41 @@ data class QuranBookmark(
 
 object QuranRepository {
     private var cachedSurahs: List<SurahData>? = null
+    private var cachedJuzList: List<JuzData>? = null
+
+    // Standar awal 30 Juz Mushaf Utsmani / Kemenag RI (surah, ayah)
+    private val juzStarts = listOf(
+        1 to 1,    // Juz 1
+        2 to 142,  // Juz 2
+        2 to 253,  // Juz 3
+        3 to 93,   // Juz 4
+        4 to 24,   // Juz 5
+        4 to 148,  // Juz 6
+        5 to 82,   // Juz 7
+        6 to 111,  // Juz 8
+        7 to 88,   // Juz 9
+        8 to 41,   // Juz 10
+        9 to 93,   // Juz 11
+        11 to 6,   // Juz 12
+        12 to 53,  // Juz 13
+        15 to 1,   // Juz 14
+        17 to 1,   // Juz 15
+        18 to 75,  // Juz 16
+        21 to 1,   // Juz 17
+        23 to 1,   // Juz 18
+        25 to 21,  // Juz 19
+        27 to 56,  // Juz 20
+        29 to 46,  // Juz 21
+        33 to 31,  // Juz 22
+        36 to 28,  // Juz 23
+        39 to 32,  // Juz 24
+        41 to 47,  // Juz 25
+        46 to 1,   // Juz 26
+        51 to 31,  // Juz 27
+        58 to 1,   // Juz 28
+        67 to 1,   // Juz 29
+        78 to 1    // Juz 30
+    )
 
     suspend fun loadAllSurahs(context: Context): List<SurahData> {
         cachedSurahs?.let { return it }
@@ -68,6 +118,53 @@ object QuranRepository {
             }
             cachedSurahs = list
             list
+        }
+    }
+
+    suspend fun loadAllJuz(context: Context): List<JuzData> {
+        cachedJuzList?.let { return it }
+        val surahs = loadAllSurahs(context)
+        return withContext(Dispatchers.Default) {
+            // Flatten all ayahs with surah metadata
+            val flat = ArrayList<JuzAyahItem>(6300)
+            for (s in surahs) {
+                for (a in s.ayahs) {
+                    flat.add(
+                        JuzAyahItem(
+                            surahNumber = s.number,
+                            surahName = s.latinName,
+                            surahArabicName = s.arabicName,
+                            isSurahStart = a.number == 1,
+                            ayah = a
+                        )
+                    )
+                }
+            }
+
+            // Find index of each Juz start
+            val startIndices = juzStarts.map { (sNum, aNum) ->
+                flat.indexOfFirst { it.surahNumber == sNum && it.ayah.number == aNum }
+                    .coerceAtLeast(0)
+            }
+
+            val juzList = ArrayList<JuzData>(30)
+            for (i in startIndices.indices) {
+                val from = startIndices[i]
+                val to = if (i + 1 < startIndices.size) startIndices[i + 1] else flat.size
+                val slice = flat.subList(from, to)
+                val first = slice.first()
+                val last = slice.last()
+                juzList.add(
+                    JuzData(
+                        number = i + 1,
+                        startLabel = "${first.surahName} : ${first.ayah.number}",
+                        endLabel = "${last.surahName} : ${last.ayah.number}",
+                        ayahs = slice
+                    )
+                )
+            }
+            cachedJuzList = juzList
+            juzList
         }
     }
 
