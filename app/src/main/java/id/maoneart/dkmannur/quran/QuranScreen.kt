@@ -1224,8 +1224,9 @@ private fun SurahDetailView(
                                         ) {
                                             Text(
                                                 text = "۞",
-                                                fontSize = 10.sp,
-                                                color = framePatternGold.copy(alpha = 0.72f)
+                                                fontSize = 11.sp,
+                                                fontFamily = quranFont,
+                                                color = framePatternGold.copy(alpha = 0.78f)
                                             )
                                             Text(
                                                 text = "ع",
@@ -1245,13 +1246,15 @@ private fun SurahDetailView(
                                         ) {
                                             Text(
                                                 text = "۩",
-                                                fontSize = 10.sp,
-                                                color = outerFrameColor.copy(alpha = 0.65f)
+                                                fontSize = 11.sp,
+                                                fontFamily = quranFont,
+                                                color = outerFrameColor.copy(alpha = 0.70f)
                                             )
                                             Text(
                                                 text = "۞",
-                                                fontSize = 10.sp,
-                                                color = framePatternGold.copy(alpha = 0.72f)
+                                                fontSize = 11.sp,
+                                                fontFamily = quranFont,
+                                                color = framePatternGold.copy(alpha = 0.78f)
                                             )
                                         }
                                     }
@@ -2345,12 +2348,7 @@ private fun CordobaHeaderPill(
         horizontalArrangement = Arrangement.Center
     ) {
         if (showWings) {
-            Text(
-                text = "❖",
-                fontSize = 9.sp,
-                color = goldColor,
-                modifier = Modifier.padding(end = 3.dp)
-            )
+            CordobaDiamondWing(color = goldColor, modifier = Modifier.padding(end = 4.dp))
         }
         Box(
             modifier = Modifier
@@ -2369,14 +2367,31 @@ private fun CordobaHeaderPill(
             )
         }
         if (showWings) {
-            Text(
-                text = "❖",
-                fontSize = 9.sp,
-                color = goldColor,
-                modifier = Modifier.padding(start = 3.dp)
-            )
+            CordobaDiamondWing(color = goldColor, modifier = Modifier.padding(start = 4.dp))
         }
     }
+}
+
+@Composable
+private fun CordobaDiamondWing(color: Color, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .size(8.dp)
+            .drawBehind {
+                val cx = size.width / 2f
+                val cy = size.height / 2f
+                val r = size.minDimension / 2f
+                val diamond = Path().apply {
+                    moveTo(cx, cy - r)
+                    lineTo(cx + r, cy)
+                    lineTo(cx, cy + r)
+                    lineTo(cx - r, cy)
+                    close()
+                }
+                drawPath(diamond, color = color)
+                drawCircle(color = color.copy(alpha = 0.35f), radius = r * 0.35f, center = Offset(cx, cy))
+            }
+    )
 }
 
 private fun DrawScope.drawCordobaOrnamentalFrame(
