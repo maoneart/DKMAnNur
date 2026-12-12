@@ -358,7 +358,7 @@ private fun QuranIndexView(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // Tab Switcher: Surah (Arab) vs Juz (Latin & Terjemah)
+                // Tab Switcher: Surah, Juz, Riwayat
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -368,8 +368,9 @@ private fun QuranIndexView(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     val tabs = listOf(
-                        "Surah (Arab)" to 0,
-                        "Juz (Latin & Terjemah)" to 1
+                        "Surah" to 0,
+                        "Juz" to 1,
+                        "Riwayat" to 2
                     )
                     tabs.forEach { (label, idx) ->
                         val selected = activeTab == idx
@@ -384,7 +385,7 @@ private fun QuranIndexView(
                         ) {
                             Text(
                                 text = label,
-                                fontSize = 12.sp,
+                                fontSize = 12.5.sp,
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
                                 color = if (selected) Color.White else TextSecondary,
                                 maxLines = 1,
@@ -394,60 +395,62 @@ private fun QuranIndexView(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                if (activeTab != 2) {
+                    Spacer(modifier = Modifier.height(10.dp))
 
-                // Search Bar
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(42.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(Color(0xFFF1F7F4))
-                        .border(1.dp, DividerLight, RoundedCornerShape(14.dp))
-                        .padding(horizontal = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Search,
-                        contentDescription = "Cari",
-                        tint = TextSecondary,
-                        modifier = Modifier.size(19.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Box(modifier = Modifier.weight(1f)) {
-                        if (searchQuery.isEmpty()) {
-                            Text(
-                                text = if (activeTab == 0) {
-                                    "Cari surat (contoh: Yasin, Al-Kahfi, 36)..."
-                                } else {
-                                    "Cari juz (contoh: Juz 30, Al-Mulk, 29)..."
-                                },
-                                fontSize = 12.5.sp,
-                                color = TextSecondary.copy(alpha = 0.7f)
+                    // Search Bar
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(42.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(Color(0xFFF1F7F4))
+                            .border(1.dp, DividerLight, RoundedCornerShape(14.dp))
+                            .padding(horizontal = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Search,
+                            contentDescription = "Cari",
+                            tint = TextSecondary,
+                            modifier = Modifier.size(19.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Box(modifier = Modifier.weight(1f)) {
+                            if (searchQuery.isEmpty()) {
+                                Text(
+                                    text = if (activeTab == 0) {
+                                        "Cari surat (contoh: Yasin, Al-Kahfi, 36)..."
+                                    } else {
+                                        "Cari juz (contoh: Juz 30, Al-Mulk, 29)..."
+                                    },
+                                    fontSize = 12.5.sp,
+                                    color = TextSecondary.copy(alpha = 0.7f)
+                                )
+                            }
+                            BasicTextField(
+                                value = searchQuery,
+                                onValueChange = onSearchChange,
+                                singleLine = true,
+                                textStyle = TextStyle(
+                                    fontSize = 13.sp,
+                                    color = TextPrimary,
+                                    fontWeight = FontWeight.Medium
+                                ),
+                                cursorBrush = SolidColor(EmeraldDeep),
+                                modifier = Modifier.fillMaxWidth()
                             )
                         }
-                        BasicTextField(
-                            value = searchQuery,
-                            onValueChange = onSearchChange,
-                            singleLine = true,
-                            textStyle = TextStyle(
-                                fontSize = 13.sp,
-                                color = TextPrimary,
-                                fontWeight = FontWeight.Medium
-                            ),
-                            cursorBrush = SolidColor(EmeraldDeep),
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-                    if (searchQuery.isNotEmpty()) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = "Hapus",
-                            tint = TextSecondary,
-                            modifier = Modifier
-                                .size(18.dp)
-                                .clickable { onSearchChange("") }
-                        )
+                        if (searchQuery.isNotEmpty()) {
+                            Icon(
+                                imageVector = Icons.Rounded.Close,
+                                contentDescription = "Hapus",
+                                tint = TextSecondary,
+                                modifier = Modifier
+                                    .size(18.dp)
+                                    .clickable { onSearchChange("") }
+                            )
+                        }
                     }
                 }
             }
@@ -474,8 +477,8 @@ private fun QuranIndexView(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxSize()
             ) {
-                // Last Read / Bookmark Banner
-                if (bookmark != null && searchQuery.isEmpty()) {
+                // Banner Terakhir Dibaca cepat hanya di tab Surah / Juz
+                if (bookmark != null && searchQuery.isEmpty() && activeTab != 2) {
                     item {
                         val bmSurah = surahs.find { it.number == bookmark.surahNumber }
                         if (bmSurah != null) {
@@ -533,116 +536,6 @@ private fun QuranIndexView(
                                 }
                             }
                             Spacer(modifier = Modifier.height(4.dp))
-                        }
-                    }
-                }
-
-                // Riwayat Baca Per Surat
-                if (surahHistory.isNotEmpty() && searchQuery.isEmpty() && activeTab == 0) {
-                    item {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.History,
-                                        contentDescription = null,
-                                        tint = EmeraldDeep,
-                                        modifier = Modifier.size(17.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = "Riwayat Baca Per Surat",
-                                        fontSize = 13.5.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = TextPrimary
-                                    )
-                                }
-                                Text(
-                                    text = "Hapus",
-                                    fontSize = 11.5.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFFDC2626),
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(8.dp))
-                                        .clickable { onClearHistory() }
-                                        .padding(horizontal = 6.dp, vertical = 2.dp)
-                                )
-                            }
-
-                            LazyRow(
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                items(surahHistory, key = { it.surahNumber }) { h ->
-                                    val hSurah = surahs.find { it.number == h.surahNumber }
-                                    Surface(
-                                        onClick = {
-                                            if (hSurah != null) {
-                                                onOpenSurah(hSurah, h.lastAyah)
-                                            }
-                                        },
-                                        shape = RoundedCornerShape(14.dp),
-                                        color = Color.White,
-                                        shadowElevation = 2.dp,
-                                        modifier = Modifier
-                                            .width(142.dp)
-                                            .border(
-                                                1.dp,
-                                                EmeraldSoft,
-                                                RoundedCornerShape(14.dp)
-                                            )
-                                    ) {
-                                        Column(
-                                            modifier = Modifier.padding(
-                                                horizontal = 12.dp,
-                                                vertical = 10.dp
-                                            )
-                                        ) {
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.SpaceBetween,
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                Text(
-                                                    text = "${h.surahNumber}.",
-                                                    fontSize = 11.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = EmeraldDeep
-                                                )
-                                                Text(
-                                                    text = h.arabicName,
-                                                    fontSize = 15.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = EmeraldDeep
-                                                )
-                                            }
-                                            Spacer(modifier = Modifier.height(3.dp))
-                                            Text(
-                                                text = h.surahName,
-                                                fontSize = 13.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                color = TextPrimary,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                            Text(
-                                                text = "Ayat ${h.lastAyah}",
-                                                fontSize = 11.sp,
-                                                fontWeight = FontWeight.Medium,
-                                                color = TextSecondary
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                            Spacer(modifier = Modifier.height(2.dp))
                         }
                     }
                 }
@@ -711,7 +604,7 @@ private fun QuranIndexView(
                             }
                         }
                     }
-                } else {
+                } else if (activeTab == 1) {
                     items(filteredJuz, key = { it.number }) { juz ->
                         Surface(
                             onClick = { onOpenJuz(juz) },
@@ -772,6 +665,217 @@ private fun QuranIndexView(
                                         color = EmeraldDeep
                                     )
                                 }
+                            }
+                        }
+                    }
+                } else {
+                    // Tab 2: Riwayat (2 List: Baru Dibaca & Terakhir Dibaca)
+                    val now = System.currentTimeMillis()
+                    val threeDaysMs = 3L * 24L * 60L * 60L * 1000L
+                    val baruDibacaList = surahHistory.filter { (now - it.updatedAt) < threeDaysMs }
+                    val lamaDibacaList = surahHistory.filter { (now - it.updatedAt) >= threeDaysMs }
+
+                    if (baruDibacaList.isEmpty() && lamaDibacaList.isEmpty() && bookmark == null) {
+                        item {
+                            Surface(
+                                shape = RoundedCornerShape(18.dp),
+                                color = Color.White,
+                                shadowElevation = 2.dp,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(28.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.History,
+                                        contentDescription = null,
+                                        tint = EmeraldDeep.copy(alpha = 0.5f),
+                                        modifier = Modifier.size(44.dp)
+                                    )
+                                    Spacer(modifier = Modifier.height(10.dp))
+                                    Text(
+                                        text = "Belum Ada Riwayat Baca",
+                                        fontSize = 15.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextPrimary
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = "Surat yang baru Anda buka akan muncul di daftar Baru Dibaca, dan otomatis pindah ke Terakhir Dibaca bila sudah beberapa hari tidak dibuka.",
+                                        fontSize = 12.5.sp,
+                                        color = TextSecondary,
+                                        textAlign = TextAlign.Center
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        // List 1: Baru Dibaca (< 3 hari)
+                        item {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Schedule,
+                                        contentDescription = null,
+                                        tint = EmeraldDeep,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = "Baru Dibaca",
+                                        fontSize = 15.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextPrimary
+                                    )
+                                }
+                                if (surahHistory.isNotEmpty()) {
+                                    Text(
+                                        text = "Hapus Semua",
+                                        fontSize = 11.5.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = Color(0xFFDC2626),
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .clickable { onClearHistory() }
+                                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                                    )
+                                }
+                            }
+                        }
+
+                        if (baruDibacaList.isEmpty()) {
+                            item {
+                                Text(
+                                    text = "Belum ada surat yang baru dibuka hari ini.",
+                                    fontSize = 12.5.sp,
+                                    color = TextSecondary,
+                                    modifier = Modifier.padding(vertical = 6.dp)
+                                )
+                            }
+                        } else {
+                            items(baruDibacaList, key = { "baru_${it.surahNumber}" }) { h ->
+                                val hSurah = surahs.find { it.number == h.surahNumber }
+                                HistorySurahRowCard(
+                                    item = h,
+                                    timeLabel = formatRelativeTime(now - h.updatedAt),
+                                    badgeColor = EmeraldSoft,
+                                    badgeTextColor = EmeraldDeep,
+                                    onClick = {
+                                        if (hSurah != null) onOpenSurah(hSurah, h.lastAyah)
+                                    }
+                                )
+                            }
+                        }
+
+                        // List 2: Terakhir Dibaca (Bookmark + surat >= 3 hari tidak dibuka)
+                        item {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Bookmark,
+                                    contentDescription = null,
+                                    tint = EmeraldDeep,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "Terakhir Dibaca",
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = TextPrimary
+                                )
+                            }
+                        }
+
+                        if (bookmark != null) {
+                            item {
+                                val bmSurah = surahs.find { it.number == bookmark.surahNumber }
+                                if (bmSurah != null) {
+                                    Surface(
+                                        onClick = { onOpenSurah(bmSurah, bookmark.ayahNumber) },
+                                        shape = RoundedCornerShape(16.dp),
+                                        shadowElevation = 3.dp,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .background(
+                                                    Brush.horizontalGradient(
+                                                        listOf(EmeraldDeep, EmeraldPrimary)
+                                                    )
+                                                )
+                                                .padding(14.dp),
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(40.dp)
+                                                    .clip(RoundedCornerShape(11.dp))
+                                                    .background(Color.White.copy(alpha = 0.2f)),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.Bookmark,
+                                                    contentDescription = null,
+                                                    tint = GoldAccent,
+                                                    modifier = Modifier.size(22.dp)
+                                                )
+                                            }
+                                            Spacer(modifier = Modifier.width(12.dp))
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Text(
+                                                    text = "Penanda Terakhir Dibaca",
+                                                    fontSize = 10.5.sp,
+                                                    color = Color.White.copy(alpha = 0.85f)
+                                                )
+                                                Text(
+                                                    text = "${bookmark.surahName} • Ayat ${bookmark.ayahNumber}",
+                                                    fontSize = 14.5.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = Color.White
+                                                )
+                                            }
+                                            Icon(
+                                                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                                contentDescription = null,
+                                                tint = Color.White,
+                                                modifier = Modifier.size(22.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        if (lamaDibacaList.isEmpty() && bookmark == null) {
+                            item {
+                                Text(
+                                    text = "Surat yang sudah lebih dari 3 hari tidak dibuka akan pindah ke daftar ini.",
+                                    fontSize = 12.5.sp,
+                                    color = TextSecondary,
+                                    modifier = Modifier.padding(vertical = 6.dp)
+                                )
+                            }
+                        } else {
+                            items(lamaDibacaList, key = { "lama_${it.surahNumber}" }) { h ->
+                                val hSurah = surahs.find { it.number == h.surahNumber }
+                                HistorySurahRowCard(
+                                    item = h,
+                                    timeLabel = formatRelativeTime(now - h.updatedAt),
+                                    badgeColor = Color(0xFFFEF3C7),
+                                    badgeTextColor = Color(0xFFB45309),
+                                    onClick = {
+                                        if (hSurah != null) onOpenSurah(hSurah, h.lastAyah)
+                                    }
+                                )
                             }
                         }
                     }
@@ -2191,6 +2295,107 @@ private fun MushafAyahActionDialog(
                     }
                 }
             }
+        }
+    }
+}
+
+private fun formatRelativeTime(diffMs: Long): String {
+    val mins = diffMs / 60_000L
+    val hours = mins / 60L
+    val days = hours / 24L
+    return when {
+        mins < 2 -> "Baru saja"
+        mins < 60 -> "$mins menit lalu"
+        hours < 24 -> "$hours jam lalu"
+        days == 1L -> "Kemarin"
+        else -> "$days hari lalu"
+    }
+}
+
+@Composable
+private fun HistorySurahRowCard(
+    item: SurahHistoryItem,
+    timeLabel: String,
+    badgeColor: Color,
+    badgeTextColor: Color,
+    onClick: () -> Unit
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        color = Color.White,
+        shadowElevation = 2.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(EmeraldSoft)
+                    .border(
+                        1.dp,
+                        EmeraldPrimary.copy(alpha = 0.3f),
+                        RoundedCornerShape(12.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "${item.surahNumber}",
+                    fontSize = 13.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = EmeraldDeep
+                )
+            }
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = item.surahName,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = "Ayat ${item.lastAyah}",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = EmeraldDeep
+                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(badgeColor)
+                            .padding(horizontal = 8.dp, vertical = 2.dp)
+                    ) {
+                        Text(
+                            text = timeLabel,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = badgeTextColor
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Text(
+                text = item.arabicName,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = EmeraldDeep
+            )
         }
     }
 }
