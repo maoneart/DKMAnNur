@@ -7,6 +7,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,8 +28,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
@@ -339,36 +346,47 @@ private fun MediaZoomShareView(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    ShareTargetButton(
+                    ShareLogoButton(
                         label = "Status WA",
-                        icon = Icons.Rounded.Chat,
-                        bgColor = Color(0xFF22C55E),
                         onClick = { onShareTo("com.whatsapp", "WhatsApp") },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
+                        logoContent = { WhatsAppLogoIcon() }
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    ShareTargetButton(
+                    ShareLogoButton(
                         label = "Instagram",
-                        icon = Icons.Rounded.PhotoCamera,
-                        bgColor = Color(0xFFE1306C),
                         onClick = { onShareTo("com.instagram.android", "Instagram") },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
+                        logoContent = { InstagramLogoIcon() }
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    ShareTargetButton(
+                    ShareLogoButton(
                         label = "Facebook",
-                        icon = Icons.Rounded.Public,
-                        bgColor = Color(0xFF1877F2),
                         onClick = { onShareTo("com.facebook.katana", "Facebook") },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
+                        logoContent = { FacebookLogoIcon() }
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    ShareTargetButton(
+                    ShareLogoButton(
                         label = "Lainnya",
-                        icon = Icons.Rounded.Share,
-                        bgColor = Color(0xFF0B856A),
                         onClick = { onShareTo(null, "Aplikasi Lain") },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
+                        logoContent = {
+                            Box(
+                                modifier = Modifier
+                                    .size(46.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFF0B856A)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Share,
+                                    contentDescription = "Lainnya",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                            }
+                        }
                     )
                 }
             }
@@ -377,12 +395,11 @@ private fun MediaZoomShareView(
 }
 
 @Composable
-private fun ShareTargetButton(
+private fun ShareLogoButton(
     label: String,
-    icon: ImageVector,
-    bgColor: Color,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    logoContent: @Composable () -> Unit
 ) {
     Column(
         modifier = modifier
@@ -391,25 +408,117 @@ private fun ShareTargetButton(
             .padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .clip(CircleShape)
-                .background(bgColor),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = Color.White,
-                modifier = Modifier.size(22.dp)
-            )
-        }
+        logoContent()
         Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = label,
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
+            color = Color.White
+        )
+    }
+}
+
+@Composable
+private fun WhatsAppLogoIcon() {
+    Box(
+        modifier = Modifier
+            .size(46.dp)
+            .clip(CircleShape)
+            .background(Color(0xFF25D366)),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.size(28.dp)) {
+            val w = size.width
+            val h = size.height
+            // White speech bubble outline
+            drawCircle(
+                color = Color.White,
+                radius = w * 0.42f,
+                center = Offset(w * 0.52f, h * 0.48f),
+                style = Stroke(width = 2.3.dp.toPx())
+            )
+            // Tail at bottom-left
+            val tail = Path().apply {
+                moveTo(w * 0.22f, h * 0.72f)
+                lineTo(w * 0.12f, h * 0.90f)
+                lineTo(w * 0.34f, h * 0.82f)
+                close()
+            }
+            drawPath(tail, color = Color.White)
+            // Phone receiver inside
+            drawArc(
+                color = Color.White,
+                startAngle = 30f,
+                sweepAngle = 140f,
+                useCenter = false,
+                topLeft = Offset(w * 0.34f, h * 0.30f),
+                size = Size(w * 0.36f, h * 0.36f),
+                style = Stroke(width = 2.6.dp.toPx(), cap = StrokeCap.Round)
+            )
+        }
+    }
+}
+
+@Composable
+private fun InstagramLogoIcon() {
+    Box(
+        modifier = Modifier
+            .size(46.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(
+                Brush.linearGradient(
+                    listOf(
+                        Color(0xFFF58529),
+                        Color(0xFFDD2A7B),
+                        Color(0xFF8134AF),
+                        Color(0xFF515BD4)
+                    )
+                )
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.size(26.dp)) {
+            val w = size.width
+            val h = size.height
+            // Outer rounded square
+            drawRoundRect(
+                color = Color.White,
+                topLeft = Offset(w * 0.08f, h * 0.08f),
+                size = Size(w * 0.84f, h * 0.84f),
+                cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx()),
+                style = Stroke(width = 2.2.dp.toPx())
+            )
+            // Inner camera lens circle
+            drawCircle(
+                color = Color.White,
+                radius = w * 0.21f,
+                center = Offset(w * 0.5f, h * 0.5f),
+                style = Stroke(width = 2.2.dp.toPx())
+            )
+            // Top-right flash dot
+            drawCircle(
+                color = Color.White,
+                radius = 1.8.dp.toPx(),
+                center = Offset(w * 0.74f, h * 0.26f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun FacebookLogoIcon() {
+    Box(
+        modifier = Modifier
+            .size(46.dp)
+            .clip(CircleShape)
+            .background(Color(0xFF1877F2)),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "f",
+            fontSize = 30.sp,
+            fontWeight = FontWeight.ExtraBold,
             color = Color.White
         )
     }

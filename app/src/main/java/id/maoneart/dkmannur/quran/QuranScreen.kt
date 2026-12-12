@@ -38,6 +38,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -1143,73 +1145,118 @@ private fun SurahDetailView(
                             if (bookmark?.surahNumber == pageSurah.number) bookmark.ayahNumber else null
 
                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                            // Cordoba-style double ornamental Mushaf frame
-                            Box(
+                            val firstAyahNum = pageAyahs.firstOrNull()?.number ?: 1
+                            val juzNum = getJuzForSurahAyah(pageSurah.number, firstAyahNum)
+                            val cordobaPageBg = if (isNightMode) Color(0xFF131B18) else Color(0xFFFFFDF7)
+
+                            Column(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .padding(horizontal = if (isFocusMode) 6.dp else 10.dp, vertical = 8.dp)
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .background(pageBgColor)
-                                    .border(2.dp, outerFrameColor, RoundedCornerShape(14.dp))
-                                    .padding(4.dp)
-                                    .border(1.dp, innerFrameColor, RoundedCornerShape(10.dp))
+                                    .background(cordobaPageBg)
+                                    .clickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = null
+                                    ) { isFocusMode = !isFocusMode }
+                                    .padding(horizontal = if (isFocusMode) 4.dp else 8.dp, vertical = 6.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                Column(
+                                // Cordoba Top 3 Capsules: JUZ | Page | Surah Name
+                                Row(
                                     modifier = Modifier
-                                        .fillMaxSize()
-                                        .clickable(
-                                            interactionSource = remember { MutableInteractionSource() },
-                                            indication = null
-                                        ) { isFocusMode = !isFocusMode }
-                                        .verticalScroll(rememberScrollState())
-                                        .padding(
-                                            horizontal = if (isFocusMode) 12.dp else 14.dp,
-                                            vertical = if (isFocusMode) 14.dp else 12.dp
-                                        ),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = if (pageSurah.number == 1 || (pageData.totalPagesInSurah == 1 && pageAyahs.size <= 7)) {
-                                        Arrangement.Center
-                                    } else {
-                                        Arrangement.Top
-                                    }
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    if (pageData.pageInSurah == 1) {
-                                        MushafSurahHeaderCard(surah = pageSurah, isNightMode = isNightMode, quranFont = quranFont)
-                                        Spacer(modifier = Modifier.height(12.dp))
-                                        if (showBismillah) {
-                                            Text(
-                                                text = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
-                                                fontSize = (zoomedFontSize * 0.90f).sp,
-                                                fontFamily = quranFont,
-                                                color = pageTextColor,
-                                                textAlign = TextAlign.Center,
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .padding(bottom = 10.dp)
-                                            )
-                                        }
-                                    }
-
-                                    MushafPageFlowText(
-                                        ayahs = pageAyahs,
-                                        arabicFontSize = zoomedFontSize,
-                                        quranFont = quranFont,
-                                        textColor = pageTextColor,
-                                        markerColor = ayahMarkerColor,
-                                        highlightedAyah = if (activeSurah.number == pageSurah.number) highlightedAyah else null,
-                                        bookmarkedAyah = bookmarkedInSurah,
-                                        centerAlign = pageSurah.number == 1,
-                                        onSingleTap = { isFocusMode = !isFocusMode },
-                                        onAyahLongPress = { ayah -> tappedAyah = pageSurah to ayah }
+                                    CordobaHeaderPill(
+                                        text = "JUZ $juzNum",
+                                        isNightMode = isNightMode
                                     )
+                                    CordobaHeaderPill(
+                                        text = "${globalIndex + 1}",
+                                        isNightMode = isNightMode
+                                    )
+                                    CordobaHeaderPill(
+                                        text = "${pageSurah.number}. ${pageSurah.latinName}",
+                                        isNightMode = isNightMode
+                                    )
+                                }
 
-                                    Spacer(modifier = Modifier.height(14.dp))
+                                Spacer(modifier = Modifier.height(4.dp))
 
+                                // Cordoba-style double ornamental Mushaf frame
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(pageBgColor)
+                                        .border(2.5.dp, outerFrameColor, RoundedCornerShape(10.dp))
+                                        .padding(3.dp)
+                                        .border(1.2.dp, innerFrameColor, RoundedCornerShape(7.dp))
+                                ) {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .verticalScroll(rememberScrollState())
+                                            .padding(
+                                                horizontal = if (isFocusMode) 10.dp else 12.dp,
+                                                vertical = if (isFocusMode) 12.dp else 10.dp
+                                            ),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = if (pageSurah.number == 1 || (pageData.totalPagesInSurah == 1 && pageAyahs.size <= 7)) {
+                                            Arrangement.Center
+                                        } else {
+                                            Arrangement.Top
+                                        }
+                                    ) {
+                                        if (pageData.pageInSurah == 1) {
+                                            MushafSurahHeaderCard(surah = pageSurah, isNightMode = isNightMode, quranFont = quranFont)
+                                            Spacer(modifier = Modifier.height(10.dp))
+                                            if (showBismillah) {
+                                                Text(
+                                                    text = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                                                    fontSize = (zoomedFontSize * 0.90f).sp,
+                                                    fontFamily = quranFont,
+                                                    color = pageTextColor,
+                                                    textAlign = TextAlign.Center,
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .padding(bottom = 8.dp)
+                                                )
+                                            }
+                                        }
+
+                                        MushafPageFlowText(
+                                            ayahs = pageAyahs,
+                                            arabicFontSize = zoomedFontSize,
+                                            quranFont = quranFont,
+                                            textColor = pageTextColor,
+                                            markerColor = ayahMarkerColor,
+                                            lineGuideColor = if (isNightMode) Color(0xFF24332E) else Color(0xFFE5DFD0),
+                                            highlightedAyah = if (activeSurah.number == pageSurah.number) highlightedAyah else null,
+                                            bookmarkedAyah = bookmarkedInSurah,
+                                            centerAlign = pageSurah.number == 1,
+                                            onSingleTap = { isFocusMode = !isFocusMode },
+                                            onAyahLongPress = { ayah -> tappedAyah = pageSurah to ayah }
+                                        )
+                                    }
+                                }
+
+                                // Bottom Cordoba Page Number Capsule
+                                Box(
+                                    modifier = Modifier
+                                        .offset(y = (-6).dp)
+                                        .clip(RoundedCornerShape(50))
+                                        .background(cordobaPageBg)
+                                        .border(1.2.dp, innerFrameColor, RoundedCornerShape(50))
+                                        .padding(horizontal = 14.dp, vertical = 2.dp)
+                                ) {
                                     Text(
-                                        text = "﴿ ${toArabicDigits(globalIndex + 1)} ﴾",
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = ayahMarkerColor
+                                        text = "${globalIndex + 1}",
+                                        fontSize = 11.5.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = if (isNightMode) Color(0xFFEAF2EE) else TextPrimary
                                     )
                                 }
                             }
@@ -2209,6 +2256,73 @@ private fun MushafSurahHeaderCard(surah: SurahData, isNightMode: Boolean, quranF
     }
 }
 
+private fun getJuzForSurahAyah(surahNumber: Int, ayahNumber: Int): Int {
+    val starts = listOf(
+        1 to 1, 2 to 142, 2 to 253, 3 to 93, 4 to 24, 4 to 148, 5 to 82, 6 to 111, 7 to 88, 8 to 41,
+        9 to 93, 11 to 6, 12 to 53, 15 to 1, 17 to 1, 18 to 75, 21 to 1, 23 to 1, 25 to 21, 27 to 56,
+        29 to 46, 33 to 31, 36 to 28, 39 to 32, 41 to 47, 46 to 1, 51 to 31, 58 to 1, 67 to 1, 78 to 1
+    )
+    var juz = 1
+    for (i in starts.indices) {
+        val (s, a) = starts[i]
+        if (surahNumber > s || (surahNumber == s && ayahNumber >= a)) {
+            juz = i + 1
+        }
+    }
+    return juz
+}
+
+@Composable
+private fun CordobaHeaderPill(text: String, isNightMode: Boolean) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(if (isNightMode) Color(0xFF1A2521) else Color(0xFFFFFDF7))
+            .border(1.2.dp, Color(0xFFC8A45D), RoundedCornerShape(50))
+            .padding(horizontal = 12.dp, vertical = 3.dp)
+    ) {
+        Text(
+            text = text,
+            fontSize = 11.5.sp,
+            fontWeight = FontWeight.Bold,
+            color = if (isNightMode) Color(0xFFEAF2EE) else TextPrimary
+        )
+    }
+}
+
+private fun AnnotatedString.Builder.appendCordobaTajweedArabic(
+    text: String,
+    defaultColor: Color,
+    highlightBg: Color
+) {
+    val qalqalahLetters = setOf('ق', 'ط', 'ب', 'ج', 'د')
+    val sukun = '\u0652'
+    val shadda = '\u0651'
+    val maddah = '\u0653'
+    val tanwin = setOf('\u064B', '\u064C', '\u064D')
+
+    var i = 0
+    while (i < text.length) {
+        val ch = text[i]
+        var end = i + 1
+        while (end < text.length && text[end] in '\u064B'..'\u0670') {
+            end++
+        }
+        val cluster = text.substring(i, end)
+        val color = when {
+            maddah in cluster -> Color(0xFFD32F2F) // Mad (Red)
+            (ch == 'ن' || ch == 'م') && shadda in cluster -> Color(0xFFC2185B) // Ghunnah (Magenta)
+            ch in qalqalahLetters && sukun in cluster -> Color(0xFF1976D2) // Qalqalah (Blue)
+            (ch == 'ن' && sukun in cluster) || cluster.any { it in tanwin } -> Color(0xFF00796B) // Nun Sukun / Tanwin (Green)
+            else -> defaultColor
+        }
+        withStyle(SpanStyle(color = color, background = highlightBg)) {
+            append(cluster)
+        }
+        i = end
+    }
+}
+
 @Composable
 private fun MushafPageFlowText(
     ayahs: List<AyahData>,
@@ -2216,6 +2330,7 @@ private fun MushafPageFlowText(
     quranFont: FontFamily,
     textColor: Color,
     markerColor: Color,
+    lineGuideColor: Color,
     highlightedAyah: Int?,
     bookmarkedAyah: Int?,
     centerAlign: Boolean,
@@ -2226,15 +2341,9 @@ private fun MushafPageFlowText(
         buildAnnotatedString {
             ayahs.forEachIndexed { idx, ayah ->
                 val isMarked = ayah.number == highlightedAyah || ayah.number == bookmarkedAyah
+                val hlBg = if (isMarked) Color(0xFFDDF3E8) else Color.Transparent
                 pushStringAnnotation(tag = "AYAH", annotation = ayah.number.toString())
-                withStyle(
-                    SpanStyle(
-                        color = if (isMarked) EmeraldDeep else textColor,
-                        background = if (isMarked) Color(0xFFDDF3E8) else Color.Transparent
-                    )
-                ) {
-                    append(ayah.arabic.trim())
-                }
+                appendCordobaTajweedArabic(ayah.arabic.trim(), textColor, hlBg)
                 append(" ")
                 withStyle(
                     SpanStyle(
@@ -2267,6 +2376,20 @@ private fun MushafPageFlowText(
             onTextLayout = { layoutResult = it },
             modifier = Modifier
                 .fillMaxWidth()
+                .drawBehind {
+                    val lr = layoutResult ?: return@drawBehind
+                    if (!centerAlign) {
+                        for (line in 0 until lr.lineCount) {
+                            val y = lr.getLineBottom(line) - 2.dp.toPx()
+                            drawLine(
+                                color = lineGuideColor,
+                                start = Offset(0f, y),
+                                end = Offset(size.width, y),
+                                strokeWidth = 0.8.dp.toPx()
+                            )
+                        }
+                    }
+                }
                 .pointerInput(ayahs) {
                     detectTapGestures(
                         onTap = { onSingleTap() },
