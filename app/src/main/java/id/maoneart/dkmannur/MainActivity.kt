@@ -8,12 +8,17 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import id.maoneart.dkmannur.calendar.HijriCalendarScreen
+import id.maoneart.dkmannur.menu.AllMenusScreen
+import id.maoneart.dkmannur.menu.DkmMenuItem
+import id.maoneart.dkmannur.menu.MenuCatalog
+import id.maoneart.dkmannur.menu.MenuPreferences
 import id.maoneart.dkmannur.prayer.NextPrayerCountdown
 import id.maoneart.dkmannur.prayer.PrayerAlarmScheduler
 import id.maoneart.dkmannur.prayer.PrayerLocationHelper
 import id.maoneart.dkmannur.prayer.PrayerPreferences
 import id.maoneart.dkmannur.prayer.PrayerScheduleScreen
 import id.maoneart.dkmannur.prayer.PrayerTimeCalculator
+import id.maoneart.dkmannur.prayer.QiblaCompassScreen
 import java.util.Calendar
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -94,6 +99,7 @@ data class ComingSoonFeature(
 )
 
 data class MenuGridItem(
+    val id: String,
     val title: String,
     val icon: ImageVector,
     val bgBrush: Brush,
@@ -116,6 +122,9 @@ fun DkmMainScreen() {
     var showQuranScreen by remember { mutableStateOf(false) }
     var showPrayerScreen by remember { mutableStateOf(false) }
     var showCalendarScreen by remember { mutableStateOf(false) }
+    var showAllMenusScreen by remember { mutableStateOf(false) }
+    var showQiblaDirect by remember { mutableStateOf(false) }
+    var shortcutIds by remember { mutableStateOf(MenuPreferences.getHomeShortcutIds(context)) }
 
     var prayerLocation by remember { mutableStateOf(PrayerPreferences.getLocation(context)) }
     var nowCal by remember { mutableStateOf(Calendar.getInstance()) }
@@ -168,6 +177,79 @@ fun DkmMainScreen() {
         activeComingSoon = ComingSoonFeature(title, sub, icon, color)
     }
 
+    val handleMenuAction: (DkmMenuItem) -> Unit = { menu ->
+        when (menu.id) {
+            "quran" -> {
+                showAllMenusScreen = false
+                showQuranScreen = true
+            }
+            "prayer" -> {
+                showAllMenusScreen = false
+                showPrayerScreen = true
+            }
+            "qibla" -> {
+                showAllMenusScreen = false
+                showQiblaDirect = true
+            }
+            "calendar" -> {
+                showAllMenusScreen = false
+                showCalendarScreen = true
+            }
+            "video" -> {
+                val ytUrl = "https://youtube.com/@an-nurmediacenter813?si=PyaXKczC6vaLJBWz"
+                try {
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(ytUrl))
+                    context.startActivity(intent)
+                } catch (_: Exception) {
+                    Toast.makeText(context, "Tidak dapat membuka YouTube", Toast.LENGTH_SHORT).show()
+                }
+            }
+            else -> {
+                openComingSoon(
+                    menu.fullTitle,
+                    menu.comingSoonDesc.ifBlank {
+                        "Layanan ${menu.fullTitle} Masjid An-Nur PT. Indonesia Chemi-Con sedang dalam tahap pengembangan."
+                    },
+                    menu.icon,
+                    menu.accentColor
+                )
+            }
+        }
+    }
+
+    if (showQiblaDirect) {
+        val deg = remember(prayerLocation) {
+            PrayerTimeCalculator.calculateQiblaDirection(prayerLocation.lat, prayerLocation.lon)
+        }
+        QiblaCompassScreen(
+            location = prayerLocation,
+            qiblaDegrees = deg,
+            onBack = { showQiblaDirect = false }
+        )
+        return
+    }
+
+    if (showAllMenusScreen) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            AllMenusScreen(
+                currentShortcutIds = shortcutIds,
+                onShortcutsSaved = { newIds ->
+                    MenuPreferences.saveHomeShortcutIds(context, newIds)
+                    shortcutIds = MenuPreferences.getHomeShortcutIds(context)
+                },
+                onOpenMenu = handleMenuAction,
+                onBack = { showAllMenusScreen = false }
+            )
+            if (activeComingSoon != null) {
+                ComingSoonDialog(
+                    feature = activeComingSoon!!,
+                    onDismiss = { activeComingSoon = null }
+                )
+            }
+        }
+        return
+    }
+
     val banners = remember {
         listOf(
             AdBannerItem(
@@ -194,57 +276,25 @@ fun DkmMainScreen() {
         )
     }
 
-    val menuItems = remember {
-        listOf(
-            MenuGridItem(
-                title = "Al-Qur'an\nDigital",
-                icon = Icons.Rounded.MenuBook,
-                bgBrush = Brush.linearGradient(listOf(Color(0xFF10A884), Color(0xFF0A7D61))),
-                accentColor = Color(0xFF0A7D61)
-            ),
-            MenuGridItem(
-                title = "Video\nDakwah",
-                icon = Icons.Rounded.PlayArrow,
-                bgBrush = Brush.linearGradient(listOf(Color(0xFF7B5CFA), Color(0xFF5634E6))),
-                accentColor = Color(0xFF5634E6)
-            ),
-            MenuGridItem(
-                title = "Jadwal\nSholat",
-                icon = Icons.Rounded.Schedule,
-                bgBrush = Brush.linearGradient(listOf(Color(0xFFFFA534), Color(0xFFF2790C))),
-                accentColor = Color(0xFFF2790C)
-            ),
-            MenuGridItem(
-                title = "Kalender\nHijriah",
-                icon = Icons.Rounded.CalendarMonth,
-                bgBrush = Brush.linearGradient(listOf(Color(0xFFFF5C8A), Color(0xFFE02B5F))),
-                accentColor = Color(0xFFE02B5F)
-            ),
-            MenuGridItem(
-                title = "Profil\nMasjid",
-                icon = Icons.Rounded.Mosque,
-                bgBrush = Brush.linearGradient(listOf(Color(0xFF289DF8), Color(0xFF0D74D1))),
-                accentColor = Color(0xFF0D74D1)
-            ),
-            MenuGridItem(
-                title = "Pengurus\nDKM",
-                icon = Icons.Rounded.Groups,
-                bgBrush = Brush.linearGradient(listOf(Color(0xFF39C16C), Color(0xFF1D964B))),
-                accentColor = Color(0xFF1D964B)
-            ),
-            MenuGridItem(
-                title = "Artikel\nIslami",
-                icon = Icons.Rounded.Article,
-                bgBrush = Brush.linearGradient(listOf(Color(0xFF3688FA), Color(0xFF1A62D6))),
-                accentColor = Color(0xFF1A62D6)
-            ),
-            MenuGridItem(
-                title = "Lainnya",
-                icon = Icons.Rounded.GridView,
-                bgBrush = Brush.linearGradient(listOf(Color(0xFFE2D9FB), Color(0xFFD2C4FA))),
-                iconTint = Color(0xFF6B46E5),
-                accentColor = Color(0xFF6B46E5)
-            )
+    val menuItems = remember(shortcutIds) {
+        val selected = shortcutIds.mapNotNull { id ->
+            MenuCatalog.getById(id)?.let { item ->
+                MenuGridItem(
+                    id = item.id,
+                    title = item.gridLabel,
+                    icon = item.icon,
+                    bgBrush = item.bgBrush,
+                    accentColor = item.accentColor
+                )
+            }
+        }
+        selected + MenuGridItem(
+            id = "lainnya",
+            title = "Lainnya",
+            icon = Icons.Rounded.GridView,
+            bgBrush = Brush.linearGradient(listOf(Color(0xFFE2D9FB), Color(0xFFD2C4FA))),
+            iconTint = Color(0xFF6B46E5),
+            accentColor = Color(0xFF6B46E5)
         )
     }
 
@@ -323,38 +373,10 @@ fun DkmMainScreen() {
                 FeatureMenuGrid(
                     items = menuItems,
                     onItemClick = { item ->
-                        when {
-                            item.title.startsWith("Al-Qur'an") -> {
-                                showQuranScreen = true
-                            }
-                            item.title.startsWith("Jadwal") -> {
-                                showPrayerScreen = true
-                            }
-                            item.title.startsWith("Kalender") -> {
-                                showCalendarScreen = true
-                            }
-                            item.title.startsWith("Video") -> {
-                                val ytUrl = "https://youtube.com/@an-nurmediacenter813?si=PyaXKczC6vaLJBWz"
-                                try {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(ytUrl))
-                                    context.startActivity(intent)
-                                } catch (e: Exception) {
-                                    Toast.makeText(
-                                        context,
-                                        "Tidak dapat membuka YouTube",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                }
-                            }
-                            else -> {
-                                val cleanTitle = item.title.replace("\n", " ")
-                                openComingSoon(
-                                    cleanTitle,
-                                    "Layanan $cleanTitle Masjid An-Nur PT. Indonesia Chemi-Con sedang dalam tahap pengembangan.",
-                                    item.icon,
-                                    item.accentColor
-                                )
-                            }
+                        if (item.id == "lainnya") {
+                            showAllMenusScreen = true
+                        } else {
+                            MenuCatalog.getById(item.id)?.let(handleMenuAction)
                         }
                     }
                 )
