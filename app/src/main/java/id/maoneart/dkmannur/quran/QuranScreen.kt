@@ -50,8 +50,11 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import id.maoneart.dkmannur.R
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -985,9 +988,12 @@ private fun SurahDetailView(
         label = "focusZoom"
     )
 
-    val pageBgColor = if (isNightMode) Color(0xFF131B18) else Color.White
-    val pageTextColor = if (isNightMode) Color(0xFFEAF2EE) else Color(0xFF141A17)
-    val ayahMarkerColor = if (isNightMode) Color(0xFF6EE7B7) else Color(0xFF8D6E63)
+    val pageBgColor = if (isNightMode) Color(0xFF131B18) else Color(0xFFFDF8EA)
+    val pageTextColor = if (isNightMode) Color(0xFFEAF2EE) else Color(0xFF1A1E1C)
+    val ayahMarkerColor = if (isNightMode) Color(0xFF6EE7B7) else Color(0xFF9C7A3C)
+    val outerFrameColor = if (isNightMode) Color(0xFF2B5B4A) else Color(0xFF0E7A5F)
+    val innerFrameColor = if (isNightMode) Color(0xFF9C7A3C).copy(alpha = 0.6f) else Color(0xFFC8A45D)
+    val quranFont = remember { FontFamily(Font(R.font.amiri_quran)) }
 
     Column(
         modifier = Modifier
@@ -1137,62 +1143,75 @@ private fun SurahDetailView(
                             if (bookmark?.surahNumber == pageSurah.number) bookmark.ayahNumber else null
 
                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                            Column(
+                            // Cordoba-style double ornamental Mushaf frame
+                            Box(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .clickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null
-                                    ) { isFocusMode = !isFocusMode }
-                                    .verticalScroll(rememberScrollState())
-                                    .padding(
-                                        horizontal = if (isFocusMode) 14.dp else 18.dp,
-                                        vertical = if (isFocusMode) 18.dp else 14.dp
-                                    ),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = if (pageSurah.number == 1 || (pageData.totalPagesInSurah == 1 && pageAyahs.size <= 7)) {
-                                    Arrangement.Center
-                                } else {
-                                    Arrangement.Top
-                                }
+                                    .padding(horizontal = if (isFocusMode) 6.dp else 10.dp, vertical = 8.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(pageBgColor)
+                                    .border(2.dp, outerFrameColor, RoundedCornerShape(14.dp))
+                                    .padding(4.dp)
+                                    .border(1.dp, innerFrameColor, RoundedCornerShape(10.dp))
                             ) {
-                                if (pageData.pageInSurah == 1) {
-                                    MushafSurahHeaderCard(surah = pageSurah, isNightMode = isNightMode)
-                                    Spacer(modifier = Modifier.height(14.dp))
-                                    if (showBismillah) {
-                                        Text(
-                                            text = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
-                                            fontSize = (zoomedFontSize * 0.92f).sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = pageTextColor,
-                                            textAlign = TextAlign.Center,
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(bottom = 12.dp)
-                                        )
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .clickable(
+                                            interactionSource = remember { MutableInteractionSource() },
+                                            indication = null
+                                        ) { isFocusMode = !isFocusMode }
+                                        .verticalScroll(rememberScrollState())
+                                        .padding(
+                                            horizontal = if (isFocusMode) 12.dp else 14.dp,
+                                            vertical = if (isFocusMode) 14.dp else 12.dp
+                                        ),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = if (pageSurah.number == 1 || (pageData.totalPagesInSurah == 1 && pageAyahs.size <= 7)) {
+                                        Arrangement.Center
+                                    } else {
+                                        Arrangement.Top
                                     }
+                                ) {
+                                    if (pageData.pageInSurah == 1) {
+                                        MushafSurahHeaderCard(surah = pageSurah, isNightMode = isNightMode, quranFont = quranFont)
+                                        Spacer(modifier = Modifier.height(12.dp))
+                                        if (showBismillah) {
+                                            Text(
+                                                text = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                                                fontSize = (zoomedFontSize * 0.90f).sp,
+                                                fontFamily = quranFont,
+                                                color = pageTextColor,
+                                                textAlign = TextAlign.Center,
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(bottom = 10.dp)
+                                            )
+                                        }
+                                    }
+
+                                    MushafPageFlowText(
+                                        ayahs = pageAyahs,
+                                        arabicFontSize = zoomedFontSize,
+                                        quranFont = quranFont,
+                                        textColor = pageTextColor,
+                                        markerColor = ayahMarkerColor,
+                                        highlightedAyah = if (activeSurah.number == pageSurah.number) highlightedAyah else null,
+                                        bookmarkedAyah = bookmarkedInSurah,
+                                        centerAlign = pageSurah.number == 1,
+                                        onSingleTap = { isFocusMode = !isFocusMode },
+                                        onAyahLongPress = { ayah -> tappedAyah = pageSurah to ayah }
+                                    )
+
+                                    Spacer(modifier = Modifier.height(14.dp))
+
+                                    Text(
+                                        text = "﴿ ${toArabicDigits(globalIndex + 1)} ﴾",
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = ayahMarkerColor
+                                    )
                                 }
-
-                                MushafPageFlowText(
-                                    ayahs = pageAyahs,
-                                    arabicFontSize = zoomedFontSize,
-                                    textColor = pageTextColor,
-                                    markerColor = ayahMarkerColor,
-                                    highlightedAyah = if (activeSurah.number == pageSurah.number) highlightedAyah else null,
-                                    bookmarkedAyah = bookmarkedInSurah,
-                                    centerAlign = pageSurah.number == 1,
-                                    onSingleTap = { isFocusMode = !isFocusMode },
-                                    onAyahLongPress = { ayah -> tappedAyah = pageSurah to ayah }
-                                )
-
-                                Spacer(modifier = Modifier.height(16.dp))
-
-                                Text(
-                                    text = "${globalIndex + 1}",
-                                    fontSize = 11.5.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = if (isNightMode) Color(0xFF9CA3AF) else TextSecondary
-                                )
                             }
                         }
                     }
@@ -2140,7 +2159,7 @@ private fun paginateSurahForMushaf(surah: SurahData): List<List<AyahData>> {
 }
 
 @Composable
-private fun MushafSurahHeaderCard(surah: SurahData, isNightMode: Boolean) {
+private fun MushafSurahHeaderCard(surah: SurahData, isNightMode: Boolean, quranFont: FontFamily) {
     val bgTint = if (isNightMode) Color(0xFF1A2D26) else Color(0xFFE7F9F1)
     val borderTint = if (isNightMode) Color(0xFF2D6A56) else Color(0xFF34B38A)
     val textTint = if (isNightMode) Color(0xFFEAF2EE) else TextPrimary
@@ -2169,13 +2188,13 @@ private fun MushafSurahHeaderCard(surah: SurahData, isNightMode: Boolean) {
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
                     .background(if (isNightMode) Color(0xFF121C18) else Color(0xFFFFFCF7))
-                    .border(1.dp, Color(0xFFB59A7B), RoundedCornerShape(50))
+                    .border(1.dp, Color(0xFFC8A45D), RoundedCornerShape(50))
                     .padding(horizontal = 16.dp, vertical = 4.dp)
             ) {
                 Text(
                     text = "سورة ${surah.arabicName}",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontSize = 19.sp,
+                    fontFamily = quranFont,
                     color = textTint
                 )
             }
@@ -2194,6 +2213,7 @@ private fun MushafSurahHeaderCard(surah: SurahData, isNightMode: Boolean) {
 private fun MushafPageFlowText(
     ayahs: List<AyahData>,
     arabicFontSize: Float,
+    quranFont: FontFamily,
     textColor: Color,
     markerColor: Color,
     highlightedAyah: Int?,
@@ -2210,8 +2230,7 @@ private fun MushafPageFlowText(
                 withStyle(
                     SpanStyle(
                         color = if (isMarked) EmeraldDeep else textColor,
-                        background = if (isMarked) Color(0xFFDDF3E8) else Color.Transparent,
-                        fontWeight = if (isMarked) FontWeight.SemiBold else FontWeight.Normal
+                        background = if (isMarked) Color(0xFFDDF3E8) else Color.Transparent
                     )
                 ) {
                     append(ayah.arabic.trim())
@@ -2221,7 +2240,7 @@ private fun MushafPageFlowText(
                     SpanStyle(
                         color = markerColor,
                         fontWeight = FontWeight.Bold,
-                        fontSize = (arabicFontSize * 0.80f).sp
+                        fontSize = (arabicFontSize * 0.78f).sp
                     )
                 ) {
                     append("﴿${toArabicDigits(ayah.number)}﴾")
@@ -2241,7 +2260,8 @@ private fun MushafPageFlowText(
             text = annotatedText,
             style = TextStyle(
                 fontSize = arabicFontSize.sp,
-                lineHeight = (arabicFontSize * 1.90f).sp,
+                fontFamily = quranFont,
+                lineHeight = (arabicFontSize * 2.05f).sp,
                 textAlign = if (centerAlign) TextAlign.Center else TextAlign.Justify
             ),
             onTextLayout = { layoutResult = it },
