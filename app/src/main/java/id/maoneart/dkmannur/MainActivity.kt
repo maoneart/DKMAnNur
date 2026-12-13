@@ -74,6 +74,9 @@ import id.maoneart.dkmannur.quran.QuranScreen
 import id.maoneart.dkmannur.maulid.MaulidRatibScreen
 import id.maoneart.dkmannur.kitab.KitabScreen
 import id.maoneart.dkmannur.tasbih.TasbihScreen
+import id.maoneart.dkmannur.wirid.WiridTahlilScreen
+import id.maoneart.dkmannur.zakat.ZakatCalculatorScreen
+import id.maoneart.dkmannur.infak.InfakScreen
 import id.maoneart.dkmannur.ui.theme.*
 import kotlinx.coroutines.delay
 
@@ -134,6 +137,9 @@ fun DkmMainScreen() {
     var showTasbihScreen by remember { mutableStateOf(false) }
     var showMaulidScreen by remember { mutableStateOf(false) }
     var showKitabScreen by remember { mutableStateOf(false) }
+    var showWiridScreen by remember { mutableStateOf(false) }
+    var showZakatScreen by remember { mutableStateOf(false) }
+    var showInfakScreen by remember { mutableStateOf(false) }
     var showMediaShareScreen by remember { mutableStateOf(false) }
     var profileInitialTab by remember { mutableStateOf<Int?>(null) }
     var shortcutIds by remember { mutableStateOf(MenuPreferences.getHomeShortcutIds(context)) }
@@ -222,6 +228,18 @@ fun DkmMainScreen() {
                 showAllMenusScreen = false
                 showKitabScreen = true
             }
+            "wirid_tahlil" -> {
+                showAllMenusScreen = false
+                showWiridScreen = true
+            }
+            "zakat" -> {
+                showAllMenusScreen = false
+                showZakatScreen = true
+            }
+            "donasi" -> {
+                showAllMenusScreen = false
+                showInfakScreen = true
+            }
             "media_share" -> {
                 showAllMenusScreen = false
                 showMediaShareScreen = true
@@ -284,6 +302,21 @@ fun DkmMainScreen() {
 
     if (showKitabScreen) {
         KitabScreen(onBackToHome = { showKitabScreen = false })
+        return
+    }
+
+    if (showWiridScreen) {
+        WiridTahlilScreen(onBackToHome = { showWiridScreen = false })
+        return
+    }
+
+    if (showZakatScreen) {
+        ZakatCalculatorScreen(onBackToHome = { showZakatScreen = false })
+        return
+    }
+
+    if (showInfakScreen) {
+        InfakScreen(onBackToHome = { showInfakScreen = false })
         return
     }
 

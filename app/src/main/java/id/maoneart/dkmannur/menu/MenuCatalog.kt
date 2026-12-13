@@ -103,6 +103,15 @@ object MenuCatalog {
             bgBrush = Brush.linearGradient(listOf(Color(0xFF15803D), Color(0xFF166534))),
             accentColor = Color(0xFF166534)
         ),
+        DkmMenuItem(
+            id = "wirid_tahlil",
+            gridLabel = "Wirid &\nTahlil",
+            fullTitle = "Wirid, Doa & Tahlil",
+            category = MenuCategory.IBADAH,
+            icon = Icons.Rounded.Mosque,
+            bgBrush = Brush.linearGradient(listOf(Color(0xFF059669), Color(0xFF047857))),
+            accentColor = Color(0xFF047857)
+        ),
 
         // Dakwah & Edukasi
         DkmMenuItem(
@@ -177,13 +186,12 @@ object MenuCatalog {
         ),
         DkmMenuItem(
             id = "donasi",
-            gridLabel = "Donasi\nMasjid",
-            fullTitle = "Donasi Masjid",
+            gridLabel = "Donasi &\nInfak",
+            fullTitle = "Donasi & Rekening Infak",
             category = MenuCategory.LAYANAN,
             icon = Icons.Rounded.VolunteerActivism,
             bgBrush = Brush.linearGradient(listOf(Color(0xFFF43F5E), Color(0xFFE11D48))),
-            accentColor = Color(0xFFE11D48),
-            comingSoonDesc = "Salurkan infak, sedekah, dan donasi pembangunan untuk kemakmuran Masjid An-Nur."
+            accentColor = Color(0xFFE11D48)
         ),
         DkmMenuItem(
             id = "kas",
@@ -197,13 +205,12 @@ object MenuCatalog {
         ),
         DkmMenuItem(
             id = "zakat",
-            gridLabel = "Zakat &\nQurban",
-            fullTitle = "Layanan Zakat & Qurban",
+            gridLabel = "Kalkulator\nZakat",
+            fullTitle = "Kalkulator Zakat Lengkap",
             category = MenuCategory.LAYANAN,
-            icon = Icons.Rounded.CardGiftcard,
+            icon = Icons.Rounded.Calculate,
             bgBrush = Brush.linearGradient(listOf(Color(0xFFF59E0B), Color(0xFFB45309))),
-            accentColor = Color(0xFFB45309),
-            comingSoonDesc = "Kalkulator zakat, pendaftaran panitia, dan informasi penyaluran qurban DKM An-Nur."
+            accentColor = Color(0xFFB45309)
         )
     )
 
