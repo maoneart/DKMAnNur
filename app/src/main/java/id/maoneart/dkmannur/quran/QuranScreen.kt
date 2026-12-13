@@ -3249,8 +3249,8 @@ private fun MushafPerKataFlow(
 ) {
     val dashEffect = remember { PathEffect.dashPathEffect(floatArrayOf(6f, 5f), 0f) }
 
-    val rows = remember(ayahs, wbwMap, highlightedAyah, bookmarkedAyah) {
-        val tokens = mutableListOf<MushafToken>()
+    val tokens = remember(ayahs, wbwMap, highlightedAyah, bookmarkedAyah) {
+        val list = mutableListOf<MushafToken>()
         ayahs.forEach { ayah ->
             val isMarked = ayah.number == highlightedAyah || ayah.number == bookmarkedAyah
             val words = wbwMap[ayah.number] ?: normalizeArabicForFont(ayah.arabic)
@@ -3258,139 +3258,160 @@ private fun MushafPerKataFlow(
                 .filter { it.isNotBlank() }
                 .map { WordByWordItem(arabic = it, translation = "") }
             words.forEach { w ->
-                tokens.add(MushafToken.Word(w.arabic, w.translation, ayah, isMarked))
+                list.add(MushafToken.Word(w.arabic, w.translation, ayah, isMarked))
             }
-            tokens.add(MushafToken.AyahEnd(ayah, isMarked))
+            list.add(MushafToken.AyahEnd(ayah, isMarked))
         }
-
-        // Exact 7-row Cordoba layout for Al-Fatihah (matching Ss cordoba 2.jpg)
-        val isFatihah = ayahs.size == 7 && ayahs.firstOrNull()?.number == 1 && tokens.size == 36
-        if (isFatihah) {
-            listOf(
-                tokens.subList(0, 5),
-                tokens.subList(5, 11),
-                tokens.subList(11, 17),
-                tokens.subList(17, 22),
-                tokens.subList(22, 27),
-                tokens.subList(27, 32),
-                tokens.subList(32, 36)
-            )
-        } else {
-            val packed = mutableListOf<List<MushafToken>>()
-            var currentRow = mutableListOf<MushafToken>()
-            var rowScore = 0f
-            for (t in tokens) {
-                val score = when (t) {
-                    is MushafToken.Word -> (t.arabic.length * 0.45f).coerceAtLeast(3.0f)
-                        .coerceAtLeast((t.translation.length * 0.38f))
-                    is MushafToken.AyahEnd -> 2.8f
-                }
-                if (currentRow.isNotEmpty() && (rowScore + score > 25f || currentRow.size >= 6)) {
-                    packed.add(currentRow)
-                    currentRow = mutableListOf()
-                    rowScore = 0f
-                }
-                currentRow.add(t)
-                rowScore += score
-            }
-            if (currentRow.isNotEmpty()) packed.add(currentRow)
-            packed
-        }
+        list
     }
 
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClick = onSingleTap
-                ),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            rows.forEachIndexed { rowIdx, rowTokens ->
-                val isLastShortRow = rowIdx == rows.lastIndex && rowTokens.size <= 4
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .drawBehind {
-                            val y = size.height
-                            drawLine(
-                                color = lineGuideColor,
-                                start = Offset(0f, y),
-                                end = Offset(size.width, y),
-                                strokeWidth = 0.8.dp.toPx(),
-                                pathEffect = dashEffect
-                            )
-                        }
-                        .padding(bottom = 4.dp),
-                    horizontalArrangement = if (isLastShortRow) {
-                        Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)
-                    } else {
-                        Arrangement.SpaceBetween
-                    },
-                    verticalAlignment = Alignment.Top
-                ) {
-                    rowTokens.forEach { token ->
-                        when (token) {
-                            is MushafToken.Word -> {
-                                val tajweedWord = remember(token.arabic, textColor, token.isMarked) {
-                                    buildAnnotatedString {
-                                        appendCordobaTajweedArabic(
-                                            normalizeArabicForFont(token.arabic),
-                                            textColor,
-                                            if (token.isMarked) Color(0xFFDDF3E8) else Color.Transparent
-                                        )
-                                    }
-                                }
-                                Column(
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    modifier = Modifier.padding(horizontal = 1.dp)
-                                ) {
-                                    Text(
-                                        text = tajweedWord,
-                                        fontSize = (arabicFontSize * 0.76f).coerceIn(18f, 25f).sp,
-                                        fontFamily = quranFont,
-                                        textAlign = TextAlign.Center
-                                    )
-                                    if (token.translation.isNotBlank()) {
-                                        Text(
-                                            text = token.translation,
-                                            fontSize = 8.5.sp,
-                                            lineHeight = 10.sp,
-                                            color = subTextColor,
-                                            textAlign = TextAlign.Center,
-                                            modifier = Modifier.widthIn(max = 82.dp)
-                                        )
-                                    }
-                                }
-                            }
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val maxRowDp = maxWidth.value
+        val arabicSp = (arabicFontSize * 0.74f).coerceIn(17.5f, 24f)
 
-                            is MushafToken.AyahEnd -> {
-                                Column(
-                                    modifier = Modifier.combinedClickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null,
-                                        onClick = onSingleTap,
-                                        onLongClick = { onAyahLongPress(token.ayah) }
-                                    ),
-                                    horizontalAlignment = Alignment.CenterHorizontally
-                                ) {
-                                    CordobaAyahMedallion(
-                                        arabicDigits = toArabicDigits(token.ayah.number),
-                                        ringColor = markerColor,
-                                        textColor = textColor,
-                                        quranFont = quranFont
-                                    )
-                                    Text(
-                                        text = "${token.ayah.number}",
-                                        fontSize = 8.5.sp,
-                                        lineHeight = 10.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = subTextColor,
-                                        textAlign = TextAlign.Center
-                                    )
+        val rows = remember(tokens, maxRowDp, arabicSp) {
+            val isFatihah = ayahs.size == 7 && ayahs.firstOrNull()?.number == 1 && tokens.size == 36
+            if (isFatihah && maxRowDp >= 280f) {
+                listOf(
+                    tokens.subList(0, 5),
+                    tokens.subList(5, 11),
+                    tokens.subList(11, 17),
+                    tokens.subList(17, 22),
+                    tokens.subList(22, 27),
+                    tokens.subList(27, 32),
+                    tokens.subList(32, 36)
+                )
+            } else {
+                val packed = mutableListOf<List<MushafToken>>()
+                var currentRow = mutableListOf<MushafToken>()
+                var rowWidthDp = 0f
+                val minGapDp = 6f
+
+                for (t in tokens) {
+                    val estDp = when (t) {
+                        is MushafToken.Word -> {
+                            val baseLetters = normalizeArabicForFont(t.arabic).count {
+                                it !in '\u064B'..'\u0670' && it !in '\u06D6'..'\u06ED' && it !in '\u08D3'..'\u08FF'
+                            }
+                            val arW = (baseLetters * (arabicSp * 0.42f)).coerceAtLeast(26f)
+                            val trW = if (t.translation.isBlank()) 0f
+                            else (t.translation.length * 4.5f).coerceIn(28f, 68f)
+                            maxOf(arW, trW) + 4f
+                        }
+                        is MushafToken.AyahEnd -> 30f
+                    }
+                    val needed = if (currentRow.isEmpty()) estDp else minGapDp + estDp
+                    if (currentRow.isNotEmpty() && rowWidthDp + needed > maxRowDp) {
+                        packed.add(currentRow)
+                        currentRow = mutableListOf()
+                        rowWidthDp = 0f
+                    }
+                    currentRow.add(t)
+                    rowWidthDp += if (currentRow.size == 1) estDp else minGapDp + estDp
+                }
+                if (currentRow.isNotEmpty()) packed.add(currentRow)
+                packed
+            }
+        }
+
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onSingleTap
+                    ),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                rows.forEachIndexed { rowIdx, rowTokens ->
+                    val isLastShortRow = rowIdx == rows.lastIndex && rowTokens.size <= 4
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .drawBehind {
+                                val y = size.height
+                                drawLine(
+                                    color = lineGuideColor,
+                                    start = Offset(0f, y),
+                                    end = Offset(size.width, y),
+                                    strokeWidth = 0.8.dp.toPx(),
+                                    pathEffect = dashEffect
+                                )
+                            }
+                            .padding(bottom = 4.dp),
+                        horizontalArrangement = if (isLastShortRow) {
+                            Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)
+                        } else {
+                            Arrangement.SpaceBetween
+                        },
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        rowTokens.forEach { token ->
+                            when (token) {
+                                is MushafToken.Word -> {
+                                    val tajweedWord = remember(token.arabic, textColor, token.isMarked) {
+                                        buildAnnotatedString {
+                                            appendCordobaTajweedArabic(
+                                                normalizeArabicForFont(token.arabic),
+                                                textColor,
+                                                if (token.isMarked) Color(0xFFDDF3E8) else Color.Transparent
+                                            )
+                                        }
+                                    }
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        modifier = Modifier.padding(horizontal = 1.dp)
+                                    ) {
+                                        Text(
+                                            text = tajweedWord,
+                                            fontSize = arabicSp.sp,
+                                            fontFamily = quranFont,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                            textAlign = TextAlign.Center
+                                        )
+                                        if (token.translation.isNotBlank()) {
+                                            Text(
+                                                text = token.translation,
+                                                fontSize = 8.sp,
+                                                lineHeight = 9.5.sp,
+                                                maxLines = 2,
+                                                overflow = TextOverflow.Ellipsis,
+                                                color = subTextColor,
+                                                textAlign = TextAlign.Center,
+                                                modifier = Modifier.widthIn(max = 68.dp)
+                                            )
+                                        }
+                                    }
+                                }
+
+                                is MushafToken.AyahEnd -> {
+                                    Column(
+                                        modifier = Modifier.combinedClickable(
+                                            interactionSource = remember { MutableInteractionSource() },
+                                            indication = null,
+                                            onClick = onSingleTap,
+                                            onLongClick = { onAyahLongPress(token.ayah) }
+                                        ),
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    ) {
+                                        CordobaAyahMedallion(
+                                            arabicDigits = toArabicDigits(token.ayah.number),
+                                            ringColor = markerColor,
+                                            textColor = textColor,
+                                            quranFont = quranFont
+                                        )
+                                        Text(
+                                            text = "${token.ayah.number}",
+                                            fontSize = 8.sp,
+                                            lineHeight = 9.5.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = subTextColor,
+                                            textAlign = TextAlign.Center
+                                        )
+                                    }
                                 }
                             }
                         }
