@@ -1000,7 +1000,7 @@ private fun SurahDetailView(
     val ayahMarkerColor = if (isNightMode) Color(0xFF6EE7B7) else Color(0xFF9C7A3C)
     val outerFrameColor = if (isNightMode) Color(0xFF2B5B4A) else Color(0xFF0E7A5F)
     val innerFrameColor = if (isNightMode) Color(0xFF9C7A3C).copy(alpha = 0.6f) else Color(0xFFC8A45D)
-    val quranFont = remember { FontFamily(Font(R.font.uthmanic_hafs)) }
+    val quranFont = remember { FontFamily(Font(R.font.lpmq_isep_misbah)) }
 
     Column(
         modifier = Modifier
@@ -2608,10 +2608,10 @@ private fun MushafPageFlowText(
                 withStyle(
                     SpanStyle(
                         color = markerColor,
-                        fontSize = (arabicFontSize * 0.92f).sp
+                        fontSize = (arabicFontSize * 0.9f).sp
                     )
                 ) {
-                    append("\u06DD${toArabicDigits(ayah.number)}")
+                    append("﴿${toArabicDigits(ayah.number)}﴾")
                 }
                 pop()
                 if (idx < ayahs.lastIndex) {
@@ -2739,7 +2739,7 @@ private fun MushafAyahActionDialog(
                     Text(
                         text = normalizeArabicForFont(ayah.arabic),
                         fontSize = 24.sp,
-                        fontFamily = FontFamily(Font(R.font.uthmanic_hafs)),
+                        fontFamily = FontFamily(Font(R.font.lpmq_isep_misbah)),
                         lineHeight = 46.sp,
                         color = TextPrimary,
                         textAlign = TextAlign.End,
