@@ -77,6 +77,7 @@ import id.maoneart.dkmannur.tasbih.TasbihScreen
 import id.maoneart.dkmannur.wirid.WiridTahlilScreen
 import id.maoneart.dkmannur.zakat.ZakatCalculatorScreen
 import id.maoneart.dkmannur.infak.InfakScreen
+import id.maoneart.dkmannur.kegiatan.KegiatanScreen
 import id.maoneart.dkmannur.ui.theme.*
 import kotlinx.coroutines.delay
 
@@ -141,6 +142,7 @@ fun DkmMainScreen() {
     var showZakatScreen by remember { mutableStateOf(false) }
     var showInfakScreen by remember { mutableStateOf(false) }
     var showMediaShareScreen by remember { mutableStateOf(false) }
+    var showKegiatanScreen by remember { mutableStateOf(false) }
     var profileInitialTab by remember { mutableStateOf<Int?>(null) }
     var shortcutIds by remember { mutableStateOf(MenuPreferences.getHomeShortcutIds(context)) }
 
@@ -244,6 +246,10 @@ fun DkmMainScreen() {
                 showAllMenusScreen = false
                 showMediaShareScreen = true
             }
+            "kajian" -> {
+                showAllMenusScreen = false
+                showKegiatanScreen = true
+            }
             "profil_masjid" -> {
                 showAllMenusScreen = false
                 profileInitialTab = 0
@@ -322,6 +328,11 @@ fun DkmMainScreen() {
 
     if (showMediaShareScreen) {
         MediaShareScreen(onBackToHome = { showMediaShareScreen = false })
+        return
+    }
+
+    if (showKegiatanScreen) {
+        KegiatanScreen(onBackToHome = { showKegiatanScreen = false })
         return
     }
 
@@ -498,22 +509,8 @@ fun DkmMainScreen() {
 
                 // Info & Kegiatan Terbaru Section
                 InfoKegiatanSection(
-                    onSeeAllClick = {
-                        openComingSoon(
-                            "Semua Info & Kegiatan",
-                            "Daftar lengkap agenda kajian, peringatan hari besar Islam, dan kegiatan sosial Masjid An-Nur.",
-                            Icons.Rounded.EventNote,
-                            EmeraldPrimary
-                        )
-                    },
-                    onEventClick = {
-                        openComingSoon(
-                            "Kajian Rutin Mingguan",
-                            "Detail lokasi, pemateri, dan pendaftaran Kajian Rutin \"Fiqih Ibadah Sehari-hari\".",
-                            Icons.Rounded.CalendarToday,
-                            EmeraldDeep
-                        )
-                    }
+                    onSeeAllClick = { showKegiatanScreen = true },
+                    onEventClick = { showKegiatanScreen = true }
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -541,8 +538,10 @@ fun DkmMainScreen() {
             ) {
                 DkmBottomNavBar(
                     onTabClick = { tabName, icon ->
-                        if (tabName != "Beranda") {
-                            openComingSoon(
+                        when (tabName) {
+                            "Beranda" -> Unit
+                            "Kegiatan" -> showKegiatanScreen = true
+                            else -> openComingSoon(
                                 "Menu $tabName",
                                 "Halaman $tabName sedang dipersiapkan oleh tim pengembang DKM An-Nur.",
                                 icon,
