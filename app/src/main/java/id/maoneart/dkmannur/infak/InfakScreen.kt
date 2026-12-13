@@ -38,27 +38,13 @@ private data class RekeningInfakItem(
     val badgeColor: Color
 )
 
-private val dummyInfakAccounts = listOf(
+private val officialInfakAccounts = listOf(
     RekeningInfakItem(
         bankName = "Bank Syariah Indonesia (BSI)",
-        accountNumber = "7123456789",
-        accountHolder = "DKM AN-NUR PT. INDONESIA CHEMI-CON",
-        purpose = "Infak Operasional, Jumat & Kemakmuran Masjid",
+        accountNumber = "7250520257",
+        accountHolder = "DKM AN-NUR PT CHEMICON",
+        purpose = "Infak, Sedekah, Zakat & Kemakmuran Masjid An-Nur",
         badgeColor = Color(0xFF00A39D)
-    ),
-    RekeningInfakItem(
-        bankName = "Bank Mandiri",
-        accountNumber = "1560009876543",
-        accountHolder = "DKM AN-NUR EJIP CIKARANG",
-        purpose = "Donasi Pembangunan, Renovasi & Sarana Ibadah",
-        badgeColor = Color(0xFF003D79)
-    ),
-    RekeningInfakItem(
-        bankName = "Bank Rakyat Indonesia (BRI)",
-        accountNumber = "038401001234567",
-        accountHolder = "LAZ / SOSIAL DKM AN-NUR",
-        purpose = "Zakat, Santunan Yatim & Kegiatan Sosial",
-        badgeColor = Color(0xFF00529C)
     )
 )
 
@@ -133,13 +119,13 @@ fun InfakScreen(onBackToHome: () -> Unit) {
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = "Informasi Rekening (Data Contoh / Dummy)",
+                            text = "Rekening Resmi DKM Masjid An-Nur",
                             color = EmeraldDeep,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Nomor rekening di bawah masih berupa data sementara sebelum diisi nomor rekening resmi Bendahara DKM An-Nur.",
+                            text = "Salurkan infak, sedekah, maupun zakat melalui rekening resmi Bank Syariah Indonesia (BSI) DKM An-Nur di bawah ini.",
                             color = TextPrimary,
                             fontSize = 12.sp,
                             lineHeight = 17.sp
@@ -148,7 +134,7 @@ fun InfakScreen(onBackToHome: () -> Unit) {
                 }
             }
 
-            dummyInfakAccounts.forEach { acc ->
+            officialInfakAccounts.forEach { acc ->
                 Card(
                     shape = RoundedCornerShape(18.dp),
                     colors = CardDefaults.cardColors(containerColor = CardWhite),
