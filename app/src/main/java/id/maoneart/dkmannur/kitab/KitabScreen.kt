@@ -100,7 +100,13 @@ private val safinahSections = listOf(
         "Rukun Iman ada 6: Beriman kepada Allah, malaikat-malaikat-Nya, kitab-kitab-Nya, rasul-rasul-Nya, hari akhir, serta takdir baik dan buruk dari Allah Ta'ala."
     ),
     KitabSection(
-        "Fasal 3 • Tanda-Tanda Baligh (3 Perkara)",
+        "Fasal 3 • Makna Kalimat Tauhid (Laa Ilaaha Illallah)",
+        "وَمَعْنٰى لَا اِلٰهَ اِلَّا اللّٰهُ: لَا مَعْبُوْدَ بِحَقٍّ فِي الْوُجُوْدِ اِلَّا اللّٰهُ",
+        "Wa ma‘nā lā ilāha illallāh: lā ma‘būda bihaqqin fil wujūdi illallāh.",
+        "Makna Laa Ilaaha Illallah adalah tiada sesembahan yang berhak disembah dengan benar di alam wujud ini melainkan Allah."
+    ),
+    KitabSection(
+        "Fasal 4 • Tanda-Tanda Baligh (3 Perkara)",
         "عَلَامَاتُ الْبُلُوْغِ ثَلَاثٌ: تَمَامُ خَمْسَ عَشْرَةَ سَنَةً فِي الذَّكَرِ وَالْاُنْثٰى، وَالْاِحْتِلَامُ فِي الذَّكَرِ وَالْاُنْثٰى لِتِسْعِ سِنِيْنَ، وَالْحَيْضُ فِي الْاُنْثٰى لِتِسْعِ سِنِيْنَ",
         "‘Alāmātul bulūghi tsalātsun: tamāmu khamsa ‘asyrata sanatan fidz-dzakari wal untsā, wal ihtilāmu litis‘i sinīn, wal haydhu fil untsā litis‘i sinīn.",
         "Tanda baligh ada 3: (1) Genap umur 15 tahun (laki-laki/perempuan), (2) Keluar mani / mimpi basah usia minimal 9 tahun, (3) Haid bagi perempuan usia minimal 9 tahun."
@@ -172,10 +178,28 @@ private val safinahSections = listOf(
         "Puasa Ramadhan wajib dengan salah satu dari 5 hal: sempurnanya Sya'ban 30 hari, melihat hilal, penetapan hilal dengan saksi adil, kabar perawi terpercaya, atau dugaan kuat melalui ijtihad."
     ),
     KitabSection(
-        "Fasal 15 • Harta Wajib Zakat & Kewajiban Jenazah",
-        "اَلْاَمْوَالُ الَّتِيْ تَلْزَمُ فِيْهَا الزَّكٰوةُ سِتَّةُ اَنْوَاعٍ: النَّعَمُ، وَالنَّقْدَانِ، وَالْمُعَشَّرَاتُ، وَاَمْوَالُ التِّجَارَةِ، وَالرِّكَازُ، وَالْمَعْدِنُ ۞ اَلَّذِيْ يَلْزَمُ لِلْمَيِّتِ اَرْبَعُ خِصَالٍ: غُسْلُهُ، وَتَكْفِيْنُهُ، وَالصَّلٰوةُ عَلَيْهِ، وَدَفْنُهُ",
-        "Al-amwālul latī talzamu fīhaz-zakātu sittatu anwā‘... Alladzī yalzamu lil mayyiti arba‘u khishāl: ghusluhū, wa takfīnuhū, wash-shalātu ‘alayhi, wa dafnuh.",
-        "Harta wajib zakat ada 6 jenis: ternak, emas-perak, hasil tanaman pokok, harta dagangan, rikaz, dan barang tambang. Kewajiban terhadap jenazah ada 4: memandikan, mengkafani, mensholatkan, dan memakamkan."
+        "Fasal 16 • Larangan Orang Berhadats Kecil & Besar",
+        "مَنْ اَنْتَقَضَ وُضُوْؤُهُ حَرُمَ عَلَيْهِ اَرْبَعَةُ اَشْيَاءَ: الصَّلٰوةُ، وَالطَّوَافُ، وَمَسُّ الْمُصْحَفِ، وَحَمْلُهُ",
+        "Manintaqadha wudhū-uhū haruma ‘alayhi arba‘atu asyyā’: ash-shalāh, wath-thawāf, wa massul mush-haf, wa hamluh.",
+        "Orang yang batal wudhunya diharamkan 4 hal: sholat, thawaf, menyentuh mushaf Al-Qur’an, dan membawanya."
+    ),
+    KitabSection(
+        "Fasal 17 • Batasan Aurat dalam Sholat",
+        "اَلْعَوْرَاتُ اَرْبَعٌ: عَوْرَةُ الرَّجُلِ مُطْلَقًا وَالْاَمَةِ فِي الصَّلٰوةِ مَا بَيْنَ السُّرَّةِ وَالرُّكْبَةِ، وَعَوْرَةُ الْحُرَّةِ فِي الصَّلٰوةِ جَمِيْعُ بَدَنِهَا مَا سِوَى الْوَجْهِ وَالْكَفَّيْنِ",
+        "Al-‘awrātu arba‘: ‘awratur-rajuli mā baynas-surrati war-rukbah, wa ‘awratul hurrati fish-shalāti jamī‘u badanihā mā siwal wajhi wal kaffayn.",
+        "Aurat laki-laki mutlak antara pusar dan lutut; aurat perempuan merdeka dalam sholat adalah seluruh tubuh kecuali wajah dan kedua telapak tangan."
+    ),
+    KitabSection(
+        "Fasal 18 • Waktu Sholat, Jama’ah, Jamak & Qashar",
+        "اَوْقَاتُ الصَّلٰوةِ خَمْسٌ: الظُّهْرُ وَالْعَصْرُ وَالْمَغْرِبُ وَالْعِشَاءُ وَالصُّبْحُ ۞ وَيَجُوْزُ الْجَمْعُ وَالْقَصْرُ فِي السَّفَرِ الطَّوِيْلِ الْمُبَاحِ",
+        "Awqātush-shalāti khamsun: azh-zhuhru wal ‘ashru wal maghribu wal ‘isyā-u wash-shubh. Wa yajūzul jam‘u wal qashru fis-safarith-thawīl.",
+        "Waktu sholat wajib ada lima (Dzuhur, Ashar, Maghrib, Isya, Subuh). Dalam safar jauh yang mubah (minimal ±82 km) dibolehkan menjamak dan mengqashar sholat empat rakaat menjadi dua rakaat."
+    ),
+    KitabSection(
+        "Fasal 19 • Tata Cara Sholat Jenazah (4 Takbir)",
+        "تَكْبِيْرَاتُ صَلٰوةِ الْجَنَازَةِ اَرْبَعٌ: الْاُوْلٰى قِرَاءَةُ الْفَاتِحَةِ، وَالثَّانِيَةُ الصَّلَاةُ عَلَى النَّبِيِّ، وَالثَّالِثَةُ الدُّعَاءُ لِلْمَيِّتِ، وَالرَّابِعَةُ الدُّعَاءُ ثُمَّ السَّلَامُ",
+        "Takbīrātu shalātil janāzati arba‘: al-ūlā qirā-atul fātihah, wats-tsāniyatu ash-shalātu ‘alan-nabiyy, wats-tsālitsatu ad-du‘ā-u lil mayyit, war-rābi‘atu ad-du‘ā-u tsummas-salām.",
+        "Sholat jenazah terdiri dari 4 takbir: takbir 1 membaca Al-Fatihah, takbir 2 membaca shalawat Nabi, takbir 3 mendoakan jenazah (Allahummaghfirlahu...), dan takbir 4 doa penutup lalu salam."
     )
 )
 
