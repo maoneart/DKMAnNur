@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import id.maoneart.dkmannur.quran.QuranScreen
+import id.maoneart.dkmannur.maulid.MaulidRatibScreen
 import id.maoneart.dkmannur.tasbih.TasbihScreen
 import id.maoneart.dkmannur.ui.theme.*
 import kotlinx.coroutines.delay
@@ -130,6 +131,7 @@ fun DkmMainScreen() {
     var showAllMenusScreen by remember { mutableStateOf(false) }
     var showQiblaDirect by remember { mutableStateOf(false) }
     var showTasbihScreen by remember { mutableStateOf(false) }
+    var showMaulidScreen by remember { mutableStateOf(false) }
     var showMediaShareScreen by remember { mutableStateOf(false) }
     var profileInitialTab by remember { mutableStateOf<Int?>(null) }
     var shortcutIds by remember { mutableStateOf(MenuPreferences.getHomeShortcutIds(context)) }
@@ -210,6 +212,10 @@ fun DkmMainScreen() {
                 showAllMenusScreen = false
                 showTasbihScreen = true
             }
+            "maulid_ratib" -> {
+                showAllMenusScreen = false
+                showMaulidScreen = true
+            }
             "media_share" -> {
                 showAllMenusScreen = false
                 showMediaShareScreen = true
@@ -262,6 +268,11 @@ fun DkmMainScreen() {
 
     if (showTasbihScreen) {
         TasbihScreen(onBackToHome = { showTasbihScreen = false })
+        return
+    }
+
+    if (showMaulidScreen) {
+        MaulidRatibScreen(onBackToHome = { showMaulidScreen = false })
         return
     }
 

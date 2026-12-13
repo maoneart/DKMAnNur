@@ -85,6 +85,15 @@ object MenuCatalog {
             accentColor = Color(0xFF0E7490),
             comingSoonDesc = "Penghitung dzikir harian dengan getaran haptic dan target dzikir pagi-petang."
         ),
+        DkmMenuItem(
+            id = "maulid_ratib",
+            gridLabel = "Maulid &\nRatib",
+            fullTitle = "Maulid, Ratib & Yasin",
+            category = MenuCategory.IBADAH,
+            icon = Icons.Rounded.AutoStories,
+            bgBrush = Brush.linearGradient(listOf(Color(0xFF0D9488), Color(0xFF0F766E))),
+            accentColor = Color(0xFF0F766E)
+        ),
 
         // Dakwah & Edukasi
         DkmMenuItem(
@@ -194,8 +203,8 @@ object MenuCatalog {
         "video",
         "prayer",
         "calendar",
+        "maulid_ratib",
         "profil_masjid",
-        "pengurus",
         "media_share"
     )
 
