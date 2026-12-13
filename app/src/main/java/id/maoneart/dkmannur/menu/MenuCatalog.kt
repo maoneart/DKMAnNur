@@ -220,6 +220,15 @@ object MenuCatalog {
             icon = Icons.Rounded.Calculate,
             bgBrush = Brush.linearGradient(listOf(Color(0xFFF59E0B), Color(0xFFB45309))),
             accentColor = Color(0xFFB45309)
+        ),
+        DkmMenuItem(
+            id = "tentang_aplikasi",
+            gridLabel = "Tentang\nAplikasi",
+            fullTitle = "Tentang Aplikasi",
+            category = MenuCategory.LAYANAN,
+            icon = Icons.Rounded.Info,
+            bgBrush = Brush.linearGradient(listOf(Color(0xFF475569), Color(0xFF1E293B))),
+            accentColor = Color(0xFF1E293B)
         )
     )
 

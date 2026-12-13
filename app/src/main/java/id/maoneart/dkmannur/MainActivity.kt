@@ -78,6 +78,7 @@ import id.maoneart.dkmannur.wirid.WiridTahlilScreen
 import id.maoneart.dkmannur.zakat.ZakatCalculatorScreen
 import id.maoneart.dkmannur.infak.InfakScreen
 import id.maoneart.dkmannur.kegiatan.KegiatanScreen
+import id.maoneart.dkmannur.about.AboutAppScreen
 import id.maoneart.dkmannur.ui.theme.*
 import kotlinx.coroutines.delay
 
@@ -143,6 +144,7 @@ fun DkmMainScreen() {
     var showInfakScreen by remember { mutableStateOf(false) }
     var showMediaShareScreen by remember { mutableStateOf(false) }
     var showKegiatanScreen by remember { mutableStateOf(false) }
+    var showAboutScreen by remember { mutableStateOf(false) }
     var profileInitialTab by remember { mutableStateOf<Int?>(null) }
     var shortcutIds by remember { mutableStateOf(MenuPreferences.getHomeShortcutIds(context)) }
 
@@ -250,6 +252,10 @@ fun DkmMainScreen() {
                 showAllMenusScreen = false
                 showKegiatanScreen = true
             }
+            "tentang_aplikasi" -> {
+                showAllMenusScreen = false
+                showAboutScreen = true
+            }
             "profil_masjid" -> {
                 showAllMenusScreen = false
                 profileInitialTab = 0
@@ -333,6 +339,11 @@ fun DkmMainScreen() {
 
     if (showKegiatanScreen) {
         KegiatanScreen(onBackToHome = { showKegiatanScreen = false })
+        return
+    }
+
+    if (showAboutScreen) {
+        AboutAppScreen(onBackToHome = { showAboutScreen = false })
         return
     }
 
