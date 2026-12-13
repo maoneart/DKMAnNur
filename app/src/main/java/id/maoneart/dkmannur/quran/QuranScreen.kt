@@ -72,7 +72,78 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import id.maoneart.dkmannur.ui.theme.*
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
+
+private enum class QuranReadMode(val label: String) {
+    TAJWID("Tajwid"),
+    PER_AYAT("Per Ayat"),
+    PER_KATA("Per Kata")
+}
+
+private data class WordByWordItem(
+    val arabic: String,
+    val translation: String
+)
+
+private suspend fun fetchWordByWordSurah(
+    context: android.content.Context,
+    surahNumber: Int
+): Map<Int, List<WordByWordItem>> = withContext(Dispatchers.IO) {
+    val prefs = context.getSharedPreferences("quran_wbw_cache", android.content.Context.MODE_PRIVATE)
+    val cacheKey = "surah_wbw_$surahNumber"
+    val rawJson = prefs.getString(cacheKey, null) ?: run {
+        try {
+            val url = URL("https://api.quran.com/api/v4/verses/by_chapter/$surahNumber?language=id&words=true&word_fields=text_uthmani&per_page=300")
+            val conn = (url.openConnection() as HttpURLConnection).apply {
+                connectTimeout = 8000
+                readTimeout = 8000
+                setRequestProperty("Accept", "application/json")
+            }
+            if (conn.responseCode == 200) {
+                val body = conn.inputStream.bufferedReader().use { it.readText() }
+                prefs.edit().putString(cacheKey, body).apply()
+                body
+            } else {
+                null
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    if (rawJson.isNullOrBlank()) return@withContext emptyMap()
+
+    val result = mutableMapOf<Int, List<WordByWordItem>>()
+    try {
+        val root = JSONObject(rawJson)
+        val verses = root.optJSONArray("verses") ?: return@withContext emptyMap()
+        for (i in 0 until verses.length()) {
+            val v = verses.getJSONObject(i)
+            val verseNum = v.optInt("verse_number", 0)
+            val wordsArr = v.optJSONArray("words") ?: continue
+            val wordList = mutableListOf<WordByWordItem>()
+            for (j in 0 until wordsArr.length()) {
+                val w = wordsArr.getJSONObject(j)
+                if (w.optString("char_type_name") != "word") continue
+                val ar = w.optString("text_uthmani").ifBlank { w.optString("text") }
+                val tr = w.optJSONObject("translation")?.optString("text").orEmpty()
+                if (ar.isNotBlank()) {
+                    wordList.add(WordByWordItem(arabic = ar, translation = tr))
+                }
+            }
+            if (verseNum > 0 && wordList.isNotEmpty()) {
+                result[verseNum] = wordList
+            }
+        }
+    } catch (_: Exception) {
+    }
+    result
+}
 
 @Composable
 fun QuranScreen(onBackToHome: () -> Unit) {
@@ -938,7 +1009,22 @@ private fun SurahDetailView(
     var isNightMode by remember { mutableStateOf(false) }
     var isFocusMode by remember { mutableStateOf(false) }
 
-    val isMushafMode = !showLatin && !showTranslation
+    var readMode by remember(surah.number) {
+        mutableStateOf(
+            if (!showLatin && !showTranslation) QuranReadMode.TAJWID else QuranReadMode.PER_AYAT
+        )
+    }
+    val isMushafMode = readMode == QuranReadMode.TAJWID
+    var wbwMap by remember(surah.number) { mutableStateOf<Map<Int, List<WordByWordItem>>>(emptyMap()) }
+    var isWbwLoading by remember(surah.number) { mutableStateOf(false) }
+
+    LaunchedEffect(readMode, surah.number) {
+        if (readMode == QuranReadMode.PER_KATA && wbwMap.isEmpty()) {
+            isWbwLoading = true
+            wbwMap = fetchWordByWordSurah(context, surah.number)
+            isWbwLoading = false
+        }
+    }
 
     val allMushafPages = remember(allSurahs) {
         buildAllMushafPages(allSurahs)
@@ -1111,6 +1197,42 @@ private fun SurahDetailView(
                                 contentDescription = "Mode Malam",
                                 tint = Color.White
                             )
+                        }
+                    }
+
+                    // 3-Mode Switcher: Tajwid | Per Ayat | Per Kata
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 12.dp, end = 12.dp, bottom = 8.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color.Black.copy(alpha = 0.16f))
+                            .padding(3.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        QuranReadMode.entries.forEach { mode ->
+                            val selected = readMode == mode
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (selected) Color.White else Color.Transparent)
+                                    .clickable {
+                                        readMode = mode
+                                        if (mode != QuranReadMode.TAJWID) {
+                                            isFocusMode = false
+                                        }
+                                    }
+                                    .padding(vertical = 6.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = mode.label,
+                                    fontSize = 12.sp,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (selected) Color(0xFF0B856A) else Color.White.copy(alpha = 0.9f)
+                                )
+                            }
                         }
                     }
 
@@ -1351,24 +1473,99 @@ private fun SurahDetailView(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Column {
+                        Column(modifier = Modifier.fillMaxWidth()) {
                             Text(
                                 text = "${activeSurah.latinName} • $rangeLabel",
-                                fontSize = 13.sp,
+                                fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = if (isNightMode) Color.White else TextPrimary
                             )
-                            Text(
-                                text = "Geser kanan untuk surat berikutnya • Ketuk 1x untuk zoom",
-                                fontSize = 11.sp,
-                                color = if (isNightMode) Color(0xFF9CA3AF) else TextSecondary
-                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                TajwidLegendDot(Color(0xFFD32F2F), "Mad", isNightMode)
+                                TajwidLegendDot(Color(0xFFC2185B), "Ghunnah", isNightMode)
+                                TajwidLegendDot(Color(0xFF1976D2), "Qalqalah", isNightMode)
+                                TajwidLegendDot(Color(0xFF00796B), "Idgham/Ikhfa", isNightMode)
+                            }
                         }
                     }
                 }
             }
+        } else if (readMode == QuranReadMode.PER_KATA) {
+            // Word-by-Word Mode (Al-Qur'an Per Kata ala Cordoba)
+            LazyColumn(
+                state = listState,
+                contentPadding = PaddingValues(14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .background(if (isNightMode) Color(0xFF131B18) else MintBackground)
+            ) {
+                if (hasBismillahCard) {
+                    item { BismillahBanner() }
+                }
+
+                if (isWbwLoading) {
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 28.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                CircularProgressIndicator(color = EmeraldDeep, modifier = Modifier.size(30.dp))
+                                Spacer(modifier = Modifier.height(10.dp))
+                                Text(
+                                    text = "Memuat terjemah per kata...",
+                                    fontSize = 12.5.sp,
+                                    color = if (isNightMode) Color(0xFF9CA3AF) else TextSecondary
+                                )
+                            }
+                        }
+                    }
+                }
+
+                items(surah.ayahs, key = { it.number }) { ayah ->
+                    val isBookmarked =
+                        bookmark?.surahNumber == surah.number && bookmark.ayahNumber == ayah.number
+                    val words = wbwMap[ayah.number] ?: normalizeArabicForFont(ayah.arabic)
+                        .split(Regex("\\s+"))
+                        .filter { it.isNotBlank() }
+                        .map { WordByWordItem(arabic = it, translation = "") }
+
+                    PerKataAyahCard(
+                        surahName = surah.latinName,
+                        ayah = ayah,
+                        words = words,
+                        quranFont = quranFont,
+                        arabicFontSize = arabicFontSize,
+                        isNightMode = isNightMode,
+                        isBookmarked = isBookmarked,
+                        onCopy = {
+                            val copied =
+                                "${surah.latinName} Ayat ${ayah.number}\n${ayah.arabic}\n\n\"${ayah.indonesia}\""
+                            clipboard.setText(AnnotatedString(copied))
+                            Toast.makeText(context, "Ayat disalin", Toast.LENGTH_SHORT).show()
+                        },
+                        onBookmark = {
+                            onBookmarkAyah(surah, ayah.number)
+                            Toast.makeText(
+                                context,
+                                "Ditandai: ${surah.latinName} Ayat ${ayah.number}",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    )
+                }
+            }
         } else {
-            // Card mode when Latin or Translation is enabled via aA
+            // Card mode: Al-Qur'an Per Ayat
             LazyColumn(
                 state = listState,
                 contentPadding = PaddingValues(14.dp),
@@ -1382,9 +1579,9 @@ private fun SurahDetailView(
                     item { BismillahBanner() }
                 }
 
-                items(activeSurah.ayahs, key = { it.number }) { ayah ->
+                items(surah.ayahs, key = { it.number }) { ayah ->
                     val isBookmarked =
-                        bookmark?.surahNumber == activeSurah.number && bookmark.ayahNumber == ayah.number
+                        bookmark?.surahNumber == surah.number && bookmark.ayahNumber == ayah.number
                     AyahCard(
                         badgeText = "Ayat ${ayah.number}",
                         arabic = ayah.arabic,
@@ -1392,11 +1589,11 @@ private fun SurahDetailView(
                         indonesia = ayah.indonesia,
                         arabicFontSize = zoomedFontSize,
                         showLatin = showLatin,
-                        showTranslation = showTranslation,
+                        showTranslation = true,
                         isBookmarked = isBookmarked,
                         onCopy = {
                             val copied =
-                                "${activeSurah.latinName} Ayat ${ayah.number}\n${ayah.arabic}\n\n\"${ayah.indonesia}\""
+                                "${surah.latinName} Ayat ${ayah.number}\n${ayah.arabic}\n\n\"${ayah.indonesia}\""
                             clipboard.setText(AnnotatedString(copied))
                             Toast.makeText(context, "Ayat disalin", Toast.LENGTH_SHORT).show()
                         },
@@ -2898,6 +3095,154 @@ private fun HistorySurahRowCard(
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = EmeraldDeep
+            )
+        }
+    }
+}
+
+@Composable
+private fun TajwidLegendDot(color: Color, label: String, isNightMode: Boolean) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            modifier = Modifier
+                .size(8.dp)
+                .clip(CircleShape)
+                .background(color)
+        )
+        Spacer(modifier = Modifier.width(4.dp))
+        Text(
+            text = label,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Medium,
+            color = if (isNightMode) Color(0xFFD1D5DB) else TextSecondary
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PerKataAyahCard(
+    surahName: String,
+    ayah: AyahData,
+    words: List<WordByWordItem>,
+    quranFont: FontFamily,
+    arabicFontSize: Float,
+    isNightMode: Boolean,
+    isBookmarked: Boolean,
+    onCopy: () -> Unit,
+    onBookmark: () -> Unit
+) {
+    val cardBg = if (isNightMode) Color(0xFF1A2521) else Color.White
+    val tileBg = if (isNightMode) Color(0xFF22312B) else Color(0xFFF6FBF8)
+    val tileBorder = if (isNightMode) Color(0xFF2F473E) else Color(0xFFD6EAE0)
+    val primaryText = if (isNightMode) Color(0xFFEAF2EE) else TextPrimary
+    val secondaryText = if (isNightMode) Color(0xFF9CA3AF) else TextSecondary
+
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = cardBg,
+        shadowElevation = 2.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, tileBorder, RoundedCornerShape(16.dp))
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = EmeraldDeep.copy(alpha = 0.12f)
+                ) {
+                    Text(
+                        text = "$surahName • Ayat ${ayah.number}",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isNightMode) Color(0xFF6EE7B7) else EmeraldDeep,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    IconButton(onClick = onBookmark, modifier = Modifier.size(32.dp)) {
+                        Icon(
+                            imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                            contentDescription = "Tandai Ayat",
+                            tint = if (isBookmarked) GoldAccent else secondaryText,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                    IconButton(onClick = onCopy, modifier = Modifier.size(32.dp)) {
+                        Icon(
+                            imageVector = Icons.Rounded.ContentCopy,
+                            contentDescription = "Salin Ayat",
+                            tint = secondaryText,
+                            modifier = Modifier.size(17.dp)
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // Word-by-word RTL FlowRow (cloned from Quran Cordoba Per Kata)
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.Start),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    words.forEach { w ->
+                        val tajweedWord = remember(w.arabic, primaryText) {
+                            buildAnnotatedString {
+                                appendCordobaTajweedArabic(
+                                    normalizeArabicForFont(w.arabic),
+                                    primaryText,
+                                    Color.Transparent
+                                )
+                            }
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = tileBg,
+                            modifier = Modifier.border(0.8.dp, tileBorder, RoundedCornerShape(10.dp))
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Text(
+                                    text = tajweedWord,
+                                    fontSize = (arabicFontSize * 0.85f).coerceIn(20f, 30f).sp,
+                                    fontFamily = quranFont,
+                                    textAlign = TextAlign.Center
+                                )
+                                if (w.translation.isNotBlank()) {
+                                    Spacer(modifier = Modifier.height(3.dp))
+                                    Text(
+                                        text = w.translation,
+                                        fontSize = 10.5.sp,
+                                        lineHeight = 13.sp,
+                                        color = secondaryText,
+                                        textAlign = TextAlign.Center
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+            HorizontalDivider(color = tileBorder.copy(alpha = 0.7f))
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = ayah.indonesia,
+                fontSize = 13.sp,
+                lineHeight = 19.sp,
+                color = primaryText
             )
         }
     }
