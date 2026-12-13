@@ -241,36 +241,151 @@ fun MasjidProfileScreen(
                     }
                 }
 
-                // Sejarah & Peran Masjid An-Nur
-                Surface(
-                    shape = RoundedCornerShape(18.dp),
-                    color = Color.White,
-                    shadowElevation = 2.dp,
-                    modifier = Modifier.fillMaxWidth()
+                // Selamat Datang & Profil Singkat DKM An-Nur
+                ProfileSectionCard(
+                    icon = Icons.Rounded.Mosque,
+                    title = "Selamat Datang di DKM An-Nur"
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Rounded.HistoryEdu,
-                                contentDescription = null,
-                                tint = EmeraldDeep,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "DKM Masjid An-Nur PT Indonesia Chemi-Con adalah organisasi yang bertanggung jawab untuk mengelola dan mengembangkan kegiatan keagamaan, sosial, dan kemasyarakatan di lingkungan PT Indonesia Chemi-Con.\n\nKami berkomitmen untuk menjadi pusat kegiatan keagamaan yang inklusif, edukatif, dan bermanfaat bagi karyawan dan masyarakat sekitar.",
+                        fontSize = 13.5.sp,
+                        lineHeight = 20.5.sp,
+                        color = TextSecondary
+                    )
+                }
+
+                // Sejarah & Fasilitas Masjid An-Nur
+                ProfileSectionCard(
+                    icon = Icons.Rounded.HistoryEdu,
+                    title = "Sejarah & Fasilitas Masjid"
+                ) {
+                    Text(
+                        text = "Masjid An-Nur PT Indonesia Chemi-Con dibangun pada tahun 2014 dengan tujuan menyediakan tempat ibadah yang nyaman dan memadai bagi karyawan dan masyarakat sekitar.",
+                        fontSize = 13.5.sp,
+                        lineHeight = 20.5.sp,
+                        color = TextSecondary
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = "Fasilitas Masjid An-Nur:",
+                        fontSize = 13.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextPrimary
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    val fasilitas = listOf(
+                        "Ruang shalat yang luas dan nyaman",
+                        "Fasilitas wudhu yang memadai",
+                        "Perpustakaan keagamaan",
+                        "Ruang kegiatan untuk pengajian dan ceramah",
+                        "Fasilitas pendukung lainnya untuk kegiatan keagamaan dan sosial"
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        fasilitas.forEach { item ->
+                            BulletPointItem(text = item)
+                        }
+                    }
+                }
+
+                // Visi & Misi DKM An-Nur
+                ProfileSectionCard(
+                    icon = Icons.Rounded.Flag,
+                    title = "Visi & Misi DKM An-Nur"
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(EmeraldSoft)
+                            .border(1.dp, EmeraldPrimary.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
+                            .padding(12.dp)
+                    ) {
+                        Column {
                             Text(
-                                text = "Tentang & Sejarah Masjid An-Nur",
-                                fontSize = 15.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = TextPrimary
+                                text = "VISI",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = EmeraldDeep,
+                                letterSpacing = 0.8.sp
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = "“Menjadi Organisasi Dakwah sebagai pusat pemantapan akidah, pengembangan ilmu, amal (sosial) dan akhlak yang mulia di lingkungan industri dan masyarakat sekitar.”",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                fontStyle = FontStyle.Italic,
+                                lineHeight = 19.5.sp,
+                                color = EmeraldDeep
                             )
                         }
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Text(
-                            text = "Masjid An-Nur merupakan masjid perusahaan yang berdiri di dalam kompleks PT. Indonesia Chemi-Con, Kawasan Industri EJIP Plot 4C, Cikarang Selatan. Masjid ini menjadi pusat kegiatan ibadah harian, sholat Jumat, serta pembinaan rohani Islam bagi seluruh karyawan dan keluarga besar perusahaan.\n\nDikelola secara resmi oleh Dewan Kemakmuran Masjid (DKM An-Nur) dengan masa bakti periode 2025–2028, berbagai program dakwah dan sosial dijalankan melalui bidang Ta'lim, Tahsin, PHBI & Kajian Akbar, Ekonomi, Sosial & K5, Kaderisasi, serta dakwah digital melalui An-Nur Media Center.",
-                            fontSize = 13.5.sp,
-                            lineHeight = 21.sp,
-                            color = TextSecondary
-                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = "MISI",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = TextPrimary,
+                        letterSpacing = 0.8.sp
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    val misiList = listOf(
+                        "Memfasilitasi prasarana ibadah dan mengkordinir sarana beribadah yang diberikan perusahaan.",
+                        "Mensupport dakwah para ulama untuk mengantarkan Islam di lingkungan industri yang memiliki karakter keimanan yang kuat serta berkepribadian yang baik.",
+                        "Menjaring kader, pendukung dan simpatisan da'wah Islam di lingkungan industri.",
+                        "Mengadakan kegiatan yang bertujuan untuk meningkatkan kualitas keimanan, keilmuan dan pengalaman di lingkungan industri."
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        misiList.forEachIndexed { idx, misi ->
+                            NumberedPointItem(number = idx + 1, text = misi)
+                        }
+                    }
+                }
+
+                // Beberapa Kegiatan DKM An-Nur
+                ProfileSectionCard(
+                    icon = Icons.Rounded.EventNote,
+                    title = "Program & Kegiatan DKM An-Nur"
+                ) {
+                    val kegiatanList = listOf(
+                        "Taklim Pekanan" to "Diisi oleh guru pengajar yang berkompeten di bidang pendidikan agama.",
+                        "Tahsin (Ngaji Qur'an)" to "Program pengajian Al-Qur'an bagi karyawan agar mengerti hukum bacaan Al-Qur'an.",
+                        "Taklim bagi Akhwat" to "Kajian khusus akhwat yang membahas hal-hal seputar wanita.",
+                        "Kaderisasi" to "Dauroh Janaiz, Dauroh Juleha (juru sembelih halal), manajemen masjid, serta ziarah ke makam ulama.",
+                        "Kajian Tematik" to "Kolaborasi bersama perusahaan dan organisasi dalam edukasi dampak negatif judi online bersama Ustadz Koh Denis Lim.",
+                        "Spesial Ramadhan" to "Pelayanan pemberian takjil untuk berbuka puasa bagi karyawan."
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        kegiatanList.forEachIndexed { idx, (judul, deskripsi) ->
+                            ActivityProgramItem(
+                                number = idx + 1,
+                                title = judul,
+                                description = deskripsi
+                            )
+                        }
+                    }
+                }
+
+                // Guru Pengajar Kami
+                ProfileSectionCard(
+                    icon = Icons.Rounded.School,
+                    title = "Guru Pengajar Kami"
+                ) {
+                    val pengajarList = listOf(
+                        "Habib Ahmad Zaky Bin Yahya",
+                        "Habib Abdullah Bin Fahmi Al Athos",
+                        "Habib Haidar Bin Zein Al Athos",
+                        "Habib Musthofa Bin Sholeh Al Haddad",
+                        "Ustadz Varian Gani",
+                        "Ustadz Abi Rasim",
+                        "Ustadzah Najmah Syahab",
+                        "Ustadzah Olis Nurhayati"
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                        pengajarList.forEach { nama ->
+                            TeacherRowItem(name = nama)
+                        }
                     }
                 }
 
@@ -335,7 +450,7 @@ fun MasjidProfileScreen(
 
                         ContactRowItem(
                             icon = Icons.Rounded.Chat,
-                            title = "WhatsApp Center",
+                            title = "An-Nur Media Center (WhatsApp)",
                             value = "+62 812-9797-4593",
                             tint = Color(0xFF16A34A),
                             onClick = { openUrl("https://wa.me/6281297974593") }
@@ -357,7 +472,7 @@ fun MasjidProfileScreen(
                         ContactRowItem(
                             icon = Icons.Rounded.Public,
                             title = "Facebook",
-                            value = "Dkm An-nur",
+                            value = "Dkm an-nur",
                             tint = Color(0xFF2563EB),
                             onClick = { openUrl("https://facebook.com") }
                         )
@@ -508,6 +623,171 @@ private fun ContactRowItem(
             contentDescription = null,
             tint = TextSecondary,
             modifier = Modifier.size(16.dp)
+        )
+    }
+}
+
+@Composable
+private fun ProfileSectionCard(
+    icon: ImageVector,
+    title: String,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = Color.White,
+        shadowElevation = 2.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = EmeraldDeep,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = title,
+                    fontSize = 15.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            content()
+        }
+    }
+}
+
+@Composable
+private fun BulletPointItem(text: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.Top
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.CheckCircle,
+            contentDescription = null,
+            tint = EmeraldPrimary,
+            modifier = Modifier
+                .padding(top = 2.dp)
+                .size(16.dp)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = text,
+            fontSize = 13.sp,
+            lineHeight = 19.sp,
+            color = TextSecondary,
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@Composable
+private fun NumberedPointItem(number: Int, text: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.Top
+    ) {
+        Box(
+            modifier = Modifier
+                .padding(top = 1.dp)
+                .size(20.dp)
+                .clip(CircleShape)
+                .background(EmeraldSoft),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "$number",
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                color = EmeraldDeep
+            )
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = text,
+            fontSize = 13.sp,
+            lineHeight = 19.sp,
+            color = TextSecondary,
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@Composable
+private fun ActivityProgramItem(
+    number: Int,
+    title: String,
+    description: String
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color(0xFFF6FAF8))
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.Top
+    ) {
+        Box(
+            modifier = Modifier
+                .padding(top = 1.dp)
+                .size(22.dp)
+                .clip(CircleShape)
+                .background(EmeraldDeep),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "$number",
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+            )
+        }
+        Spacer(modifier = Modifier.width(10.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                fontSize = 13.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextPrimary
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = description,
+                fontSize = 12.5.sp,
+                lineHeight = 18.sp,
+                color = TextSecondary
+            )
+        }
+    }
+}
+
+@Composable
+private fun TeacherRowItem(name: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color(0xFFF6FAF8))
+            .padding(horizontal = 12.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Person,
+            contentDescription = null,
+            tint = EmeraldDeep,
+            modifier = Modifier.size(18.dp)
+        )
+        Spacer(modifier = Modifier.width(10.dp))
+        Text(
+            text = name,
+            fontSize = 13.5.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = TextPrimary
         )
     }
 }
