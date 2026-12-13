@@ -11,6 +11,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -45,6 +46,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -1014,17 +1016,9 @@ private fun SurahDetailView(
             if (!showLatin && !showTranslation) QuranReadMode.TAJWID else QuranReadMode.PER_AYAT
         )
     }
-    val isMushafMode = readMode == QuranReadMode.TAJWID
-    var wbwMap by remember(surah.number) { mutableStateOf<Map<Int, List<WordByWordItem>>>(emptyMap()) }
-    var isWbwLoading by remember(surah.number) { mutableStateOf(false) }
-
-    LaunchedEffect(readMode, surah.number) {
-        if (readMode == QuranReadMode.PER_KATA && wbwMap.isEmpty()) {
-            isWbwLoading = true
-            wbwMap = fetchWordByWordSurah(context, surah.number)
-            isWbwLoading = false
-        }
-    }
+    val isMushafMode = readMode != QuranReadMode.PER_AYAT
+    val wbwBySurah = remember { mutableStateMapOf<Int, Map<Int, List<WordByWordItem>>>() }
+    var isWbwLoading by remember { mutableStateOf(false) }
 
     val allMushafPages = remember(allSurahs) {
         buildAllMushafPages(allSurahs)
@@ -1048,6 +1042,17 @@ private fun SurahDetailView(
 
     val currentPageData = allMushafPages.getOrNull(pagerState.currentPage)
     val activeSurah = if (isMushafMode && currentPageData != null) currentPageData.surah else surah
+
+    LaunchedEffect(readMode, activeSurah.number) {
+        if (readMode == QuranReadMode.PER_KATA && !wbwBySurah.containsKey(activeSurah.number)) {
+            isWbwLoading = true
+            val fetched = fetchWordByWordSurah(context, activeSurah.number)
+            if (fetched.isNotEmpty()) {
+                wbwBySurah[activeSurah.number] = fetched
+            }
+            isWbwLoading = false
+        }
+    }
 
     val listState = rememberLazyListState()
     val hasBismillahCard = activeSurah.number != 1 && activeSurah.number != 9
@@ -1412,19 +1417,59 @@ private fun SurahDetailView(
                                             }
                                         }
 
-                                        MushafPageFlowText(
-                                            ayahs = pageAyahs,
-                                            arabicFontSize = zoomedFontSize,
-                                            quranFont = quranFont,
-                                            textColor = pageTextColor,
-                                            markerColor = ayahMarkerColor,
-                                            lineGuideColor = if (isNightMode) Color(0xFF24332E) else Color(0xFFE5DFD0),
-                                            highlightedAyah = if (activeSurah.number == pageSurah.number) highlightedAyah else null,
-                                            bookmarkedAyah = bookmarkedInSurah,
-                                            centerAlign = pageSurah.number == 1,
-                                            onSingleTap = { isFocusMode = !isFocusMode },
-                                            onAyahLongPress = { ayah -> tappedAyah = pageSurah to ayah }
-                                        )
+                                        if (readMode == QuranReadMode.PER_KATA) {
+                                            val pageWbw = wbwBySurah[pageSurah.number].orEmpty()
+                                            if (isWbwLoading && pageWbw.isEmpty() && pageSurah.number == activeSurah.number) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .padding(vertical = 18.dp),
+                                                    contentAlignment = Alignment.Center
+                                                ) {
+                                                    CircularProgressIndicator(
+                                                        color = EmeraldDeep,
+                                                        modifier = Modifier.size(26.dp),
+                                                        strokeWidth = 2.5.dp
+                                                    )
+                                                }
+                                            }
+                                            MushafPerKataFlow(
+                                                ayahs = pageAyahs,
+                                                wbwMap = pageWbw,
+                                                arabicFontSize = zoomedFontSize,
+                                                quranFont = quranFont,
+                                                textColor = pageTextColor,
+                                                subTextColor = if (isNightMode) Color(0xFFB6C4BE) else Color(0xFF333B37),
+                                                markerColor = ayahMarkerColor,
+                                                lineGuideColor = if (isNightMode) Color(0xFF2B3E36) else Color(0xFFD6CEBC),
+                                                highlightedAyah = if (activeSurah.number == pageSurah.number) highlightedAyah else null,
+                                                bookmarkedAyah = bookmarkedInSurah,
+                                                onSingleTap = { isFocusMode = !isFocusMode },
+                                                onAyahLongPress = { ayah -> tappedAyah = pageSurah to ayah }
+                                            )
+                                            if (pageData.pageInSurah == pageData.totalPagesInSurah) {
+                                                Spacer(modifier = Modifier.height(10.dp))
+                                                MushafFooterBanner(
+                                                    revelationType = pageSurah.type,
+                                                    isNightMode = isNightMode,
+                                                    quranFont = quranFont
+                                                )
+                                            }
+                                        } else {
+                                            MushafPageFlowText(
+                                                ayahs = pageAyahs,
+                                                arabicFontSize = zoomedFontSize,
+                                                quranFont = quranFont,
+                                                textColor = pageTextColor,
+                                                markerColor = ayahMarkerColor,
+                                                lineGuideColor = if (isNightMode) Color(0xFF24332E) else Color(0xFFE5DFD0),
+                                                highlightedAyah = if (activeSurah.number == pageSurah.number) highlightedAyah else null,
+                                                bookmarkedAyah = bookmarkedInSurah,
+                                                centerAlign = pageSurah.number == 1,
+                                                onSingleTap = { isFocusMode = !isFocusMode },
+                                                onAyahLongPress = { ayah -> tappedAyah = pageSurah to ayah }
+                                            )
+                                        }
                                     }
                                 }
 
@@ -1493,75 +1538,6 @@ private fun SurahDetailView(
                             }
                         }
                     }
-                }
-            }
-        } else if (readMode == QuranReadMode.PER_KATA) {
-            // Word-by-Word Mode (Al-Qur'an Per Kata ala Cordoba)
-            LazyColumn(
-                state = listState,
-                contentPadding = PaddingValues(14.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .background(if (isNightMode) Color(0xFF131B18) else MintBackground)
-            ) {
-                if (hasBismillahCard) {
-                    item { BismillahBanner() }
-                }
-
-                if (isWbwLoading) {
-                    item {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 28.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                CircularProgressIndicator(color = EmeraldDeep, modifier = Modifier.size(30.dp))
-                                Spacer(modifier = Modifier.height(10.dp))
-                                Text(
-                                    text = "Memuat terjemah per kata...",
-                                    fontSize = 12.5.sp,
-                                    color = if (isNightMode) Color(0xFF9CA3AF) else TextSecondary
-                                )
-                            }
-                        }
-                    }
-                }
-
-                items(surah.ayahs, key = { it.number }) { ayah ->
-                    val isBookmarked =
-                        bookmark?.surahNumber == surah.number && bookmark.ayahNumber == ayah.number
-                    val words = wbwMap[ayah.number] ?: normalizeArabicForFont(ayah.arabic)
-                        .split(Regex("\\s+"))
-                        .filter { it.isNotBlank() }
-                        .map { WordByWordItem(arabic = it, translation = "") }
-
-                    PerKataAyahCard(
-                        surahName = surah.latinName,
-                        ayah = ayah,
-                        words = words,
-                        quranFont = quranFont,
-                        arabicFontSize = arabicFontSize,
-                        isNightMode = isNightMode,
-                        isBookmarked = isBookmarked,
-                        onCopy = {
-                            val copied =
-                                "${surah.latinName} Ayat ${ayah.number}\n${ayah.arabic}\n\n\"${ayah.indonesia}\""
-                            clipboard.setText(AnnotatedString(copied))
-                            Toast.makeText(context, "Ayat disalin", Toast.LENGTH_SHORT).show()
-                        },
-                        onBookmark = {
-                            onBookmarkAyah(surah, ayah.number)
-                            Toast.makeText(
-                                context,
-                                "Ditandai: ${surah.latinName} Ayat ${ayah.number}",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                    )
                 }
             }
         } else {
@@ -3119,131 +3095,167 @@ private fun TajwidLegendDot(color: Color, label: String, isNightMode: Boolean) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-private fun PerKataAyahCard(
-    surahName: String,
-    ayah: AyahData,
-    words: List<WordByWordItem>,
-    quranFont: FontFamily,
+private fun MushafPerKataFlow(
+    ayahs: List<AyahData>,
+    wbwMap: Map<Int, List<WordByWordItem>>,
     arabicFontSize: Float,
-    isNightMode: Boolean,
-    isBookmarked: Boolean,
-    onCopy: () -> Unit,
-    onBookmark: () -> Unit
+    quranFont: FontFamily,
+    textColor: Color,
+    subTextColor: Color,
+    markerColor: Color,
+    lineGuideColor: Color,
+    highlightedAyah: Int?,
+    bookmarkedAyah: Int?,
+    onSingleTap: () -> Unit,
+    onAyahLongPress: (AyahData) -> Unit
 ) {
-    val cardBg = if (isNightMode) Color(0xFF1A2521) else Color.White
-    val tileBg = if (isNightMode) Color(0xFF22312B) else Color(0xFFF6FBF8)
-    val tileBorder = if (isNightMode) Color(0xFF2F473E) else Color(0xFFD6EAE0)
-    val primaryText = if (isNightMode) Color(0xFFEAF2EE) else TextPrimary
-    val secondaryText = if (isNightMode) Color(0xFF9CA3AF) else TextSecondary
+    val dashEffect = remember { PathEffect.dashPathEffect(floatArrayOf(8f, 6f), 0f) }
 
-    Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = cardBg,
-        shadowElevation = 2.dp,
-        modifier = Modifier
-            .fillMaxWidth()
-            .border(1.dp, tileBorder, RoundedCornerShape(16.dp))
-    ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Row(
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onSingleTap
+                )
+        ) {
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = EmeraldDeep.copy(alpha = 0.12f)
-                ) {
-                    Text(
-                        text = "$surahName • Ayat ${ayah.number}",
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isNightMode) Color(0xFF6EE7B7) else EmeraldDeep,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                    )
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    IconButton(onClick = onBookmark, modifier = Modifier.size(32.dp)) {
-                        Icon(
-                            imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
-                            contentDescription = "Tandai Ayat",
-                            tint = if (isBookmarked) GoldAccent else secondaryText,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                    IconButton(onClick = onCopy, modifier = Modifier.size(32.dp)) {
-                        Icon(
-                            imageVector = Icons.Rounded.ContentCopy,
-                            contentDescription = "Salin Ayat",
-                            tint = secondaryText,
-                            modifier = Modifier.size(17.dp)
-                        )
-                    }
-                }
-            }
+                ayahs.forEach { ayah ->
+                    val isMarked = ayah.number == highlightedAyah || ayah.number == bookmarkedAyah
+                    val words = wbwMap[ayah.number] ?: normalizeArabicForFont(ayah.arabic)
+                        .split(Regex("\\s+"))
+                        .filter { it.isNotBlank() }
+                        .map { WordByWordItem(arabic = it, translation = "") }
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // Word-by-word RTL FlowRow (cloned from Quran Cordoba Per Kata)
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.Start),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
                     words.forEach { w ->
-                        val tajweedWord = remember(w.arabic, primaryText) {
+                        val tajweedWord = remember(w.arabic, textColor, isMarked) {
                             buildAnnotatedString {
                                 appendCordobaTajweedArabic(
                                     normalizeArabicForFont(w.arabic),
-                                    primaryText,
-                                    Color.Transparent
+                                    textColor,
+                                    if (isMarked) Color(0xFFDDF3E8) else Color.Transparent
                                 )
                             }
                         }
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = tileBg,
-                            modifier = Modifier.border(0.8.dp, tileBorder, RoundedCornerShape(10.dp))
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                Text(
-                                    text = tajweedWord,
-                                    fontSize = (arabicFontSize * 0.85f).coerceIn(20f, 30f).sp,
-                                    fontFamily = quranFont,
-                                    textAlign = TextAlign.Center
-                                )
-                                if (w.translation.isNotBlank()) {
-                                    Spacer(modifier = Modifier.height(3.dp))
-                                    Text(
-                                        text = w.translation,
-                                        fontSize = 10.5.sp,
-                                        lineHeight = 13.sp,
-                                        color = secondaryText,
-                                        textAlign = TextAlign.Center
+                        Column(
+                            modifier = Modifier
+                                .padding(horizontal = 2.dp, vertical = 2.dp)
+                                .drawBehind {
+                                    val y = size.height
+                                    drawLine(
+                                        color = lineGuideColor,
+                                        start = Offset(-4.dp.toPx(), y),
+                                        end = Offset(size.width + 4.dp.toPx(), y),
+                                        strokeWidth = 0.8.dp.toPx(),
+                                        pathEffect = dashEffect
                                     )
                                 }
+                                .padding(bottom = 5.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = tajweedWord,
+                                fontSize = (arabicFontSize * 0.90f).coerceIn(22f, 34f).sp,
+                                fontFamily = quranFont,
+                                textAlign = TextAlign.Center
+                            )
+                            if (w.translation.isNotBlank()) {
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = w.translation,
+                                    fontSize = 10.sp,
+                                    lineHeight = 12.sp,
+                                    color = subTextColor,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.widthIn(max = 96.dp)
+                                )
                             }
                         }
                     }
+
+                    // Cordoba Ornate Ayah Rosette + Latin number below (matching Contoh quran cordoba.jpg)
+                    Column(
+                        modifier = Modifier
+                            .padding(horizontal = 3.dp, vertical = 2.dp)
+                            .combinedClickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                onClick = onSingleTap,
+                                onLongClick = { onAyahLongPress(ayah) }
+                            )
+                            .drawBehind {
+                                val y = size.height
+                                drawLine(
+                                    color = lineGuideColor,
+                                    start = Offset(-4.dp.toPx(), y),
+                                    end = Offset(size.width + 4.dp.toPx(), y),
+                                    strokeWidth = 0.8.dp.toPx(),
+                                    pathEffect = dashEffect
+                                )
+                            }
+                            .padding(bottom = 5.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = "﴿${toArabicDigits(ayah.number)}﴾",
+                            fontSize = (arabicFontSize * 0.82f).coerceIn(19f, 28f).sp,
+                            fontFamily = quranFont,
+                            color = markerColor,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = "${ayah.number}",
+                            fontSize = 10.sp,
+                            lineHeight = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = subTextColor,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
             }
-
-            Spacer(modifier = Modifier.height(12.dp))
-            HorizontalDivider(color = tileBorder.copy(alpha = 0.7f))
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = ayah.indonesia,
-                fontSize = 13.sp,
-                lineHeight = 19.sp,
-                color = primaryText
-            )
         }
+    }
+}
+
+@Composable
+private fun MushafFooterBanner(
+    revelationType: String,
+    isNightMode: Boolean,
+    quranFont: FontFamily
+) {
+    val labelAr = if (revelationType.contains("Mad", ignoreCase = true)) "مَدَنِيَّةٌ" else "مَكِّيَّةٌ"
+    val borderColor = if (isNightMode) Color(0xFF4B7F6E) else Color(0xFFC8A45D)
+    val bgColor = if (isNightMode) Color(0xFF1A2A24) else Color(0xFFFBF3DD)
+    val textColor = if (isNightMode) Color(0xFFEAF2EE) else Color(0xFF1A1E1C)
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 14.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(bgColor)
+            .border(1.5.dp, borderColor, RoundedCornerShape(8.dp))
+            .padding(3.dp)
+            .border(0.8.dp, Color(0xFF0E7A5F).copy(alpha = 0.55f), RoundedCornerShape(6.dp))
+            .padding(vertical = 5.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = labelAr,
+            fontSize = 19.sp,
+            fontFamily = quranFont,
+            fontWeight = FontWeight.Bold,
+            color = textColor
+        )
     }
 }
