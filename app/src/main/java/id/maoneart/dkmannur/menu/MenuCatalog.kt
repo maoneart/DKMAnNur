@@ -94,6 +94,15 @@ object MenuCatalog {
             bgBrush = Brush.linearGradient(listOf(Color(0xFF0D9488), Color(0xFF0F766E))),
             accentColor = Color(0xFF0F766E)
         ),
+        DkmMenuItem(
+            id = "kitab",
+            gridLabel = "Kitab\nHadis & Fiqih",
+            fullTitle = "Kitab Arbain, Safinah & Mukhtar",
+            category = MenuCategory.IBADAH,
+            icon = Icons.Rounded.MenuBook,
+            bgBrush = Brush.linearGradient(listOf(Color(0xFF15803D), Color(0xFF166534))),
+            accentColor = Color(0xFF166534)
+        ),
 
         // Dakwah & Edukasi
         DkmMenuItem(
@@ -200,10 +209,10 @@ object MenuCatalog {
 
     val defaultShortcutIds = listOf(
         "quran",
-        "video",
+        "maulid_ratib",
+        "kitab",
         "prayer",
         "calendar",
-        "maulid_ratib",
         "profil_masjid",
         "media_share"
     )
