@@ -469,18 +469,29 @@ private fun QuranIndexView(
                         )
                     }
 
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(EmeraldSoft)
-                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                    Surface(
+                        onClick = { onTabChange(if (activeTab == 2) 0 else 2) },
+                        shape = RoundedCornerShape(50),
+                        color = if (activeTab == 2) EmeraldDeep else EmeraldSoft
                     ) {
-                        Text(
-                            text = "Offline",
-                            fontSize = 10.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = EmeraldDeep
-                        )
+                        Row(
+                            modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (activeTab == 2) Icons.Rounded.MenuBook else Icons.Rounded.History,
+                                contentDescription = "Riwayat",
+                                tint = if (activeTab == 2) Color.White else EmeraldDeep,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Text(
+                                text = if (activeTab == 2) "Daftar Surat" else "Riwayat",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (activeTab == 2) Color.White else EmeraldDeep
+                            )
+                        }
                     }
                 }
 
@@ -528,45 +539,6 @@ private fun QuranIndexView(
                                     textAlign = TextAlign.Center
                                 )
                             }
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                // Tab Switcher: Surah, Juz, Riwayat
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(Color(0xFFEEF6F2))
-                        .padding(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    val tabs = listOf(
-                        "Surah" to 0,
-                        "Juz" to 1,
-                        "Riwayat" to 2
-                    )
-                    tabs.forEach { (label, idx) ->
-                        val selected = activeTab == idx
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(11.dp))
-                                .background(if (selected) EmeraldDeep else Color.Transparent)
-                                .clickable { onTabChange(idx) }
-                                .padding(vertical = 9.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = label,
-                                fontSize = 12.5.sp,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
-                                color = if (selected) Color.White else TextSecondary,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
                         }
                     }
                 }
