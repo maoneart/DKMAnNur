@@ -1609,7 +1609,17 @@ private fun SurahDetailView(
                                 TajwidLegendDot(Color(0xFFD32F2F), "Mad", isNightMode)
                                 TajwidLegendDot(Color(0xFFC2185B), "Ghunnah", isNightMode)
                                 TajwidLegendDot(Color(0xFF1976D2), "Qalqalah", isNightMode)
-                                TajwidLegendDot(Color(0xFF00796B), "Idgham/Ikhfa", isNightMode)
+                                TajwidLegendDot(Color(0xFF00796B), "Ikhfa", isNightMode)
+                            }
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                TajwidLegendDot(Color(0xFFD32F2F), "Stop (قلى/م)", isNightMode)
+                                TajwidLegendDot(Color(0xFF15803D), "Lanjut (لا/صلى)", isNightMode)
+                                TajwidLegendDot(Color(0xFF0284C7), "Boleh (ج)", isNightMode)
                             }
                         }
                     }
@@ -2833,8 +2843,16 @@ private fun AnnotatedString.Builder.appendCordobaTajweedArabic(
     val maddah = '\u0653'
     val tanwin = setOf('\u064B', '\u064C', '\u064D')
 
+    val waqfStopSigns = setOf('\u06D7', '\u06D8') // قلى, م (Stop / Utama Berhenti)
+    val waqfContinueSigns = setOf('\u06D6', '\u06D9') // صلى, لا (Lanjut / Terus)
+    val waqfOptionalSigns = setOf('\u06DA', '\u06DB') // ج, ۛ (Boleh Stop/Lanjut)
+
+    fun isWaqfSign(c: Char): Boolean {
+        return c in waqfStopSigns || c in waqfContinueSigns || c in waqfOptionalSigns
+    }
+
     fun isArabicMark(c: Char): Boolean {
-        return c in '\u064B'..'\u0670' || c in '\u06D6'..'\u06ED' || c in '\u08D3'..'\u08FF'
+        return !isWaqfSign(c) && (c in '\u064B'..'\u0670' || c in '\u06D6'..'\u06ED' || c in '\u08D3'..'\u08FF')
     }
 
     val runBuffer = StringBuilder()
@@ -2853,6 +2871,19 @@ private fun AnnotatedString.Builder.appendCordobaTajweedArabic(
     var i = 0
     while (i < text.length) {
         val ch = text[i]
+        if (isWaqfSign(ch)) {
+            flushRun()
+            val waqfColor = when (ch) {
+                in waqfStopSigns -> Color(0xFFD32F2F) // Stop (Red)
+                in waqfContinueSigns -> Color(0xFF15803D) // Lanjut (Green)
+                else -> Color(0xFF0284C7) // Boleh Stop/Lanjut (Blue)
+            }
+            withStyle(SpanStyle(color = waqfColor, background = highlightBg)) {
+                append(ch)
+            }
+            i++
+            continue
+        }
         var end = i + 1
         while (end < text.length && isArabicMark(text[end])) {
             end++
