@@ -377,7 +377,6 @@ fun MasjidProfileScreen(
                         "Habib Abdullah Bin Fahmi Al Athos" to R.drawable.guru_habib_abdullah,
                         "Habib Haidar Bin Zein Al Athos" to R.drawable.guru_habib_haidar,
                         "Habib Musthofa Bin Sholeh Al Haddad" to R.drawable.guru_habib_musthofa,
-                        "Ustadz Varian Gani" to R.drawable.guru_ustadz_varian,
                         "Ustadz Abi Rasim" to R.drawable.guru_ustadz_abi_rasim,
                         "Ustadzah Najmah Syahab" to R.drawable.guru_ustadzah_muslimah,
                         "Ustadzah Olis Nurhayati" to R.drawable.guru_ustadzah_muslimah
