@@ -1,6 +1,10 @@
 package id.maoneart.dkmannur.maulid
 
+import android.content.Context
 import android.widget.Toast
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -356,23 +360,70 @@ private val maulidCollections = listOf(
     )
 )
 
+private suspend fun loadRatibDataFromAssets(context: Context): Map<String, List<MaulidPassage>> = withContext(Dispatchers.IO) {
+    try {
+        val raw = context.assets.open("ratib_data.json").bufferedReader().use { it.readText() }
+        val root = JSONObject(raw)
+        val result = mutableMapOf<String, List<MaulidPassage>>()
+        val keys = root.keys()
+        while (keys.hasNext()) {
+            val key = keys.next()
+            val arr = root.optJSONArray(key) ?: continue
+            val list = mutableListOf<MaulidPassage>()
+            for (i in 0 until arr.length()) {
+                val obj = arr.getJSONObject(i)
+                val no = obj.optInt("no", i + 1)
+                val ar = obj.optString("arabic", "").trim()
+                val lt = obj.optString("latin", "").trim()
+                val tr = obj.optString("translation", "").trim()
+                if (ar.isNotBlank()) {
+                    list.add(
+                        MaulidPassage(
+                            label = "Bagian $no",
+                            arabic = ar,
+                            latin = lt,
+                            indonesia = tr
+                        )
+                    )
+                }
+            }
+            if (list.isNotEmpty()) {
+                result[key] = list
+            }
+        }
+        result
+    } catch (_: Exception) {
+        emptyMap()
+    }
+}
+
 @Composable
 fun MaulidRatibScreen(onBackToHome: () -> Unit) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val quranFont = remember { FontFamily(Font(R.font.lpmq_isep_misbah)) }
 
-    var selectedCollection by remember { mutableStateOf<MaulidCollection?>(null) }
+    var selectedCollectionId by remember { mutableStateOf<String?>(null) }
     var yasinSurah by remember { mutableStateOf<SurahData?>(null) }
+    var externalData by remember { mutableStateOf<Map<String, List<MaulidPassage>>>(emptyMap()) }
 
     LaunchedEffect(Unit) {
         val surahs = QuranRepository.loadAllSurahs(context)
         yasinSurah = surahs.find { it.number == 36 }
+        externalData = loadRatibDataFromAssets(context)
     }
 
+    val collections = remember(externalData) {
+        maulidCollections.map { col ->
+            val ext = externalData[col.id]
+            if (!ext.isNullOrEmpty()) col.copy(passages = ext) else col
+        }
+    }
+    val selectedCollection = collections.find { it.id == selectedCollectionId }
+
     BackHandler {
-        if (selectedCollection != null) {
-            selectedCollection = null
+        if (selectedCollectionId != null) {
+            selectedCollectionId = null
         } else {
             onBackToHome()
         }
@@ -397,7 +448,7 @@ fun MaulidRatibScreen(onBackToHome: () -> Unit) {
             ) {
                 Surface(
                     onClick = {
-                        if (selectedCollection != null) selectedCollection = null else onBackToHome()
+                        if (selectedCollectionId != null) selectedCollectionId = null else onBackToHome()
                     },
                     shape = CircleShape,
                     color = Color.White.copy(alpha = 0.16f),
@@ -436,7 +487,7 @@ fun MaulidRatibScreen(onBackToHome: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxSize()
             ) {
-                items(maulidCollections, key = { it.id }) { item ->
+                items(collections, key = { it.id }) { item ->
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = Color.White,
@@ -445,7 +496,7 @@ fun MaulidRatibScreen(onBackToHome: () -> Unit) {
                             .fillMaxWidth()
                             .border(1.dp, DividerLight, RoundedCornerShape(16.dp))
                             .clip(RoundedCornerShape(16.dp))
-                            .clickable { selectedCollection = item }
+                            .clickable { selectedCollectionId = item.id }
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
