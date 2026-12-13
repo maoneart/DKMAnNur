@@ -1188,11 +1188,11 @@ private fun SurahDetailView(
         label = "focusZoom"
     )
 
-    val pageBgColor = if (isNightMode) Color(0xFF131B18) else Color(0xFFFDF8EA)
-    val pageTextColor = if (isNightMode) Color(0xFFEAF2EE) else Color(0xFF1A1E1C)
-    val ayahMarkerColor = if (isNightMode) Color(0xFF6EE7B7) else Color(0xFF9C7A3C)
+    val pageBgColor = if (isNightMode) Color(0xFF131B18) else Color.White
+    val pageTextColor = if (isNightMode) Color(0xFFEAF2EE) else Color(0xFF141816)
+    val ayahMarkerColor = if (isNightMode) Color(0xFF6EE7B7) else Color(0xFF9E6B2B)
     val outerFrameColor = if (isNightMode) Color(0xFF2B5B4A) else Color(0xFF0E7A5F)
-    val innerFrameColor = if (isNightMode) Color(0xFF9C7A3C).copy(alpha = 0.6f) else Color(0xFFC8A45D)
+    val innerFrameColor = if (isNightMode) Color(0xFF9C7A3C).copy(alpha = 0.6f) else Color(0xFFC89B3C)
     val quranFont = remember { FontFamily(Font(R.font.lpmq_isep_misbah)) }
 
     Column(
@@ -1201,14 +1201,14 @@ private fun SurahDetailView(
             .background(pageBgColor)
             .navigationBarsPadding()
     ) {
-        // NU-style Emerald Top Bar (hidden in Focus/Zoom mode)
+        // Cordoba-style Dark Slate-Teal Top Bar (hidden in Focus/Zoom mode)
         AnimatedVisibility(
             visible = !isFocusMode,
             enter = fadeIn() + expandVertically(),
             exit = fadeOut() + shrinkVertically()
         ) {
             Surface(
-                color = Color(0xFF0B856A),
+                color = Color(0xFF3A4E4C),
                 shadowElevation = 4.dp
             ) {
                 Column(
@@ -1338,7 +1338,7 @@ private fun SurahDetailView(
                                     text = mode.label,
                                     fontSize = 12.sp,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (selected) Color(0xFF0B856A) else Color.White.copy(alpha = 0.9f)
+                                    color = if (selected) Color(0xFF3A4E4C) else Color.White.copy(alpha = 0.9f)
                                 )
                             }
                         }
@@ -1380,9 +1380,7 @@ private fun SurahDetailView(
                             if (bookmark?.surahNumber == pageSurah.number) bookmark.ayahNumber else null
 
                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                            val firstAyahNum = pageAyahs.firstOrNull()?.number ?: 1
-                            val juzNum = getJuzForSurahAyah(pageSurah.number, firstAyahNum)
-                            val cordobaPageBg = if (isNightMode) Color(0xFF131B18) else Color(0xFFFFFDF7)
+                            val cordobaPageBg = if (isNightMode) Color(0xFF131B18) else Color.White
 
                             Column(
                                 modifier = Modifier
@@ -1392,36 +1390,9 @@ private fun SurahDetailView(
                                         interactionSource = remember { MutableInteractionSource() },
                                         indication = null
                                     ) { isFocusMode = !isFocusMode }
-                                    .padding(horizontal = if (isFocusMode) 4.dp else 8.dp, vertical = 6.dp),
+                                    .padding(horizontal = if (isFocusMode) 4.dp else 8.dp, vertical = if (isFocusMode) 8.dp else 4.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                // Cordoba Top 3 Capsules: JUZ | Page | Surah Name
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 4.dp, vertical = 2.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    CordobaHeaderPill(
-                                        text = "JUZ $juzNum",
-                                        isNightMode = isNightMode,
-                                        showWings = true
-                                    )
-                                    CordobaHeaderPill(
-                                        text = "${globalIndex + 1}",
-                                        isNightMode = isNightMode,
-                                        showWings = false
-                                    )
-                                    CordobaHeaderPill(
-                                        text = "${pageSurah.number}. ${pageSurah.latinName}",
-                                        isNightMode = isNightMode,
-                                        showWings = true
-                                    )
-                                }
-
-                                Spacer(modifier = Modifier.height(4.dp))
-
                                 // Cordoba-style ornamental geometric Mushaf frame
                                 val frameBandBg = if (isNightMode) Color(0xFF14352A) else Color(0xFF0E6E52)
                                 val framePatternGold = if (isNightMode) Color(0xFFD8B76C) else Color(0xFFE5BA56)
@@ -3273,8 +3244,8 @@ private fun MushafPerKataFlow(
         ) {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
                 ayahs.forEach { ayah ->
                     val isMarked = ayah.number == highlightedAyah || ayah.number == bookmarkedAyah
@@ -3295,44 +3266,43 @@ private fun MushafPerKataFlow(
                         }
                         Column(
                             modifier = Modifier
-                                .padding(horizontal = 2.dp, vertical = 2.dp)
+                                .padding(horizontal = 1.dp, vertical = 1.dp)
                                 .drawBehind {
                                     val y = size.height
                                     drawLine(
                                         color = lineGuideColor,
                                         start = Offset(-4.dp.toPx(), y),
                                         end = Offset(size.width + 4.dp.toPx(), y),
-                                        strokeWidth = 0.8.dp.toPx(),
+                                        strokeWidth = 0.75.dp.toPx(),
                                         pathEffect = dashEffect
                                     )
                                 }
-                                .padding(bottom = 5.dp),
+                                .padding(bottom = 3.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
                                 text = tajweedWord,
-                                fontSize = (arabicFontSize * 0.90f).coerceIn(22f, 34f).sp,
+                                fontSize = (arabicFontSize * 0.78f).coerceIn(19f, 27f).sp,
                                 fontFamily = quranFont,
                                 textAlign = TextAlign.Center
                             )
                             if (w.translation.isNotBlank()) {
-                                Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     text = w.translation,
-                                    fontSize = 10.sp,
-                                    lineHeight = 12.sp,
+                                    fontSize = 9.sp,
+                                    lineHeight = 11.sp,
                                     color = subTextColor,
                                     textAlign = TextAlign.Center,
-                                    modifier = Modifier.widthIn(max = 96.dp)
+                                    modifier = Modifier.widthIn(max = 86.dp)
                                 )
                             }
                         }
                     }
 
-                    // Cordoba Ornate Ayah Rosette + Latin number below (matching Contoh quran cordoba.jpg)
+                    // Cordoba Vector 8-Point Ayah Rosette + Latin number below (matching Ss cordoba 2.jpg)
                     Column(
                         modifier = Modifier
-                            .padding(horizontal = 3.dp, vertical = 2.dp)
+                            .padding(horizontal = 2.dp, vertical = 1.dp)
                             .combinedClickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
@@ -3345,25 +3315,23 @@ private fun MushafPerKataFlow(
                                     color = lineGuideColor,
                                     start = Offset(-4.dp.toPx(), y),
                                     end = Offset(size.width + 4.dp.toPx(), y),
-                                    strokeWidth = 0.8.dp.toPx(),
+                                    strokeWidth = 0.75.dp.toPx(),
                                     pathEffect = dashEffect
                                 )
                             }
-                            .padding(bottom = 5.dp),
+                            .padding(bottom = 3.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text(
-                            text = "﴿${toArabicDigits(ayah.number)}﴾",
-                            fontSize = (arabicFontSize * 0.82f).coerceIn(19f, 28f).sp,
-                            fontFamily = quranFont,
-                            color = markerColor,
-                            textAlign = TextAlign.Center
+                        CordobaAyahMedallion(
+                            arabicDigits = toArabicDigits(ayah.number),
+                            ringColor = markerColor,
+                            textColor = textColor,
+                            quranFont = quranFont
                         )
-                        Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = "${ayah.number}",
-                            fontSize = 10.sp,
-                            lineHeight = 12.sp,
+                            fontSize = 9.sp,
+                            lineHeight = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = subTextColor,
                             textAlign = TextAlign.Center
@@ -3404,6 +3372,54 @@ private fun MushafFooterBanner(
             fontFamily = quranFont,
             fontWeight = FontWeight.Bold,
             color = textColor
+        )
+    }
+}
+
+@Composable
+private fun CordobaAyahMedallion(
+    arabicDigits: String,
+    ringColor: Color,
+    textColor: Color,
+    quranFont: FontFamily
+) {
+    Box(
+        modifier = Modifier
+            .size(28.dp)
+            .drawBehind {
+                val cx = size.width / 2f
+                val cy = size.height / 2f
+                val r = size.minDimension / 2f - 1.dp.toPx()
+                // Outer 8-point Cordoba rosette (two rotated diamonds)
+                val diamond1 = Path().apply {
+                    moveTo(cx, cy - r)
+                    lineTo(cx + r, cy)
+                    lineTo(cx, cy + r)
+                    lineTo(cx - r, cy)
+                    close()
+                }
+                val sq = r * 0.72f
+                val diamond2 = Path().apply {
+                    moveTo(cx - sq, cy - sq)
+                    lineTo(cx + sq, cy - sq)
+                    lineTo(cx + sq, cy + sq)
+                    lineTo(cx - sq, cy + sq)
+                    close()
+                }
+                drawPath(diamond1, color = ringColor, style = Stroke(width = 1.4.dp.toPx()))
+                drawPath(diamond2, color = ringColor, style = Stroke(width = 1.1.dp.toPx()))
+                drawCircle(color = ringColor.copy(alpha = 0.14f), radius = r * 0.65f, center = Offset(cx, cy))
+                drawCircle(color = ringColor, radius = r * 0.65f, center = Offset(cx, cy), style = Stroke(width = 0.9.dp.toPx()))
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = arabicDigits,
+            fontSize = 11.sp,
+            fontFamily = quranFont,
+            fontWeight = FontWeight.Bold,
+            color = textColor,
+            textAlign = TextAlign.Center
         )
     }
 }
