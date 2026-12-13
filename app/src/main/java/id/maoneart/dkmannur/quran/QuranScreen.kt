@@ -92,10 +92,57 @@ private data class WordByWordItem(
     val translation: String
 )
 
+private val builtInFatihahWbw: Map<Int, List<WordByWordItem>> = mapOf(
+    1 to listOf(
+        WordByWordItem("بِسْمِ", "Dengan nama"),
+        WordByWordItem("اللّٰهِ", "Allah"),
+        WordByWordItem("الرَّحْمٰنِ", "Yang Maha Pengasih"),
+        WordByWordItem("الرَّحِيْمِ", "Maha Penyayang")
+    ),
+    2 to listOf(
+        WordByWordItem("اَلْحَمْدُ", "Segala puji"),
+        WordByWordItem("لِلّٰهِ", "bagi Allah"),
+        WordByWordItem("رَبِّ", "Tuhan"),
+        WordByWordItem("الْعٰلَمِيْنَ", "seluruh alam")
+    ),
+    3 to listOf(
+        WordByWordItem("الرَّحْمٰنِ", "Yang Maha Pengasih"),
+        WordByWordItem("الرَّحِيْمِ", "Maha Penyayang")
+    ),
+    4 to listOf(
+        WordByWordItem("مٰلِكِ", "Pemilik"),
+        WordByWordItem("يَوْمِ", "hari"),
+        WordByWordItem("الدِّيْنِ", "Pembalasan (hari Kiamat)")
+    ),
+    5 to listOf(
+        WordByWordItem("اِيَّاكَ", "Hanya kepada Engkaulah"),
+        WordByWordItem("نَعْبُدُ", "kami menyembah"),
+        WordByWordItem("وَاِيَّاكَ", "dan hanya kepada Engkaulah"),
+        WordByWordItem("نَسْتَعِيْنُ", "kami mohon pertolongan")
+    ),
+    6 to listOf(
+        WordByWordItem("اِهْدِنَا", "Berilah kami petunjuk"),
+        WordByWordItem("الصِّرَاطَ", "jalan"),
+        WordByWordItem("الْمُسْتَقِيْمَ", "yang lurus")
+    ),
+    7 to listOf(
+        WordByWordItem("صِرَاطَ", "(yaitu) jalan"),
+        WordByWordItem("الَّذِيْنَ", "orang-orang yang"),
+        WordByWordItem("اَنْعَمْتَ", "telah Engkau beri nikmat"),
+        WordByWordItem("عَلَيْهِمْ", "kepada mereka"),
+        WordByWordItem("غَيْرِ", "bukan (jalan)"),
+        WordByWordItem("الْمَغْضُوْبِ", "orang-orang yang dimurkai"),
+        WordByWordItem("عَلَيْهِمْ", "kepada mereka"),
+        WordByWordItem("وَلَا", "dan bukan (pula jalan)"),
+        WordByWordItem("الضَّاۤلِّيْنَ", "orang-orang yang sesat")
+    )
+)
+
 private suspend fun fetchWordByWordSurah(
     context: android.content.Context,
     surahNumber: Int
 ): Map<Int, List<WordByWordItem>> = withContext(Dispatchers.IO) {
+    if (surahNumber == 1) return@withContext builtInFatihahWbw
     val prefs = context.getSharedPreferences("quran_wbw_cache", android.content.Context.MODE_PRIVATE)
     val cacheKey = "surah_wbw_$surahNumber"
     val rawJson = prefs.getString(cacheKey, null) ?: run {
@@ -156,7 +203,7 @@ fun QuranScreen(onBackToHome: () -> Unit) {
 
     // 0 = Tab Surah, 1 = Tab Juz, 2 = Tab Riwayat
     var activeTab by remember { mutableStateOf(0) }
-    var selectedReadMode by remember { mutableStateOf(QuranReadMode.TAJWID) }
+    var selectedReadMode by remember { mutableStateOf(QuranReadMode.PER_KATA) }
     var selectedSurah by remember { mutableStateOf<SurahData?>(null) }
     var selectedJuz by remember { mutableStateOf<JuzData?>(null) }
     var scrollToAyah by remember { mutableStateOf<Int?>(null) }
@@ -445,8 +492,8 @@ private fun QuranIndexView(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     val modeItems = listOf(
-                        Triple(QuranReadMode.TAJWID, "Al-Qur'an\nTajwid", Icons.Rounded.MenuBook),
                         Triple(QuranReadMode.PER_KATA, "Al-Qur'an\nPer Kata", Icons.Rounded.Translate),
+                        Triple(QuranReadMode.TAJWID, "Al-Qur'an\nTajwid", Icons.Rounded.MenuBook),
                         Triple(QuranReadMode.PER_AYAT, "Al-Qur'an\nPer Ayat", Icons.Rounded.ViewAgenda)
                     )
                     modeItems.forEach { (mode, title, icon) ->
@@ -1474,7 +1521,8 @@ private fun SurahDetailView(
                                         }
 
                                         if (readMode == QuranReadMode.PER_KATA) {
-                                            val pageWbw = wbwBySurah[pageSurah.number].orEmpty()
+                                            val pageWbw = wbwBySurah[pageSurah.number]
+                                                ?: if (pageSurah.number == 1) builtInFatihahWbw else emptyMap()
                                             if (isWbwLoading && pageWbw.isEmpty() && pageSurah.number == activeSurah.number) {
                                                 Box(
                                                     modifier = Modifier
@@ -2508,50 +2556,40 @@ private fun paginateSurahForMushaf(surah: SurahData): List<List<AyahData>> {
 
 @Composable
 private fun MushafSurahHeaderCard(surah: SurahData, isNightMode: Boolean, quranFont: FontFamily) {
-    val bgTint = if (isNightMode) Color(0xFF1A2D26) else Color(0xFFE7F9F1)
-    val borderTint = if (isNightMode) Color(0xFF2D6A56) else Color(0xFF34B38A)
-    val textTint = if (isNightMode) Color(0xFFEAF2EE) else TextPrimary
+    val goldBorder = if (isNightMode) Color(0xFFD4B26A) else Color(0xFFC89B3C)
+    val tealAccent = if (isNightMode) Color(0xFF4FB08D) else Color(0xFF0E7A5F)
+    val outerBg = if (isNightMode) Color(0xFF1A2A24) else Color(0xFFFDF4DC)
+    val innerBg = if (isNightMode) Color(0xFF131B18) else Color(0xFFFFFDF7)
+    val textTint = if (isNightMode) Color(0xFFEAF2EE) else Color(0xFF141816)
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = 6.dp)
             .clip(RoundedCornerShape(8.dp))
-            .background(bgTint)
-            .border(1.5.dp, borderTint, RoundedCornerShape(8.dp))
-            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .background(outerBg)
+            .border(1.8.dp, goldBorder, RoundedCornerShape(8.dp))
+            .padding(4.dp)
+            .border(1.dp, tealAccent.copy(alpha = 0.65f), RoundedCornerShape(6.dp))
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(0.76f)
+                .clip(RoundedCornerShape(50))
+                .background(innerBg)
+                .border(1.4.dp, tealAccent, RoundedCornerShape(50))
+                .padding(horizontal = 14.dp, vertical = 4.dp),
+            contentAlignment = Alignment.Center
         ) {
             Text(
-                text = if (surah.revelationPlace.equals("Mekah", ignoreCase = true)) "Makkiyah" else "Madaniyah",
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.Medium,
-                color = textTint
-            )
-
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(50))
-                    .background(if (isNightMode) Color(0xFF121C18) else Color(0xFFFFFCF7))
-                    .border(1.dp, Color(0xFFC8A45D), RoundedCornerShape(50))
-                    .padding(horizontal = 16.dp, vertical = 4.dp)
-            ) {
-                Text(
-                    text = "سورة ${surah.arabicName}",
-                    fontSize = 19.sp,
-                    fontFamily = quranFont,
-                    color = textTint
-                )
-            }
-
-            Text(
-                text = "${surah.ayahCount} Ayat",
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.Medium,
-                color = textTint
+                text = "سُوْرَةُ ${surah.arabicName}",
+                fontSize = 21.sp,
+                fontFamily = quranFont,
+                fontWeight = FontWeight.Bold,
+                color = textTint,
+                textAlign = TextAlign.Center
             )
         }
     }
