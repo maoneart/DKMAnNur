@@ -118,7 +118,13 @@ private val safinahSections = listOf(
         "Syarat mencukupkan istinja’ dengan batu ada 8: menggunakan 3 batu, membersihkan tempat keluarnya kotoran, najis belum kering, najis tidak berpindah, tidak terkena najis lain, tidak melampaui area dubur/hasyafah, tidak terkena air, dan batu harus suci."
     ),
     KitabSection(
-        "Fasal 5 • Fardhu / Rukun Wudhu (6 Perkara)",
+        "Fasal 5 • Air Sedikit & Air Banyak (Dua Qullah)",
+        "اَلْمَاءُ قَلِيْلٌ وَكَثِيْرٌ: فَالْقَلِيْلُ مَا دُوْنَ الْقُلَّتَيْنِ، وَالْكَثِيْرُ قُلَّتَانِ فَأَكْثَرُ ۞ اَلْقَلِيْلُ يَتَنَجَّسُ بِوُقُوْعِ النَّجَاسَةِ فِيْهِ وَاِنْ لَمْ يَتَغَيَّرْ، وَالْكَثِيْرُ لَا يَتَنَجَّسُ اِلَّا اِذَا تَغَيَّرَ طَعْمُهُ اَوْ لَوْنُهُ اَوْ رِيْحُهُ",
+        "Al-mā-u qalīlun wa katsīr: fal qalīlu mā dūnal qullatayn, wal katsīru qullatāni fa-aktsar...",
+        "Air terbagi dua: air sedikit (< 2 qullah, ±216 liter) dan air banyak (≥ 2 qullah). Air sedikit menjadi najis bila kejatuhan najis meski tidak berubah; air banyak tidak najis kecuali berubah rasa, warna, atau baunya."
+    ),
+    KitabSection(
+        "Fasal 6 • Fardhu / Rukun Wudhu (6 Perkara)",
         "فُرُوْضُ الْوُضُوْءِ سِتَّةٌ: الْاَوَّلُ النِّيَّةُ، الثَّانِيْ غَسْلُ الْوَجْهِ، الثَّالِثُ غَسْلُ الْيَدَيْنِ مَعَ الْمِرْفَقَيْنِ، الرَّابِعُ مَسْحُ شَيْءٍ مِنَ الرَّأْسِ، الْخَامِسُ غَسْلُ الرِّجْلَيْنِ مَعَ الْكَعْبَيْنِ، السَّادِسُ التَّرْتِيْبُ",
         "Furūdhul wudhū-i sittah: (1) An-niyyah, (2) Ghaslul wajhi, (3) Ghaslul yadayni ma‘al mirfaqayn, (4) Mashu syay-in minar-ra’si, (5) Ghaslur-rijlayni ma‘al ka‘bayn, (6) At-tartīb.",
         "Rukun Wudhu ada 6: (1) Niat, (2) Membasuh wajah, (3) Membasuh kedua tangan hingga siku, (4) Mengusap sebagian kepala, (5) Membasuh kedua kaki hingga mata kaki, (6) Tertib (berurutan)."
@@ -196,7 +202,13 @@ private val safinahSections = listOf(
         "Waktu sholat wajib ada lima (Dzuhur, Ashar, Maghrib, Isya, Subuh). Dalam safar jauh yang mubah (minimal ±82 km) dibolehkan menjamak dan mengqashar sholat empat rakaat menjadi dua rakaat."
     ),
     KitabSection(
-        "Fasal 19 • Tata Cara Sholat Jenazah (4 Takbir)",
+        "Fasal 19 • Syarat Sah Sholat Jumat (6 Syarat)",
+        "شُرُوْطُ الْجُمُعَةِ سِتَّةٌ: اَنْ تَكُوْنَ كُلُّهَا فِيْ وَقْتِ الظُّهْرِ، وَاَنْ تُقَامَ فِيْ بَلَدٍ، وَاَنْ تُصَلّٰى جَمَاعَةً، وَاَنْ يَكُوْنُوْا اَرْبَعِيْنَ، وَاَنْ لَا تَسْبِقَهَا جُمُعَةٌ فِيْ تِلْكَ الْبَلَدِ، وَاَنْ يَتَقَدَّمَهَا خُطْبَتَانِ",
+        "Syurūthul jum‘ati sittah: an takūna kullahā fī waqtizh-zhuhri, wa an tuqāma fī balad, wa an tushallā jamā‘atan, wa an yakūnū arba‘īn...",
+        "Syarat sah sholat Jumat ada 6: seluruhnya di waktu Dzuhur, didirikan di suatu pemukiman/desa/kota, berjamaah, minimal 40 orang mukim merdeka baligh, tidak didahului Jumat lain di tempat itu, dan didahului dua khutbah."
+    ),
+    KitabSection(
+        "Fasal 20 • Tata Cara Sholat Jenazah (4 Takbir)",
         "تَكْبِيْرَاتُ صَلٰوةِ الْجَنَازَةِ اَرْبَعٌ: الْاُوْلٰى قِرَاءَةُ الْفَاتِحَةِ، وَالثَّانِيَةُ الصَّلَاةُ عَلَى النَّبِيِّ، وَالثَّالِثَةُ الدُّعَاءُ لِلْمَيِّتِ، وَالرَّابِعَةُ الدُّعَاءُ ثُمَّ السَّلَامُ",
         "Takbīrātu shalātil janāzati arba‘: al-ūlā qirā-atul fātihah, wats-tsāniyatu ash-shalātu ‘alan-nabiyy, wats-tsālitsatu ad-du‘ā-u lil mayyit, war-rābi‘atu ad-du‘ā-u tsummas-salām.",
         "Sholat jenazah terdiri dari 4 takbir: takbir 1 membaca Al-Fatihah, takbir 2 membaca shalawat Nabi, takbir 3 mendoakan jenazah (Allahummaghfirlahu...), dan takbir 4 doa penutup lalu salam."
@@ -253,6 +265,12 @@ private val mukhtarSections = listOf(
         "Tiga doa yang pasti dikabulkan tanpa keraguan: doa orang yang terzalimi, doa musafir, dan doa orang tua untuk anaknya. (HR. Abu Dawud & Tirmidzi)"
     ),
     KitabSection(
+        "Bab Jim (ج) • Kunci Kebaikan",
+        "جَامِعُ الْخَيْرِ كُلِّهِ اِتْيَانُ الْمَعْرُوْفِ",
+        "Jāmi‘ul khayri kullihī ityānul ma‘rūf.",
+        "Kunci terkumpulnya seluruh kebaikan adalah melakukan perbuatan baik kepada sesama."
+    ),
+    KitabSection(
         "Bab Ha (ح) • Malu Bagian dari Iman",
         "اَلْحَيَاءُ مِنَ الْاِيْمَانِ، وَالْاِيْمَانُ فِي الْجَنَّةِ",
         "Al-hayā-u minal īmān, wal īmānu fil jannah.",
@@ -287,6 +305,36 @@ private val mukhtarSections = listOf(
         "طَلَبُ الْعِلْمِ فَرِيْضَةٌ عَلٰى كُلِّ مُسْلِمٍ",
         "Thalabul ‘ilmi farīdhatun ‘alā kulli muslim.",
         "Menuntut ilmu itu wajib atas setiap muslim. (HR. Ibnu Majah)"
+    ),
+    KitabSection(
+        "Bab Sin (س) • Salam & Ketenangan Hati",
+        "اَلْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُوْنَ مِنْ لِسَانِهِ وَيَدِهِ",
+        "Al-muslimu man salimal muslimūna min lisānihī wa yadih.",
+        "Seorang muslim sejati adalah yang kaum muslimin selamat dari gangguan lisan dan tangannya. (HR. Bukhari & Muslim)"
+    ),
+    KitabSection(
+        "Bab ‘Ain (ع) • Kebersihan Sebagian dari Iman",
+        "اَلطُّهُوْرُ شَطْرُ الْاِيْمَانِ",
+        "Ath-thuhūru syathrul īmān.",
+        "Kesucian dan kebersihan itu adalah sebagian dari iman. (HR. Muslim)"
+    ),
+    KitabSection(
+        "Bab Fa (ف) • Keutamaan Memberi Kemudahan",
+        "مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللّٰهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ",
+        "Man naffasa ‘an mu’minin kurbatan min kurabid-dunyā naffasallāhu ‘anhu kurbatan min kurabi yawmil qiyāmah.",
+        "Barangsiapa melapangkan satu kesusahan seorang mukmin di dunia, niscaya Allah melapangkan darinya satu kesusahan di hari kiamat. (HR. Muslim)"
+    ),
+    KitabSection(
+        "Bab Qaf (ق) • Berkata Baik atau Diam",
+        "قُلْ اٰمَنْتُ بِاللّٰهِ ثُمَّ اسْتَقِمْ",
+        "Qul āmantu billāhi tsummastaqim.",
+        "Katakanlah: 'Aku beriman kepada Allah', lalu beristiqamahlah. (HR. Muslim)"
+    ),
+    KitabSection(
+        "Bab Lam (ل) • Tidak Sempurna Iman Tanpa Kasih Sayang",
+        "لَا يَرْحَمُ اللّٰهُ مَنْ لَا يَرْحَمُ النَّاسَ",
+        "Lā yarhamullāhu man lā yarhamun-nās.",
+        "Allah tidak menyayangi orang yang tidak menyayangi sesama manusia. (HR. Bukhari & Muslim)"
     ),
     KitabSection(
         "Bab Mim (م) • Barangsiapa Menempuh Jalan Ilmu",
