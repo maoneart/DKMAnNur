@@ -112,11 +112,17 @@ fun KegiatanScreen(
         listOf(
             KajianScheduleItem(
                 dayLabel = "Rabu",
-                weekLabel = "Pekan Kedua & Pekan Keempat",
-                speakers = listOf(
-                    "Ustadz Abi Rasim Al Fathur (Ikhwan)",
-                    "Ustadzah Olis Nurhayati (Akhwat)"
-                )
+                weekLabel = "Pekan Kedua &\nPekan Keempat",
+                speakers = listOf("Ustadz Abi Rasim Al Fathur"),
+                badge = "Ikhwan",
+                badgeColor = EmeraldDeep
+            ),
+            KajianScheduleItem(
+                dayLabel = "Rabu",
+                weekLabel = "Pekan Kedua &\nPekan Keempat",
+                speakers = listOf("Ustadzah Olis Nurhayati"),
+                badge = "Akhwat",
+                badgeColor = Color(0xFFDB2777)
             )
         )
     }
@@ -327,7 +333,7 @@ fun KegiatanScreen(
                 // Section 1: Taklim
                 KajianGroupCard(
                     title = "Taklim",
-                    subtitle = "Kajian Rutin Pekanan • 17.00 ~ Selesai",
+                    subtitle = "Kajian Rutin Pekanan",
                     accentColor = Color(0xFFEA580C),
                     items = taklimItems
                 )
@@ -335,7 +341,7 @@ fun KegiatanScreen(
                 // Section 2: Tahsin
                 KajianGroupCard(
                     title = "Tahsin (Ngaji Al-Qur'an)",
-                    subtitle = "Pembinaan Bacaan Al-Qur'an • 17.00 ~ Selesai",
+                    subtitle = "Pembinaan Bacaan Al-Qur'an",
                     accentColor = EmeraldDeep,
                     items = tahsinItems
                 )
@@ -451,10 +457,10 @@ private fun KajianGroupCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        fontSize = 16.sp,
+                        fontSize = 15.5.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = TextPrimary
                     )
@@ -464,6 +470,7 @@ private fun KajianGroupCard(
                         color = TextSecondary
                     )
                 }
+                Spacer(modifier = Modifier.width(8.dp))
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
@@ -474,7 +481,9 @@ private fun KajianGroupCard(
                         text = "17.00 ~ Selesai",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = accentColor
+                        color = accentColor,
+                        softWrap = false,
+                        maxLines = 1
                     )
                 }
             }
