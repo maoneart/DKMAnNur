@@ -1423,13 +1423,13 @@ private fun SurahDetailView(
                                 Spacer(modifier = Modifier.height(4.dp))
 
                                 // Cordoba-style ornamental geometric Mushaf frame
-                                val frameBandBg = if (isNightMode) Color(0xFF172721) else Color(0xFFF3EBD6)
-                                val framePatternGold = if (isNightMode) Color(0xFFD4B26A) else Color(0xFFB88E3D)
+                                val frameBandBg = if (isNightMode) Color(0xFF14352A) else Color(0xFF0E6E52)
+                                val framePatternGold = if (isNightMode) Color(0xFFD8B76C) else Color(0xFFE5BA56)
                                 Box(
                                     modifier = Modifier
                                         .weight(1f)
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(10.dp))
+                                        .clip(RoundedCornerShape(8.dp))
                                         .background(pageBgColor)
                                         .drawBehind {
                                             drawCordobaOrnamentalFrame(
@@ -1440,7 +1440,7 @@ private fun SurahDetailView(
                                                 pageBgColor = pageBgColor
                                             )
                                         }
-                                        .padding(11.dp)
+                                        .padding(16.dp)
                                 ) {
                                     // Subtle Mushaf side margin markers (۞ / ع) like printed Quran Cordoba
                                     if (!isFocusMode) {
@@ -2677,38 +2677,70 @@ private fun DrawScope.drawCordobaOrnamentalFrame(
     goldColor: Color,
     pageBgColor: Color
 ) {
-    val frameWidth = 9.5.dp.toPx()
-    val cornerRadius = 10.dp.toPx()
-    val innerCorner = 5.dp.toPx()
+    val laceHeight = 4.dp.toPx()
+    val bandWidth = 10.dp.toPx()
+    val totalFrame = laceHeight + bandWidth
+    val outerCorner = 6.dp.toPx()
+    val innerCorner = 3.dp.toPx()
 
-    // Outer ornamental band background
+    // Warm cream background behind outer scalloped lace
     drawRoundRect(
-        color = bandBgColor,
+        color = pageBgColor,
         topLeft = Offset.Zero,
         size = size,
-        cornerRadius = CornerRadius(cornerRadius, cornerRadius)
+        cornerRadius = CornerRadius(outerCorner, outerCorner)
     )
 
-    // Repeating geometric diamond-lattice motif along Top & Bottom edges
-    val step = 12.dp.toPx()
-    val halfBand = frameWidth / 2f
-    val diamondHalf = 3.2.dp.toPx()
+    // Emerald-green ornamental band
+    drawRoundRect(
+        color = bandBgColor,
+        topLeft = Offset(laceHeight, laceHeight),
+        size = Size(size.width - laceHeight * 2f, size.height - laceHeight * 2f),
+        cornerRadius = CornerRadius(outerCorner, outerCorner)
+    )
 
-    var x = frameWidth + step * 0.5f
-    while (x < size.width - frameWidth - step * 0.3f) {
-        // Top diamond
-        val topDiamond = Path().apply {
-            moveTo(x, halfBand - diamondHalf)
-            lineTo(x + diamondHalf, halfBand)
-            lineTo(x, halfBand + diamondHalf)
-            lineTo(x - diamondHalf, halfBand)
+    val step = 11.dp.toPx()
+    val bandCenterOffset = laceHeight + bandWidth / 2f
+    val diamondHalf = 3.8.dp.toPx()
+    val laceHalfW = 4.2.dp.toPx()
+
+    // Top & Bottom: outward pointed gold/green lace + repeating gold floral diamonds inside band
+    var x = totalFrame + step * 0.5f
+    while (x < size.width - totalFrame - step * 0.3f) {
+        // Top outward lace petal
+        val topLace = Path().apply {
+            moveTo(x - laceHalfW, laceHeight)
+            lineTo(x, 0.4.dp.toPx())
+            lineTo(x + laceHalfW, laceHeight)
             close()
         }
-        drawPath(topDiamond, color = outerColor.copy(alpha = 0.72f))
-        drawCircle(color = goldColor, radius = 1.2.dp.toPx(), center = Offset(x, halfBand))
+        drawPath(topLace, color = goldColor)
+        drawCircle(color = outerColor, radius = 1.dp.toPx(), center = Offset(x, laceHeight * 0.55f))
 
-        // Bottom diamond
-        val bottomY = size.height - halfBand
+        // Top band gold diamond + cream jewel
+        val topDiamond = Path().apply {
+            moveTo(x, bandCenterOffset - diamondHalf)
+            lineTo(x + diamondHalf, bandCenterOffset)
+            lineTo(x, bandCenterOffset + diamondHalf)
+            lineTo(x - diamondHalf, bandCenterOffset)
+            close()
+        }
+        drawPath(topDiamond, color = goldColor)
+        drawCircle(color = pageBgColor, radius = 1.3.dp.toPx(), center = Offset(x, bandCenterOffset))
+
+        // Bottom outward lace petal
+        val bottomLaceY = size.height - laceHeight
+        val bottomLace = Path().apply {
+            moveTo(x - laceHalfW, bottomLaceY)
+            lineTo(x, size.height - 0.4.dp.toPx())
+            lineTo(x + laceHalfW, bottomLaceY)
+            close()
+        }
+        drawPath(bottomLace, color = goldColor)
+        drawCircle(color = outerColor, radius = 1.dp.toPx(), center = Offset(x, size.height - laceHeight * 0.55f))
+
+        // Bottom band gold diamond + cream jewel
+        val bottomY = size.height - bandCenterOffset
         val bottomDiamond = Path().apply {
             moveTo(x, bottomY - diamondHalf)
             lineTo(x + diamondHalf, bottomY)
@@ -2716,28 +2748,49 @@ private fun DrawScope.drawCordobaOrnamentalFrame(
             lineTo(x - diamondHalf, bottomY)
             close()
         }
-        drawPath(bottomDiamond, color = outerColor.copy(alpha = 0.72f))
-        drawCircle(color = goldColor, radius = 1.2.dp.toPx(), center = Offset(x, bottomY))
+        drawPath(bottomDiamond, color = goldColor)
+        drawCircle(color = pageBgColor, radius = 1.3.dp.toPx(), center = Offset(x, bottomY))
 
         x += step
     }
 
-    // Repeating geometric diamond motif along Left & Right edges
-    var y = frameWidth + step * 0.5f
-    while (y < size.height - frameWidth - step * 0.3f) {
-        // Left diamond
-        val leftDiamond = Path().apply {
-            moveTo(halfBand, y - diamondHalf)
-            lineTo(halfBand + diamondHalf, y)
-            lineTo(halfBand, y + diamondHalf)
-            lineTo(halfBand - diamondHalf, y)
+    // Left & Right: outward pointed lace + repeating gold floral diamonds inside band
+    var y = totalFrame + step * 0.5f
+    while (y < size.height - totalFrame - step * 0.3f) {
+        // Left outward lace petal
+        val leftLace = Path().apply {
+            moveTo(laceHeight, y - laceHalfW)
+            lineTo(0.4.dp.toPx(), y)
+            lineTo(laceHeight, y + laceHalfW)
             close()
         }
-        drawPath(leftDiamond, color = outerColor.copy(alpha = 0.72f))
-        drawCircle(color = goldColor, radius = 1.2.dp.toPx(), center = Offset(halfBand, y))
+        drawPath(leftLace, color = goldColor)
+        drawCircle(color = outerColor, radius = 1.dp.toPx(), center = Offset(laceHeight * 0.55f, y))
 
-        // Right diamond
-        val rightX = size.width - halfBand
+        // Left band gold diamond + cream jewel
+        val leftDiamond = Path().apply {
+            moveTo(bandCenterOffset, y - diamondHalf)
+            lineTo(bandCenterOffset + diamondHalf, y)
+            lineTo(bandCenterOffset, y + diamondHalf)
+            lineTo(bandCenterOffset - diamondHalf, y)
+            close()
+        }
+        drawPath(leftDiamond, color = goldColor)
+        drawCircle(color = pageBgColor, radius = 1.3.dp.toPx(), center = Offset(bandCenterOffset, y))
+
+        // Right outward lace petal
+        val rightLaceX = size.width - laceHeight
+        val rightLace = Path().apply {
+            moveTo(rightLaceX, y - laceHalfW)
+            lineTo(size.width - 0.4.dp.toPx(), y)
+            lineTo(rightLaceX, y + laceHalfW)
+            close()
+        }
+        drawPath(rightLace, color = goldColor)
+        drawCircle(color = outerColor, radius = 1.dp.toPx(), center = Offset(size.width - laceHeight * 0.55f, y))
+
+        // Right band gold diamond + cream jewel
+        val rightX = size.width - bandCenterOffset
         val rightDiamond = Path().apply {
             moveTo(rightX, y - diamondHalf)
             lineTo(rightX + diamondHalf, y)
@@ -2745,8 +2798,8 @@ private fun DrawScope.drawCordobaOrnamentalFrame(
             lineTo(rightX - diamondHalf, y)
             close()
         }
-        drawPath(rightDiamond, color = outerColor.copy(alpha = 0.72f))
-        drawCircle(color = goldColor, radius = 1.2.dp.toPx(), center = Offset(rightX, y))
+        drawPath(rightDiamond, color = goldColor)
+        drawCircle(color = pageBgColor, radius = 1.3.dp.toPx(), center = Offset(rightX, y))
 
         y += step
     }
@@ -2754,46 +2807,47 @@ private fun DrawScope.drawCordobaOrnamentalFrame(
     // Inner parchment area
     drawRoundRect(
         color = pageBgColor,
-        topLeft = Offset(frameWidth, frameWidth),
-        size = Size(size.width - frameWidth * 2f, size.height - frameWidth * 2f),
+        topLeft = Offset(totalFrame, totalFrame),
+        size = Size(size.width - totalFrame * 2f, size.height - totalFrame * 2f),
         cornerRadius = CornerRadius(innerCorner, innerCorner)
     )
 
-    // Outer & inner crisp Cordoba border lines
+    // Crisp gold outer & inner frame rules
     drawRoundRect(
-        color = outerColor,
-        topLeft = Offset(1.dp.toPx(), 1.dp.toPx()),
-        size = Size(size.width - 2.dp.toPx(), size.height - 2.dp.toPx()),
-        cornerRadius = CornerRadius(cornerRadius, cornerRadius),
-        style = Stroke(width = 1.6.dp.toPx())
+        color = goldColor,
+        topLeft = Offset(laceHeight, laceHeight),
+        size = Size(size.width - laceHeight * 2f, size.height - laceHeight * 2f),
+        cornerRadius = CornerRadius(outerCorner, outerCorner),
+        style = Stroke(width = 1.5.dp.toPx())
     )
     drawRoundRect(
-        color = innerColor,
-        topLeft = Offset(frameWidth, frameWidth),
-        size = Size(size.width - frameWidth * 2f, size.height - frameWidth * 2f),
+        color = goldColor,
+        topLeft = Offset(totalFrame, totalFrame),
+        size = Size(size.width - totalFrame * 2f, size.height - totalFrame * 2f),
         cornerRadius = CornerRadius(innerCorner, innerCorner),
-        style = Stroke(width = 1.1.dp.toPx())
+        style = Stroke(width = 1.5.dp.toPx())
     )
     drawRoundRect(
-        color = goldColor.copy(alpha = 0.65f),
-        topLeft = Offset(frameWidth + 2.dp.toPx(), frameWidth + 2.dp.toPx()),
-        size = Size(size.width - (frameWidth + 2.dp.toPx()) * 2f, size.height - (frameWidth + 2.dp.toPx()) * 2f),
+        color = innerColor.copy(alpha = 0.7f),
+        topLeft = Offset(totalFrame + 2.5.dp.toPx(), totalFrame + 2.5.dp.toPx()),
+        size = Size(size.width - (totalFrame + 2.5.dp.toPx()) * 2f, size.height - (totalFrame + 2.5.dp.toPx()) * 2f),
         cornerRadius = CornerRadius(innerCorner, innerCorner),
-        style = Stroke(width = 0.6.dp.toPx())
+        style = Stroke(width = 0.8.dp.toPx())
     )
 
-    // 4 Corner Rosette Medallions
+    // 4 Ornate Corner Medallions
     val cornerCenters = listOf(
-        Offset(halfBand, halfBand),
-        Offset(size.width - halfBand, halfBand),
-        Offset(halfBand, size.height - halfBand),
-        Offset(size.width - halfBand, size.height - halfBand)
+        Offset(bandCenterOffset, bandCenterOffset),
+        Offset(size.width - bandCenterOffset, bandCenterOffset),
+        Offset(bandCenterOffset, size.height - bandCenterOffset),
+        Offset(size.width - bandCenterOffset, size.height - bandCenterOffset)
     )
-    val rosetteRadius = 4.2.dp.toPx()
+    val rosetteRadius = 6.dp.toPx()
     cornerCenters.forEach { center ->
-        drawCircle(color = outerColor, radius = rosetteRadius, center = center)
-        drawCircle(color = goldColor, radius = rosetteRadius * 0.62f, center = center)
-        drawCircle(color = pageBgColor, radius = rosetteRadius * 0.28f, center = center)
+        drawCircle(color = goldColor, radius = rosetteRadius, center = center)
+        drawCircle(color = bandBgColor, radius = rosetteRadius * 0.65f, center = center)
+        drawCircle(color = goldColor, radius = rosetteRadius * 0.35f, center = center)
+        drawCircle(color = pageBgColor, radius = rosetteRadius * 0.16f, center = center)
     }
 }
 
