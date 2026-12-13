@@ -1000,7 +1000,7 @@ private fun SurahDetailView(
     val ayahMarkerColor = if (isNightMode) Color(0xFF6EE7B7) else Color(0xFF9C7A3C)
     val outerFrameColor = if (isNightMode) Color(0xFF2B5B4A) else Color(0xFF0E7A5F)
     val innerFrameColor = if (isNightMode) Color(0xFF9C7A3C).copy(alpha = 0.6f) else Color(0xFFC8A45D)
-    val quranFont = remember { FontFamily(Font(R.font.scheherazade_new)) }
+    val quranFont = remember { FontFamily(Font(R.font.uthmanic_hafs)) }
 
     Column(
         modifier = Modifier
@@ -2608,11 +2608,10 @@ private fun MushafPageFlowText(
                 withStyle(
                     SpanStyle(
                         color = markerColor,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = (arabicFontSize * 0.78f).sp
+                        fontSize = (arabicFontSize * 0.92f).sp
                     )
                 ) {
-                    append("﴿${toArabicDigits(ayah.number)}﴾")
+                    append("\u06DD${toArabicDigits(ayah.number)}")
                 }
                 pop()
                 if (idx < ayahs.lastIndex) {
@@ -2630,7 +2629,7 @@ private fun MushafPageFlowText(
             style = TextStyle(
                 fontSize = arabicFontSize.sp,
                 fontFamily = quranFont,
-                lineHeight = (arabicFontSize * 2.0f).sp,
+                lineHeight = (arabicFontSize * 2.1f).sp,
                 textAlign = if (centerAlign) TextAlign.Center else TextAlign.Justify
             ),
             onTextLayout = { layoutResult = it },
@@ -2740,8 +2739,8 @@ private fun MushafAyahActionDialog(
                     Text(
                         text = normalizeArabicForFont(ayah.arabic),
                         fontSize = 24.sp,
-                        fontFamily = FontFamily(Font(R.font.scheherazade_new)),
-                        lineHeight = 44.sp,
+                        fontFamily = FontFamily(Font(R.font.uthmanic_hafs)),
+                        lineHeight = 46.sp,
                         color = TextPrimary,
                         textAlign = TextAlign.End,
                         modifier = Modifier.fillMaxWidth()
