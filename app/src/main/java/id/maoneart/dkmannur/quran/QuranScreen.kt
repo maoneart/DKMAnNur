@@ -2610,7 +2610,7 @@ private fun MushafPageFlowText(
             style = TextStyle(
                 fontSize = arabicFontSize.sp,
                 fontFamily = quranFont,
-                lineHeight = (arabicFontSize * 1.82f).sp,
+                lineHeight = (arabicFontSize * 2.25f).sp,
                 textAlign = if (centerAlign) TextAlign.Center else TextAlign.Justify
             ),
             onTextLayout = { layoutResult = it },
@@ -2621,22 +2621,22 @@ private fun MushafPageFlowText(
                     if (!centerAlign) {
                         val tickLen = 3.5.dp.toPx()
                         for (line in 0 until lr.lineCount) {
-                            val y = lr.getLineBottom(line) - 1.5.dp.toPx()
+                            val y = lr.getLineBottom(line) - 0.5.dp.toPx()
                             drawLine(
-                                color = lineGuideColor,
+                                color = lineGuideColor.copy(alpha = 0.78f),
                                 start = Offset(0f, y),
                                 end = Offset(size.width, y),
-                                strokeWidth = 0.9.dp.toPx()
+                                strokeWidth = 0.85.dp.toPx()
                             )
                             // Subtle Cordoba end-ticks on each line divider
                             drawCircle(
-                                color = lineGuideColor.copy(alpha = 0.85f),
-                                radius = 1.3.dp.toPx(),
+                                color = lineGuideColor.copy(alpha = 0.75f),
+                                radius = 1.2.dp.toPx(),
                                 center = Offset(tickLen, y)
                             )
                             drawCircle(
-                                color = lineGuideColor.copy(alpha = 0.85f),
-                                radius = 1.3.dp.toPx(),
+                                color = lineGuideColor.copy(alpha = 0.75f),
+                                radius = 1.2.dp.toPx(),
                                 center = Offset(size.width - tickLen, y)
                             )
                         }
@@ -2720,7 +2720,7 @@ private fun MushafAyahActionDialog(
                     Text(
                         text = normalizeArabicForFont(ayah.arabic),
                         fontSize = 22.sp,
-                        lineHeight = 36.sp,
+                        lineHeight = 44.sp,
                         color = TextPrimary,
                         textAlign = TextAlign.End,
                         modifier = Modifier.fillMaxWidth()
