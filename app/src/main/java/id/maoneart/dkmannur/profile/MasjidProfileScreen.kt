@@ -35,6 +35,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.maoneart.dkmannur.R
@@ -384,14 +385,18 @@ fun MasjidProfileScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         pengajarList.chunked(2).forEach { pair ->
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(IntrinsicSize.Max),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 pair.forEach { (nama, fotoRes) ->
                                     TeacherGridCard(
                                         name = nama,
                                         photoRes = fotoRes,
-                                        modifier = Modifier.weight(1f)
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .fillMaxHeight()
                                     )
                                 }
                                 if (pair.size == 1) {
@@ -809,7 +814,9 @@ private fun TeacherGridCard(
             fontWeight = FontWeight.SemiBold,
             lineHeight = 16.sp,
             textAlign = TextAlign.Center,
-            color = TextPrimary
+            color = TextPrimary,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }

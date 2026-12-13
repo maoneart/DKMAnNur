@@ -165,6 +165,15 @@ object MenuCatalog {
 
         // Layanan Masjid & Sosial
         DkmMenuItem(
+            id = "kegiatan",
+            gridLabel = "Kegiatan\nMasjid",
+            fullTitle = "Kegiatan Masjid An-Nur",
+            category = MenuCategory.LAYANAN,
+            icon = Icons.Rounded.EventNote,
+            bgBrush = Brush.linearGradient(listOf(Color(0xFF0EA5E9), Color(0xFF0369A1))),
+            accentColor = Color(0xFF0369A1)
+        ),
+        DkmMenuItem(
             id = "profil_masjid",
             gridLabel = "Profil\nMasjid",
             fullTitle = "Profil Masjid",

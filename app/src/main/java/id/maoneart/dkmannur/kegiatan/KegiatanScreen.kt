@@ -33,6 +33,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.maoneart.dkmannur.R
@@ -257,6 +258,7 @@ fun KegiatanScreen(
                                 painter = painterResource(id = R.drawable.poster_kegiatan),
                                 contentDescription = "Poster Kajian Pekanan Masjid An-Nur INC",
                                 contentScale = ContentScale.Crop,
+                                alignment = Alignment.TopCenter,
                                 modifier = Modifier.fillMaxSize()
                             )
                             Box(
@@ -394,7 +396,9 @@ fun KegiatanScreen(
                                     Text(
                                         text = "${contact.name} • ${contact.role}",
                                         fontSize = 11.5.sp,
-                                        color = TextSecondary
+                                        color = TextSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
                                         text = contact.phoneDisplay,
@@ -403,6 +407,7 @@ fun KegiatanScreen(
                                         color = TextPrimary
                                     )
                                 }
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Surface(
                                     shape = RoundedCornerShape(8.dp),
                                     color = Color(0xFFDCFCE7)
@@ -412,6 +417,7 @@ fun KegiatanScreen(
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = Color(0xFF15803D),
+                                        softWrap = false,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                     )
                                 }
@@ -480,19 +486,22 @@ private fun KajianGroupCard(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .height(IntrinsicSize.Max)
                             .clip(RoundedCornerShape(14.dp))
                             .background(Color(0xFFF6FAF8))
                             .border(1.dp, EmeraldPrimary.copy(alpha = 0.15f), RoundedCornerShape(14.dp))
                             .padding(12.dp),
-                        verticalAlignment = Alignment.Top
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(
                             modifier = Modifier
-                                .width(98.dp)
+                                .width(108.dp)
+                                .fillMaxHeight()
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(accentColor.copy(alpha = 0.12f))
                                 .padding(horizontal = 8.dp, vertical = 8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
                         ) {
                             Text(
                                 text = item.dayLabel,

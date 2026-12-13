@@ -246,7 +246,7 @@ fun DkmMainScreen() {
                 showAllMenusScreen = false
                 showMediaShareScreen = true
             }
-            "kajian" -> {
+            "kajian", "kegiatan" -> {
                 showAllMenusScreen = false
                 showKegiatanScreen = true
             }
@@ -474,12 +474,16 @@ fun DkmMainScreen() {
                 HeroBannerCarousel(
                     banners = banners,
                     onBannerClick = { banner ->
-                        openComingSoon(
-                            banner.featureTitle,
-                            banner.featureSubtitle,
-                            banner.icon,
-                            banner.accentColor
-                        )
+                        when (banner.featureTitle) {
+                            "Kegiatan Masjid An-Nur" -> showKegiatanScreen = true
+                            "Sedekah & Infak Online" -> showInfakScreen = true
+                            else -> openComingSoon(
+                                banner.featureTitle,
+                                banner.featureSubtitle,
+                                banner.icon,
+                                banner.accentColor
+                            )
+                        }
                     }
                 )
 
@@ -1012,25 +1016,16 @@ private fun InfoKegiatanSection(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Event thumbnail box
-                Box(
+                Image(
+                    painter = painterResource(id = R.drawable.poster_kegiatan),
+                    contentDescription = "Poster Kajian Pekanan Masjid An-Nur",
+                    contentScale = ContentScale.Crop,
+                    alignment = Alignment.TopCenter,
                     modifier = Modifier
-                        .width(96.dp)
-                        .height(78.dp)
+                        .width(84.dp)
+                        .height(84.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(
-                            Brush.linearGradient(
-                                listOf(Color(0xFF0E6E52), Color(0xFF179B74))
-                            )
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Mosque,
-                        contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.92f),
-                        modifier = Modifier.size(38.dp)
-                    )
-                }
+                )
 
                 Spacer(modifier = Modifier.width(12.dp))
 
@@ -1042,7 +1037,7 @@ private fun InfoKegiatanSection(
                             .padding(horizontal = 9.dp, vertical = 2.dp)
                     ) {
                         Text(
-                            text = "Kajian Rutin",
+                            text = "Kajian Pekanan",
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
@@ -1050,7 +1045,7 @@ private fun InfoKegiatanSection(
                     }
                     Spacer(modifier = Modifier.height(5.dp))
                     Text(
-                        text = "Kajian Rutin Mingguan\n“Fiqih Ibadah Sehari-hari”",
+                        text = "Kajian Pekanan Masjid An-Nur INC\nTaklim & Tahsin",
                         fontSize = 13.sp,
                         lineHeight = 17.sp,
                         fontWeight = FontWeight.Bold,
@@ -1068,7 +1063,7 @@ private fun InfoKegiatanSection(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "Sabtu, 13 Des 2026",
+                            text = "Setiap Pekan",
                             fontSize = 10.5.sp,
                             color = TextSecondary
                         )
@@ -1081,7 +1076,7 @@ private fun InfoKegiatanSection(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "Ba'da Maghrib",
+                            text = "17.00 ~ Selesai",
                             fontSize = 10.5.sp,
                             color = TextSecondary
                         )
