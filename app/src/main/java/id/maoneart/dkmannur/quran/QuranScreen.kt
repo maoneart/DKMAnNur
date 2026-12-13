@@ -154,8 +154,9 @@ fun QuranScreen(onBackToHome: () -> Unit) {
     var juzList by remember { mutableStateOf<List<JuzData>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
 
-    // 0 = Tab Surah (Arab saja), 1 = Tab Juz (Arab + Latin + Terjemah)
+    // 0 = Tab Surah, 1 = Tab Juz, 2 = Tab Riwayat
     var activeTab by remember { mutableStateOf(0) }
+    var selectedReadMode by remember { mutableStateOf(QuranReadMode.TAJWID) }
     var selectedSurah by remember { mutableStateOf<SurahData?>(null) }
     var selectedJuz by remember { mutableStateOf<JuzData?>(null) }
     var scrollToAyah by remember { mutableStateOf<Int?>(null) }
@@ -205,6 +206,8 @@ fun QuranScreen(onBackToHome: () -> Unit) {
                 surah = currentSurah,
                 allSurahs = surahs,
                 initialAyah = scrollToAyah,
+                initialReadMode = selectedReadMode,
+                onReadModeChange = { selectedReadMode = it },
                 bookmark = bookmark,
                 arabicFontSize = arabicFontSize,
                 showLatin = surahShowLatin,
@@ -295,6 +298,8 @@ fun QuranScreen(onBackToHome: () -> Unit) {
                 isLoading = isLoading,
                 activeTab = activeTab,
                 onTabChange = { activeTab = it },
+                selectedReadMode = selectedReadMode,
+                onSelectReadMode = { selectedReadMode = it },
                 bookmark = bookmark,
                 surahHistory = surahHistory,
                 searchQuery = searchQuery,
@@ -332,6 +337,8 @@ private fun QuranIndexView(
     isLoading: Boolean,
     activeTab: Int,
     onTabChange: (Int) -> Unit,
+    selectedReadMode: QuranReadMode,
+    onSelectReadMode: (QuranReadMode) -> Unit,
     bookmark: QuranBookmark?,
     surahHistory: List<SurahHistoryItem>,
     searchQuery: String,
@@ -431,6 +438,54 @@ private fun QuranIndexView(
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
+
+                // 3 Cordoba Mode Cards: Tajwid | Per Kata | Per Ayat
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    val modeItems = listOf(
+                        Triple(QuranReadMode.TAJWID, "Al-Qur'an\nTajwid", Icons.Rounded.MenuBook),
+                        Triple(QuranReadMode.PER_KATA, "Al-Qur'an\nPer Kata", Icons.Rounded.Translate),
+                        Triple(QuranReadMode.PER_AYAT, "Al-Qur'an\nPer Ayat", Icons.Rounded.ViewAgenda)
+                    )
+                    modeItems.forEach { (mode, title, icon) ->
+                        val isSelected = selectedReadMode == mode
+                        Surface(
+                            onClick = { onSelectReadMode(mode) },
+                            shape = RoundedCornerShape(14.dp),
+                            color = if (isSelected) EmeraldDeep else Color(0xFFF3F8F5),
+                            border = androidx.compose.foundation.BorderStroke(
+                                1.2.dp,
+                                if (isSelected) GoldAccent else DividerLight
+                            ),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(vertical = 10.dp, horizontal = 6.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = title,
+                                    tint = if (isSelected) GoldAccent else EmeraldDeep,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = title,
+                                    fontSize = 11.sp,
+                                    lineHeight = 13.5.sp,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                                    color = if (isSelected) Color.White else TextPrimary,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
 
                 // Tab Switcher: Surah, Juz, Riwayat
                 Row(
@@ -989,6 +1044,8 @@ private fun SurahDetailView(
     surah: SurahData,
     allSurahs: List<SurahData>,
     initialAyah: Int?,
+    initialReadMode: QuranReadMode,
+    onReadModeChange: (QuranReadMode) -> Unit,
     bookmark: QuranBookmark?,
     arabicFontSize: Float,
     showLatin: Boolean,
@@ -1011,10 +1068,8 @@ private fun SurahDetailView(
     var isNightMode by remember { mutableStateOf(false) }
     var isFocusMode by remember { mutableStateOf(false) }
 
-    var readMode by remember(surah.number) {
-        mutableStateOf(
-            if (!showLatin && !showTranslation) QuranReadMode.TAJWID else QuranReadMode.PER_AYAT
-        )
+    var readMode by remember(surah.number, initialReadMode) {
+        mutableStateOf(initialReadMode)
     }
     val isMushafMode = readMode != QuranReadMode.PER_AYAT
     val wbwBySurah = remember { mutableStateMapOf<Int, Map<Int, List<WordByWordItem>>>() }
@@ -1224,6 +1279,7 @@ private fun SurahDetailView(
                                     .background(if (selected) Color.White else Color.Transparent)
                                     .clickable {
                                         readMode = mode
+                                        onReadModeChange(mode)
                                         if (mode != QuranReadMode.TAJWID) {
                                             isFocusMode = false
                                         }
@@ -1450,7 +1506,7 @@ private fun SurahDetailView(
                                             if (pageData.pageInSurah == pageData.totalPagesInSurah) {
                                                 Spacer(modifier = Modifier.height(10.dp))
                                                 MushafFooterBanner(
-                                                    revelationType = pageSurah.type,
+                                                    revelationType = pageSurah.revelationPlace,
                                                     isNightMode = isNightMode,
                                                     quranFont = quranFont
                                                 )
