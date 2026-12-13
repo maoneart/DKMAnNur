@@ -1520,13 +1520,13 @@ private fun SurahDetailView(
                                     }
                                 }
 
-                                // Bottom Cordoba Page Number Capsule
+                                // Bottom Cordoba Page Number Badge (matching Ss cordoba 2.jpg)
                                 Box(
                                     modifier = Modifier
-                                        .offset(y = (-6).dp)
-                                        .clip(RoundedCornerShape(50))
+                                        .offset(y = (-11).dp)
+                                        .clip(RoundedCornerShape(6.dp))
                                         .background(cordobaPageBg)
-                                        .border(1.2.dp, innerFrameColor, RoundedCornerShape(50))
+                                        .border(1.4.dp, innerFrameColor, RoundedCornerShape(6.dp))
                                         .padding(horizontal = 14.dp, vertical = 2.dp)
                                 ) {
                                     Text(
@@ -3217,7 +3217,21 @@ private fun TajwidLegendDot(color: Color, label: String, isNightMode: Boolean) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
+private sealed interface MushafToken {
+    data class Word(
+        val arabic: String,
+        val translation: String,
+        val ayah: AyahData,
+        val isMarked: Boolean
+    ) : MushafToken
+
+    data class AyahEnd(
+        val ayah: AyahData,
+        val isMarked: Boolean
+    ) : MushafToken
+}
+
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun MushafPerKataFlow(
     ayahs: List<AyahData>,
@@ -3233,7 +3247,56 @@ private fun MushafPerKataFlow(
     onSingleTap: () -> Unit,
     onAyahLongPress: (AyahData) -> Unit
 ) {
-    val dashEffect = remember { PathEffect.dashPathEffect(floatArrayOf(8f, 6f), 0f) }
+    val dashEffect = remember { PathEffect.dashPathEffect(floatArrayOf(6f, 5f), 0f) }
+
+    val rows = remember(ayahs, wbwMap, highlightedAyah, bookmarkedAyah) {
+        val tokens = mutableListOf<MushafToken>()
+        ayahs.forEach { ayah ->
+            val isMarked = ayah.number == highlightedAyah || ayah.number == bookmarkedAyah
+            val words = wbwMap[ayah.number] ?: normalizeArabicForFont(ayah.arabic)
+                .split(Regex("\\s+"))
+                .filter { it.isNotBlank() }
+                .map { WordByWordItem(arabic = it, translation = "") }
+            words.forEach { w ->
+                tokens.add(MushafToken.Word(w.arabic, w.translation, ayah, isMarked))
+            }
+            tokens.add(MushafToken.AyahEnd(ayah, isMarked))
+        }
+
+        // Exact 7-row Cordoba layout for Al-Fatihah (matching Ss cordoba 2.jpg)
+        val isFatihah = ayahs.size == 7 && ayahs.firstOrNull()?.number == 1 && tokens.size == 36
+        if (isFatihah) {
+            listOf(
+                tokens.subList(0, 5),
+                tokens.subList(5, 11),
+                tokens.subList(11, 17),
+                tokens.subList(17, 22),
+                tokens.subList(22, 27),
+                tokens.subList(27, 32),
+                tokens.subList(32, 36)
+            )
+        } else {
+            val packed = mutableListOf<List<MushafToken>>()
+            var currentRow = mutableListOf<MushafToken>()
+            var rowScore = 0f
+            for (t in tokens) {
+                val score = when (t) {
+                    is MushafToken.Word -> (t.arabic.length * 0.45f).coerceAtLeast(3.0f)
+                        .coerceAtLeast((t.translation.length * 0.38f))
+                    is MushafToken.AyahEnd -> 2.8f
+                }
+                if (currentRow.isNotEmpty() && (rowScore + score > 25f || currentRow.size >= 6)) {
+                    packed.add(currentRow)
+                    currentRow = mutableListOf()
+                    rowScore = 0f
+                }
+                currentRow.add(t)
+                rowScore += score
+            }
+            if (currentRow.isNotEmpty()) packed.add(currentRow)
+            packed
+        }
+    }
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Column(
@@ -3243,102 +3306,94 @@ private fun MushafPerKataFlow(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClick = onSingleTap
-                )
+                ),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
-                ayahs.forEach { ayah ->
-                    val isMarked = ayah.number == highlightedAyah || ayah.number == bookmarkedAyah
-                    val words = wbwMap[ayah.number] ?: normalizeArabicForFont(ayah.arabic)
-                        .split(Regex("\\s+"))
-                        .filter { it.isNotBlank() }
-                        .map { WordByWordItem(arabic = it, translation = "") }
-
-                    words.forEach { w ->
-                        val tajweedWord = remember(w.arabic, textColor, isMarked) {
-                            buildAnnotatedString {
-                                appendCordobaTajweedArabic(
-                                    normalizeArabicForFont(w.arabic),
-                                    textColor,
-                                    if (isMarked) Color(0xFFDDF3E8) else Color.Transparent
-                                )
-                            }
+            rows.forEachIndexed { rowIdx, rowTokens ->
+                val isLastShortRow = rowIdx == rows.lastIndex && rowTokens.size <= 4
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .drawBehind {
+                            val y = size.height
+                            drawLine(
+                                color = lineGuideColor,
+                                start = Offset(0f, y),
+                                end = Offset(size.width, y),
+                                strokeWidth = 0.8.dp.toPx(),
+                                pathEffect = dashEffect
+                            )
                         }
-                        Column(
-                            modifier = Modifier
-                                .padding(horizontal = 1.dp, vertical = 1.dp)
-                                .drawBehind {
-                                    val y = size.height
-                                    drawLine(
-                                        color = lineGuideColor,
-                                        start = Offset(-4.dp.toPx(), y),
-                                        end = Offset(size.width + 4.dp.toPx(), y),
-                                        strokeWidth = 0.75.dp.toPx(),
-                                        pathEffect = dashEffect
+                        .padding(bottom = 4.dp),
+                    horizontalArrangement = if (isLastShortRow) {
+                        Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)
+                    } else {
+                        Arrangement.SpaceBetween
+                    },
+                    verticalAlignment = Alignment.Top
+                ) {
+                    rowTokens.forEach { token ->
+                        when (token) {
+                            is MushafToken.Word -> {
+                                val tajweedWord = remember(token.arabic, textColor, token.isMarked) {
+                                    buildAnnotatedString {
+                                        appendCordobaTajweedArabic(
+                                            normalizeArabicForFont(token.arabic),
+                                            textColor,
+                                            if (token.isMarked) Color(0xFFDDF3E8) else Color.Transparent
+                                        )
+                                    }
+                                }
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    modifier = Modifier.padding(horizontal = 1.dp)
+                                ) {
+                                    Text(
+                                        text = tajweedWord,
+                                        fontSize = (arabicFontSize * 0.76f).coerceIn(18f, 25f).sp,
+                                        fontFamily = quranFont,
+                                        textAlign = TextAlign.Center
+                                    )
+                                    if (token.translation.isNotBlank()) {
+                                        Text(
+                                            text = token.translation,
+                                            fontSize = 8.5.sp,
+                                            lineHeight = 10.sp,
+                                            color = subTextColor,
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier.widthIn(max = 82.dp)
+                                        )
+                                    }
+                                }
+                            }
+
+                            is MushafToken.AyahEnd -> {
+                                Column(
+                                    modifier = Modifier.combinedClickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = null,
+                                        onClick = onSingleTap,
+                                        onLongClick = { onAyahLongPress(token.ayah) }
+                                    ),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    CordobaAyahMedallion(
+                                        arabicDigits = toArabicDigits(token.ayah.number),
+                                        ringColor = markerColor,
+                                        textColor = textColor,
+                                        quranFont = quranFont
+                                    )
+                                    Text(
+                                        text = "${token.ayah.number}",
+                                        fontSize = 8.5.sp,
+                                        lineHeight = 10.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = subTextColor,
+                                        textAlign = TextAlign.Center
                                     )
                                 }
-                                .padding(bottom = 3.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Text(
-                                text = tajweedWord,
-                                fontSize = (arabicFontSize * 0.78f).coerceIn(19f, 27f).sp,
-                                fontFamily = quranFont,
-                                textAlign = TextAlign.Center
-                            )
-                            if (w.translation.isNotBlank()) {
-                                Text(
-                                    text = w.translation,
-                                    fontSize = 9.sp,
-                                    lineHeight = 11.sp,
-                                    color = subTextColor,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.widthIn(max = 86.dp)
-                                )
                             }
                         }
-                    }
-
-                    // Cordoba Vector 8-Point Ayah Rosette + Latin number below (matching Ss cordoba 2.jpg)
-                    Column(
-                        modifier = Modifier
-                            .padding(horizontal = 2.dp, vertical = 1.dp)
-                            .combinedClickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null,
-                                onClick = onSingleTap,
-                                onLongClick = { onAyahLongPress(ayah) }
-                            )
-                            .drawBehind {
-                                val y = size.height
-                                drawLine(
-                                    color = lineGuideColor,
-                                    start = Offset(-4.dp.toPx(), y),
-                                    end = Offset(size.width + 4.dp.toPx(), y),
-                                    strokeWidth = 0.75.dp.toPx(),
-                                    pathEffect = dashEffect
-                                )
-                            }
-                            .padding(bottom = 3.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        CordobaAyahMedallion(
-                            arabicDigits = toArabicDigits(ayah.number),
-                            ringColor = markerColor,
-                            textColor = textColor,
-                            quranFont = quranFont
-                        )
-                        Text(
-                            text = "${ayah.number}",
-                            fontSize = 9.sp,
-                            lineHeight = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = subTextColor,
-                            textAlign = TextAlign.Center
-                        )
                     }
                 }
             }
