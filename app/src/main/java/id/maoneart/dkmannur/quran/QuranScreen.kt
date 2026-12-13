@@ -1000,7 +1000,7 @@ private fun SurahDetailView(
     val ayahMarkerColor = if (isNightMode) Color(0xFF6EE7B7) else Color(0xFF9C7A3C)
     val outerFrameColor = if (isNightMode) Color(0xFF2B5B4A) else Color(0xFF0E7A5F)
     val innerFrameColor = if (isNightMode) Color(0xFF9C7A3C).copy(alpha = 0.6f) else Color(0xFFC8A45D)
-    val quranFont = remember { FontFamily(Font(R.font.amiri_quran)) }
+    val quranFont = remember { FontFamily(Font(R.font.scheherazade_new)) }
 
     Column(
         modifier = Modifier
@@ -2541,26 +2541,46 @@ private fun AnnotatedString.Builder.appendCordobaTajweedArabic(
     val maddah = '\u0653'
     val tanwin = setOf('\u064B', '\u064C', '\u064D')
 
+    fun isArabicMark(c: Char): Boolean {
+        return c in '\u064B'..'\u0670' || c in '\u06D6'..'\u06ED' || c in '\u08D3'..'\u08FF'
+    }
+
+    val runBuffer = StringBuilder()
+    var activeColor: Color? = null
+
+    fun flushRun() {
+        val c = activeColor
+        if (runBuffer.isNotEmpty() && c != null) {
+            withStyle(SpanStyle(color = c, background = highlightBg)) {
+                append(runBuffer.toString())
+            }
+            runBuffer.clear()
+        }
+    }
+
     var i = 0
     while (i < text.length) {
         val ch = text[i]
         var end = i + 1
-        while (end < text.length && text[end] in '\u064B'..'\u0670') {
+        while (end < text.length && isArabicMark(text[end])) {
             end++
         }
         val cluster = text.substring(i, end)
         val color = when {
-            maddah in cluster -> Color(0xFFD32F2F) // Mad (Red)
+            maddah in cluster || '\u06E4' in cluster -> Color(0xFFD32F2F) // Mad (Red)
             (ch == 'ن' || ch == 'م') && shadda in cluster -> Color(0xFFC2185B) // Ghunnah (Magenta)
             ch in qalqalahLetters && sukun in cluster -> Color(0xFF1976D2) // Qalqalah (Blue)
             (ch == 'ن' && sukun in cluster) || cluster.any { it in tanwin } -> Color(0xFF00796B) // Nun Sukun / Tanwin (Green)
             else -> defaultColor
         }
-        withStyle(SpanStyle(color = color, background = highlightBg)) {
-            append(cluster)
+        if (activeColor != null && activeColor != color) {
+            flushRun()
         }
+        activeColor = color
+        runBuffer.append(cluster)
         i = end
     }
+    flushRun()
 }
 
 @Composable
@@ -2610,7 +2630,7 @@ private fun MushafPageFlowText(
             style = TextStyle(
                 fontSize = arabicFontSize.sp,
                 fontFamily = quranFont,
-                lineHeight = (arabicFontSize * 2.25f).sp,
+                lineHeight = (arabicFontSize * 2.0f).sp,
                 textAlign = if (centerAlign) TextAlign.Center else TextAlign.Justify
             ),
             onTextLayout = { layoutResult = it },
@@ -2719,7 +2739,8 @@ private fun MushafAyahActionDialog(
 
                     Text(
                         text = normalizeArabicForFont(ayah.arabic),
-                        fontSize = 22.sp,
+                        fontSize = 24.sp,
+                        fontFamily = FontFamily(Font(R.font.scheherazade_new)),
                         lineHeight = 44.sp,
                         color = TextPrimary,
                         textAlign = TextAlign.End,
