@@ -1992,6 +1992,7 @@ private fun JuzDetailView(
 
 @Composable
 private fun BismillahBanner() {
+    val quranFont = remember { FontFamily(Font(R.font.lpmq_isep_misbah)) }
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = Color.White,
@@ -2000,8 +2001,8 @@ private fun BismillahBanner() {
     ) {
         Text(
             text = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
+            fontSize = 25.sp,
+            fontFamily = quranFont,
             color = EmeraldDeep,
             textAlign = TextAlign.Center,
             modifier = Modifier
@@ -2089,12 +2090,21 @@ private fun AyahCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
+            val quranFont = remember { FontFamily(Font(R.font.lpmq_isep_misbah)) }
+            val tajweedArabic = remember(arabic) {
+                buildAnnotatedString {
+                    appendCordobaTajweedArabic(
+                        normalizeArabicForFont(arabic),
+                        TextPrimary,
+                        Color.Transparent
+                    )
+                }
+            }
             Text(
-                text = arabic,
+                text = tajweedArabic,
                 fontSize = arabicFontSize.sp,
-                lineHeight = (arabicFontSize * 1.68f).sp,
-                fontWeight = FontWeight.Medium,
-                color = TextPrimary,
+                fontFamily = quranFont,
+                lineHeight = (arabicFontSize * 2.0f).sp,
                 textAlign = TextAlign.End,
                 modifier = Modifier.fillMaxWidth()
             )
