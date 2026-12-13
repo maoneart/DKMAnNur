@@ -373,18 +373,32 @@ fun MasjidProfileScreen(
                     title = "Guru Pengajar Kami"
                 ) {
                     val pengajarList = listOf(
-                        "Habib Ahmad Zaky Bin Yahya",
-                        "Habib Abdullah Bin Fahmi Al Athos",
-                        "Habib Haidar Bin Zein Al Athos",
-                        "Habib Musthofa Bin Sholeh Al Haddad",
-                        "Ustadz Varian Gani",
-                        "Ustadz Abi Rasim",
-                        "Ustadzah Najmah Syahab",
-                        "Ustadzah Olis Nurhayati"
+                        "Habib Ahmad Zaky Bin Yahya" to R.drawable.guru_habib_zaky,
+                        "Habib Abdullah Bin Fahmi Al Athos" to R.drawable.guru_habib_abdullah,
+                        "Habib Haidar Bin Zein Al Athos" to R.drawable.guru_habib_haidar,
+                        "Habib Musthofa Bin Sholeh Al Haddad" to R.drawable.guru_habib_musthofa,
+                        "Ustadz Varian Gani" to R.drawable.guru_ustadz_varian,
+                        "Ustadz Abi Rasim" to R.drawable.guru_ustadz_abi_rasim,
+                        "Ustadzah Najmah Syahab" to R.drawable.guru_ustadzah_muslimah,
+                        "Ustadzah Olis Nurhayati" to R.drawable.guru_ustadzah_muslimah
                     )
-                    Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                        pengajarList.forEach { nama ->
-                            TeacherRowItem(name = nama)
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        pengajarList.chunked(2).forEach { pair ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                pair.forEach { (nama, fotoRes) ->
+                                    TeacherGridCard(
+                                        name = nama,
+                                        photoRes = fotoRes,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                                if (pair.size == 1) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
+                            }
                         }
                     }
                 }
@@ -767,26 +781,35 @@ private fun ActivityProgramItem(
 }
 
 @Composable
-private fun TeacherRowItem(name: String) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+private fun TeacherGridCard(
+    name: String,
+    photoRes: Int,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(14.dp))
             .background(Color(0xFFF6FAF8))
-            .padding(horizontal = 12.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .border(1.dp, EmeraldPrimary.copy(alpha = 0.16f), RoundedCornerShape(14.dp))
+            .padding(horizontal = 10.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(
-            imageVector = Icons.Rounded.Person,
-            contentDescription = null,
-            tint = EmeraldDeep,
-            modifier = Modifier.size(18.dp)
+        Image(
+            painter = painterResource(id = photoRes),
+            contentDescription = name,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(82.dp)
+                .clip(CircleShape)
+                .border(2.dp, EmeraldPrimary.copy(alpha = 0.35f), CircleShape)
         )
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = name,
-            fontSize = 13.5.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
+            lineHeight = 16.sp,
+            textAlign = TextAlign.Center,
             color = TextPrimary
         )
     }
