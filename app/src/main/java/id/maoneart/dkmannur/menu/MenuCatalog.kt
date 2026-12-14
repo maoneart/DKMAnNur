@@ -86,13 +86,22 @@ object MenuCatalog {
             comingSoonDesc = "Penghitung dzikir harian dengan getaran haptic dan target dzikir pagi-petang."
         ),
         DkmMenuItem(
-            id = "maulid_ratib",
-            gridLabel = "Maulid &\nRatib",
-            fullTitle = "Maulid, Ratib & Yasin",
+            id = "ratib",
+            gridLabel = "Ratib",
+            fullTitle = "Ratib (Al-Haddad, Al-Athas & Al-Aydrus)",
             category = MenuCategory.IBADAH,
-            icon = Icons.Rounded.AutoStories,
+            icon = Icons.Rounded.LibraryBooks,
             bgBrush = Brush.linearGradient(listOf(Color(0xFF0D9488), Color(0xFF0F766E))),
             accentColor = Color(0xFF0F766E)
+        ),
+        DkmMenuItem(
+            id = "maulid",
+            gridLabel = "Maulid &\nYasin",
+            fullTitle = "Maulid, Sholawat & Yasin",
+            category = MenuCategory.IBADAH,
+            icon = Icons.Rounded.AutoStories,
+            bgBrush = Brush.linearGradient(listOf(Color(0xFF10B981), Color(0xFF047857))),
+            accentColor = Color(0xFF047857)
         ),
         DkmMenuItem(
             id = "kitab",
@@ -234,12 +243,12 @@ object MenuCatalog {
 
     val defaultShortcutIds = listOf(
         "quran",
-        "maulid_ratib",
+        "ratib",
+        "maulid",
         "kitab",
         "prayer",
         "calendar",
-        "profil_masjid",
-        "media_share"
+        "profil_masjid"
     )
 
     fun getById(id: String): DkmMenuItem? = allMenus.find { it.id == id }
@@ -254,6 +263,9 @@ object MenuPreferences {
             .getString(KEY_SHORTCUTS, null) ?: return MenuCatalog.defaultShortcutIds
         val parsed = raw.split(",")
             .map { it.trim() }
+            .flatMap { id ->
+                if (id == "maulid_ratib") listOf("ratib", "maulid") else listOf(id)
+            }
             .filter { MenuCatalog.getById(it) != null }
             .distinct()
             .take(MenuCatalog.MAX_HOME_SHORTCUTS)

@@ -38,6 +38,13 @@ import id.maoneart.dkmannur.quran.QuranRepository
 import id.maoneart.dkmannur.quran.SurahData
 import id.maoneart.dkmannur.ui.theme.*
 
+enum class MaulidRatibMode {
+    RATIB,
+    MAULID
+}
+
+private val ratibCollectionIds = setOf("haddad", "athos", "aydrus")
+
 private data class MaulidPassage(
     val label: String,
     val arabic: String,
@@ -118,8 +125,8 @@ private val maulidCollections = listOf(
     ),
     MaulidCollection(
         id = "athos",
-        title = "Ratib Al-Athos",
-        subtitle = "Habib Umar bin Abdurrahman al-Athos",
+        title = "Ratib Al-Athas",
+        subtitle = "Habib Umar bin Abdurrahman al-Athas",
         arabicTitle = "راتب العطاس",
         passages = listOf(
             MaulidPassage(
@@ -162,7 +169,7 @@ private val maulidCollections = listOf(
     ),
     MaulidCollection(
         id = "aydrus",
-        title = "Ratib Al-Aydrus",
+        title = "Ratib Al-Aydrus (Syamsis Syumus)",
         subtitle = "Al-Imam Abdullah bin Abu Bakar al-Aydrus al-Akbar",
         arabicTitle = "راتب العيدروس",
         passages = listOf(
@@ -373,13 +380,14 @@ private suspend fun loadRatibDataFromAssets(context: Context): Map<String, List<
             for (i in 0 until arr.length()) {
                 val obj = arr.getJSONObject(i)
                 val no = obj.optInt("no", i + 1)
+                val customLabel = obj.optString("label", "").trim()
                 val ar = obj.optString("arabic", "").trim()
                 val lt = obj.optString("latin", "").trim()
                 val tr = obj.optString("translation", "").trim()
                 if (ar.isNotBlank()) {
                     list.add(
                         MaulidPassage(
-                            label = "Bagian $no",
+                            label = if (customLabel.isNotBlank()) customLabel else "Bagian $no",
                             arabic = ar,
                             latin = lt,
                             indonesia = tr
@@ -398,28 +406,45 @@ private suspend fun loadRatibDataFromAssets(context: Context): Map<String, List<
 }
 
 @Composable
-fun MaulidRatibScreen(onBackToHome: () -> Unit) {
+fun MaulidRatibScreen(
+    mode: MaulidRatibMode = MaulidRatibMode.MAULID,
+    onBackToHome: () -> Unit
+) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val quranFont = remember { FontFamily(Font(R.font.lpmq_isep_misbah)) }
 
-    var selectedCollectionId by remember { mutableStateOf<String?>(null) }
+    var selectedCollectionId by remember(mode) { mutableStateOf<String?>(null) }
     var yasinSurah by remember { mutableStateOf<SurahData?>(null) }
     var externalData by remember { mutableStateOf<Map<String, List<MaulidPassage>>>(emptyMap()) }
 
-    LaunchedEffect(Unit) {
-        val surahs = QuranRepository.loadAllSurahs(context)
-        yasinSurah = surahs.find { it.number == 36 }
-        externalData = loadRatibDataFromAssets(context)
+    LaunchedEffect(mode) {
+        if (mode == MaulidRatibMode.MAULID && yasinSurah == null) {
+            val surahs = QuranRepository.loadAllSurahs(context)
+            yasinSurah = surahs.find { it.number == 36 }
+        }
+        if (externalData.isEmpty()) {
+            externalData = loadRatibDataFromAssets(context)
+        }
     }
 
-    val collections = remember(externalData) {
-        maulidCollections.map { col ->
+    val collections = remember(externalData, mode) {
+        val filtered = when (mode) {
+            MaulidRatibMode.RATIB -> maulidCollections.filter { it.id in ratibCollectionIds }
+            MaulidRatibMode.MAULID -> maulidCollections.filter { it.id !in ratibCollectionIds }
+        }
+        filtered.map { col ->
             val ext = externalData[col.id]
             if (!ext.isNullOrEmpty()) col.copy(passages = ext) else col
         }
     }
     val selectedCollection = collections.find { it.id == selectedCollectionId }
+    val defaultHeaderTitle = if (mode == MaulidRatibMode.RATIB) "Ratib" else "Maulid & Yasin"
+    val defaultHeaderSubtitle = if (mode == MaulidRatibMode.RATIB) {
+        "Pilih bacaan Ratib dari daftar di bawah"
+    } else {
+        "Pilih bacaan Maulid, Sholawat & Yasin"
+    }
 
     BackHandler {
         if (selectedCollectionId != null) {
@@ -466,13 +491,13 @@ fun MaulidRatibScreen(onBackToHome: () -> Unit) {
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = selectedCollection?.title ?: "Maulid, Ratib & Yasin",
+                        text = selectedCollection?.title ?: defaultHeaderTitle,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = Color.White
                     )
                     Text(
-                        text = selectedCollection?.subtitle ?: "Pilih bacaan dari daftar di bawah",
+                        text = selectedCollection?.subtitle ?: defaultHeaderSubtitle,
                         fontSize = 11.5.sp,
                         color = Color.White.copy(alpha = 0.85f)
                     )
@@ -634,21 +659,25 @@ private fun PassageCard(
                 textAlign = TextAlign.End,
                 modifier = Modifier.fillMaxWidth()
             )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = latin,
-                fontSize = 12.5.sp,
-                lineHeight = 18.sp,
-                fontStyle = FontStyle.Italic,
-                color = EmeraldDeep
-            )
-            Spacer(modifier = Modifier.height(5.dp))
-            Text(
-                text = indonesia,
-                fontSize = 13.sp,
-                lineHeight = 19.sp,
-                color = TextPrimary
-            )
+            if (latin.isNotBlank()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = latin,
+                    fontSize = 12.5.sp,
+                    lineHeight = 18.sp,
+                    fontStyle = FontStyle.Italic,
+                    color = EmeraldDeep
+                )
+            }
+            if (indonesia.isNotBlank()) {
+                Spacer(modifier = Modifier.height(5.dp))
+                Text(
+                    text = indonesia,
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp,
+                    color = TextPrimary
+                )
+            }
         }
     }
 }

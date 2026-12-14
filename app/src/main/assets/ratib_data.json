@@ -2,377 +2,718 @@
   "haddad": [
     {
       "no": 1,
-      "arabic": "الْفَاتِحَةْ إِلَى رُوحِ صَاحِبِ الرَّاتِبِ قُطْبِ الْإِرْشَادِ الْحَبِيبِ عَبْدِ اللَّهِ بْنِ عَلَوِيّ الْحَدَّادْ ❁ وَإِلَى حَضْرَةِ النَّبِيِّ مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ❁ الْفَاتِحَةْ ❁",
-      "latin": "Al-Fātiḥah ilā rūḥi ṣāḥibi r-rātibi quṭbi l-irshādi l-ḥabībi ʿAbdi Llāhi bni ʿAlawiyy al-Ḥaddād, wa-ilā ḥaḍrati n-nabiyyi Muḥammadin ṣallā Llāhu ʿalayhi wa-sallama, al-Fātiḥah.",
-      "translation": "1. May the Fatihah be offered to the soul of the author of this Ratib, the Pole of Guidance, Habib Abdullah ibn Alawi al-Haddad, and to the presence of the Prophet Muhammad, may Allah send prayers and peace upon him. Al-Fatihah."
+      "arabic": "إِلَى حَضْرَةِ سَيِّدِنَا وَشَفِيْعِنَا وَنَبِيِّنَا وَمَوْلَانَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، الفاتحة",
+      "latin": "ila ḫadlrati sayyidinâ wa syafî`inâ wa nabiyyinâ wa maulânâ Muḫammadin shallallâhu `alaihi wa sallama, al-fâtihah..",
+      "translation": "Al-Fatihah untuk tuan kami, pemberi syafaat kami, Nabi kami, dan majikan kami Nabi Muhammad ﷺ"
     },
     {
       "no": 2,
-      "arabic": "﴿بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ❁\nٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ ❁ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ❁ مَـٰلِكِ يَوْمِ ٱلدِّينِ ❁ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ❁ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ❁ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ ❁﴾",
-      "latin": "﴾Bismi Llāhi r-Raḥmāni r-Raḥīm.\nAl-ḥamdu li-Llāhi Rabbi l-ʿālamīna, r-Raḥmāni r-Raḥīmi, Māliki yawmi d-dīni, iyyāka naʿbudu wa-iyyāka nastaʿīnu, ihdinā ṣ-ṣirāṭa l-mustaqīma, ṣirāṭa lladhīna anʿamta ʿalayhim, ghayri l-maghḍūbi ʿalayhim wa-lā ḍ-ḍāllīn﴿.",
-      "translation": "2. “In the name of Allah, the Most Compassionate, the Most Merciful.\nAll praise belongs to Allah, Lord of all worlds, the Most Compassionate, the Most Merciful, Master of the Day of Judgement. You alone we worship, and You alone we ask for help. Guide us along the straight path, the path of those You have favoured, those who have neither incurred Your anger nor gone astray.” (1:1–7)"
+      "arabic": "أَعُوْذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ. بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ، الرَّحْمٰنِ الرَّحِيْمِۙ، مٰلِكِ يَوْمِ الدِّيْنِۗ، اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ، اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَۙ، صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ. اٰمِيْن",
+      "latin": "Bismillâhir-raḫamânir-raḫaîm(i). Al-ḫamdulillâhi rabbil-`âlamîn(a). Arraḫmânir-raḫîm. Mâliki yaumid-dîn(i). Iyyâka na`budu wa iyyâka nasta`în(u). Ihdinash-shirâtal-mustqîm(a). Shirâtal-ladzîna an`amta `alaihim ghairil-maghdûbi `alaihim wa lâdl-dlâllîn(a). âmîn",
+      "translation": "Dengan menyebut nama Allah yang maha pengasih lagi maha penyayang. Segala puji bagi Allah, Tuhan semesta alam. Yang maha pengasih lagi maha penyayang. Yang menguasai hari pembalasan. Hanya kepada-Mu kami menyembah. Hanya kepada-Mu pula kami memohon pertolongan. Tunjukkanlah kami ke jalan yang lurus, yaitu jalan orang-orang yang telah Kauanugerahi nikmat kepada mereka, bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat. Semoga Kaukabulkan permohonan kami."
     },
     {
       "no": 3,
-      "arabic": "﴿ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَّهُ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَآءَ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ وَلَا يَـُٔودُهُ حِفْظُهُمَا وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ ❁﴾",
-      "latin": "﴾Allāhu lā ilāha illā huwa l-Ḥayyu l-Qayyūmu, lā ta'khudhuhu sinatun wa-lā nawmun, lahu mā fī s-samāwāti wa-mā fī l-arḍi, man dhā lladhī yashfaʿu ʿindahu illā bi-idhnihi, yaʿlamu mā bayna aydīhim wa-mā khalfahum, wa-lā yuḥīṭūna bi-shay'in min ʿilmihi illā bimā shā'a, wasiʿa kursiyyuhu s-samāwāti wa-l-arḍa, wa-lā ya'ūduhu ḥifẓuhumā, wa-huwa l-ʿAliyyu l-ʿAẓīm﴿.",
-      "translation": "3. “Allah, there is no god but Him, the Ever-Living, the Self-Subsisting. Neither drowsiness nor sleep overtakes Him. Everything in the heavens and on earth belongs to Him. Who can intercede with Him except by His permission? He knows what lies before them and what lies behind them. They grasp nothing of His knowledge except what He wills. His Kursi encompasses the heavens and the earth, and preserving them does not weary Him. He is the Most High, the Magnificent.” (2:255)"
+      "arabic": "اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّوْمُ ەۚ لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌۗ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِۗ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖۗ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَــاۤءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَۚ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَــاۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ",
+      "latin": "Allâhu lâ ilâha illâ huw, al-ḫayyul-qayyûm, lâ ta'khudzuhû sinatuw wa lâ na'ûm, lahû mâ fis-samâwâti wa mâ fil-ardl, man dzalladzî yasyfa‘u ‘indahû illâ bi'idznih, ya‘lamu mâ baina aidîhim wa mâ khalfahum, wa lâ yuḫîthûna bisyai'im min ‘ilmihî illâ bimâ syâ', wasi‘a kursiyyuhus-samâwâti wal-ardl, wa lâ ya'ûduhû ḫifdhuhumâ, wa huwal-‘aliyyul-‘adhîm.",
+      "translation": "Allah, tidak ada tuhan selain Dia. Yang Mahahidup, Yang terus menerus mengurus (makhluk-Nya), tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi. Tidak ada yang dapat memberi syafaat di sisi-Nya tanpa izin-Nya. Dia mengetahui apa yang di hadapan mereka dan apa yang di belakang mereka, dan mereka tidak mengetahui sesuatu apa pun tentang ilmu-Nya melainkan apa yang Dia kehendaki. Kursi-Nya meliputi langit dan bumi. Dan Dia tidak merasa berat memelihara keduanya, dan Dia Mahatinggi, Mahabesar. (QS al-Baqarah: 255)."
     },
     {
       "no": 4,
-      "arabic": "﴿ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَٱلْمُؤْمِنُونَ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ وَقَالُواْ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ ❁ لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًا كَمَا حَمَلْتَهُ عَلَى ٱلَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ ❁﴾",
-      "latin": "﴾Āmana r-rasūlu bi-mā unzila ilayhi min Rabbihi wa-l-mu'minūna, kullun āmana bi-Llāhi wa-malā'ikatihi wa-kutubihi wa-rusulihi, lā nufarriqu bayna aḥadin min rusulihi, wa-qālū samiʿnā wa-aṭaʿnā ghufrānaka Rabbanā wa-ilayka l-maṣīru, lā yukallifu Llāhu nafsan illā wusʿahā, lahā mā kasabat wa-ʿalayhā mā ktasabat, Rabbanā lā tu'ākhidhnā in nasīnā aw akhṭa'nā, Rabbanā wa-lā taḥmil ʿalaynā iṣran kamā ḥamaltahu ʿalā lladhīna min qablinā, Rabbanā wa-lā tuḥammilnā mā lā ṭāqata lanā bihi, wa-ʿfu ʿannā wa-ghfir lanā wa-rḥamnā, anta Mawlānā fa-nṣurnā ʿalā l-qawmi l-kāfirīn﴿.",
-      "translation": "4. “The Messenger believes in what has been sent down to him from his Lord, and so do the believers. Each believes in Allah, His Angels, His books and His Messengers. ‘We make no distinction between any of His Messengers.’ They say, ‘We hear and obey. Grant us Your forgiveness, our Lord. To You is our return.’ Allah places no burden upon a soul beyond its capacity. Whatever good it earns is to its credit, and whatever evil it earns counts against it. ‘Our Lord, do not hold us accountable if we forget or make a mistake. Our Lord, do not place upon us a burden like that which You placed upon those before us. Our Lord, do not burden us with what we cannot bear. Pardon us, forgive us and have mercy on us. You are our Protector, so grant us victory over the disbelieving people.’” (2:285–286)"
+      "arabic": "اٰمَنَ الرَّسُوْلُ بِمَآ اُنْزِلَ اِلَيْهِ مِنْ رَّبِّهٖ وَالْمُؤْمِنُوْنَۗ كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰۤىِٕكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖۗ لَا نُفَرِّقُ بَيْنَ اَحَدٍ مِّنْ رُّسُلِهٖۗ وَقَالُوْا سَمِعْنَا وَاَطَعْنَا غُفْرَانَكَ رَبَّنَا وَاِلَيْكَ الْمَصِيْرُ، لَا يُكَلِّفُ اللّٰهُ نَفْسًا اِلَّا وُسْعَهَاۗ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْۗ رَبَّنَا لَا تُؤَاخِذْنَآ اِنْ نَّسِيْنَآ اَوْ اَخْطَأْنَاۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ اِصْرًا كَمَا حَمَلْتَهٗ عَلَى الَّذِيْنَ مِنْ قَبْلِنَاۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهٖۚ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+      "latin": "Âmanar-rasûlu bimâ unzila ilaihi min rabbihi wal-mu’minûn(a). kullun âmana billâhi wa malâ’ikatihi wa kutubihi wa rusulihi lâ nufarriqu baina aḫadin min rusulih(i). wa qâlû sami`nâ wa atha’nâ ghufrânaka rabbanâ wa ilaikal-mashîr(u). Lâ yukallifullâhu nafsan illâ wus`ahâ, lahâ mâ kasabat wa `alaihâ maktasabat, rabbanâ lâ tu`âkhidznâ in nasînâ au akhṭa’nâ, rabbanâ wa lâ taḥmil `alainâ iṣran kamâ ḫamaltahụ 'alalladzina min qablinâ, rabbanâ wa lâ tuḫammilnâ mâ lâ ṭâqata lanâ bih(i), wa`fu `annâ, waghfir lanâ, warḫamnâ, anta maulânâ fanṣurnâ `alal-qaumil-kâfirīn(a).",
+      "translation": "Rasulullah dan orang-orang yang beriman mempercayai apa saja yang diturunkan kepadanya dari Tuhannya. Semuanya beriman kepada Allah, para malaikat-Nya, kitab-kitab-Nya, dan kepada para utusan-Nya. ‘Kami tidak membeda-bedakan seorang rasul dari lainnya.’ Mereka berkata, ‘Kami mendengar dan kami menaati. Ampunan-Mu, wahai Tuhan kami, yang kami harapkan. Hanya kepada-Mu tempat kembali.’ Allah tidak membebani seseorang kecuali dengan kemampuannya. Ia mendapat balasan atas apa yang dia perbuat dan siksaan dari apa yang dia lakukan. ‘Tuhan kami, janganlah Kau siksa kami jika kami terlupa atau salah. Tuhan kami, jangan Kau tanggungkan pada kami dengan beban berat sebagaimana Kaubebankan kaum sebelum kami. Jangan pula Kaubebankan pada kami sesuatu yang kami tidak mampu. Ampunilah kami. Kasihanilah kami. Kau pemimpin kami. Tolonglah kami menghadapi golongan kafir."
     },
     {
       "no": 5,
-      "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ ❁ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ ❁ (٣)",
-      "latin": "Lā ilāha illā Llāhu waḥdahu lā sharīka lahu, lahu l-mulku wa-lahu l-ḥamdu yuḥyī wa-yumītu wa-huwa ʿalā kulli shay'in Qadīr. (3×)",
-      "translation": "5. There is no god but Allah alone, without partner. To Him belongs all sovereignty and to Him belongs all praise. He gives life and causes death, and He has power over all things. (3×)"
+      "arabic": "لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ.لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ ×٣",
+      "latin": "Lâ ilâha illallâhu waḫdahu lâ syarîka lah(u). lahul-mulku wa lahul-ḫamdu yuḫyî wa yumîtu wa huwa `ala kulli syai’in qadîr(un). 3x",
+      "translation": "Tidak ada Tuhan selain Allah dengan kesendirian-Nya. tidak ada sekutu bagi-Nya. Bagi-Nya segala kekuasaan, dan bagi-Nya segala pujian. Dialah yang menghidupkan dan yang mematikan, dan Dia sangat berkuasa atas segala sesuatu (3×)"
     },
     {
       "no": 6,
-      "arabic": "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ ❁ (٣)",
-      "latin": "Subḥāna Llāhi wa-l-ḥamdu li-Llāhi wa-lā ilāha illā Llāhu wa-Llāhu akbar. (3×)",
-      "translation": "6. Glory be to Allah, all praise belongs to Allah, there is no god but Allah, and Allah is the greatest. (3×)"
+      "arabic": "سُبْحَــانَ اللهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ ×٣",
+      "latin": "Subḫânallâhi wal-ḫamdulillâhi wa lâ ilâha illallâhu wallâhu akbar(u). 3x",
+      "translation": "Maha suci Allah,segala puji bagi Allah,Tidak ada Tuhan selain Allah.Allah Mahabesar. (3×)"
     },
     {
       "no": 7,
-      "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ❁ سُبْحَانَ اللَّهِ الْعَظِيمِ ❁ (٣)",
-      "latin": "Subḥāna Llāhi wa-bi-ḥamdihi, subḥāna Llāhi l-ʿAẓīm. (3×)",
-      "translation": "7. Glory be to Allah and praise be to Him, glory be to Allah, the Magnificent. (3×)"
+      "arabic": "سُبْحَانَ اللهِ وَبِحَمْدِهِ سُبْحَانَ اللهِ الْعَظِيْمِ ×٣",
+      "latin": "Subḫânallâhi wa biḫamdihi subḫânallâhil-`adhîm(i). 3x",
+      "translation": "Mahasuci Allah segala puji khusus bagi-Nya, Mahasuci Allah Yang Mahaagung. (3×)"
     },
     {
       "no": 8,
-      "arabic": "رَبَّنَا اغْفِرْ لَنَا وَتُبْ عَلَيْنَا ❁ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ ❁ (٣)",
-      "latin": "Rabbanā ghfir lanā wa-tub ʿalaynā, innaka anta t-Tawwābu r-Raḥīm. (3×)",
-      "translation": "8. Our Lord, forgive us and accept our repentance. Indeed, You are the Accepter of Repentance, the Most Merciful. (3×)"
+      "arabic": "رَبَّنَا اغْفِرْ لَنَا وَتُبْ عَلَيْنَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيْمُ ×٣",
+      "latin": "Rabbanâghfir lanâ wa tub `alainâ innaka antat-tawwabur-raḫîm(u). 3x",
+      "translation": "Tuhan kami, ampunilah dosa kami dan terimalah taubat kami. Sungguh, Engkau Maha Menerima Taubat lagi Maha Penyayang. (3×)"
     },
     {
       "no": 9,
-      "arabic": "اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ ❁ اللَّهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ ❁ (٣)",
-      "latin": "Allāhumma ṣalli ʿalā sayyidinā Muḥammadin, Allāhumma ṣalli ʿalayhi wa-sallim. (3×)",
-      "translation": "9. O Allah, send prayers upon our master Muhammad, O Allah, send prayers and peace upon him. (3×)"
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى سَيْدِنَا مُحَمَّدٍ، اَللّٰهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ ×٣",
+      "latin": "Allâhumma shalli `ala sayyidinâ Muḫammadin, allâhumma shalli `alaihi wa sallim. 3x",
+      "translation": "Ya Allah, limpahkanrahmat kepada tuan kami Muhammad, Ya Allah, limpahkanrahmatdan kesejahteraan kepada Nabi Muhammad (3×)"
     },
     {
       "no": 10,
-      "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ ❁ (٣)",
-      "latin": "Aʿūdhu bi-kalimāti Llāhi t-tāmmāti min sharri mā khalaq. (3×)",
-      "translation": "10. I seek refuge in the perfect words of Allah from the evil of what He has created. (3×)"
+      "arabic": "أَعُوْذُ بِكَلِمَاتِ اللهِ التَّآمَّاتِ مِنْ شَرِّ مَا خَلَقَ ×٣",
+      "latin": "A`ûdzu bikalimâtillâhit-tâmmâti min syarri mâ khalaq(a). 3x",
+      "translation": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk-Nya. (3×)"
     },
     {
       "no": 11,
-      "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ ❁ (٣)",
-      "latin": "Bismi Llāhi lladhī lā yaḍurru maʿa smihi shay'un fī l-arḍi wa-lā fī s-samā'i wa-huwa s-Samīʿu l-ʿAlīm. (3×)",
-      "translation": "11. In the name of Allah, with Whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing. (3×)"
+      "arabic": "بِسْـمِ اللهِ الَّذِيْ لَا يَضُـرُّ مَعَ اسْـمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَـآءِ وَهُوَ السَّمِيْـعُ الْعَلِيْـمُ ×٣",
+      "latin": "Bismillâhil-ladzî lâ yadurru ma`asmihi syai’un fil-ardli wa lâ fis-samâ’i wa huwas-samî`ul-`alîm(u). 3x",
+      "translation": "Dengan menyebut nama Allah yang tidak adaapapun yang mebersamai nama-Nya bisa meberikan bencana di bumi maupun di langit. Dia Maha Mendengar Lagi Maha Mengetahui. (×3)"
     },
     {
       "no": 12,
-      "arabic": "رَضِينَا بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِسَيِّدِنَا مُحَمَّدٍ نَبِيًّا ❁ (٣)",
-      "latin": "Raḍīnā bi-Llāhi Rabban wa-bi-l-Islāmi dīnan wa-bi-sayyidinā Muḥammadin nabiyyā. (3×)",
-      "translation": "12. We are content with Allah as our Lord, Islam as our religion, and our master Muhammad as our Prophet. (3×)"
+      "arabic": "رَضِيْنَا بِاللهِ رَبًّا وَبِالْإِسْـلَامِ دِيْنًا وَبِمُحَمَّدٍ نَبِيًّا وَرَسُوْلًا ×٣",
+      "latin": "Radlînâ billâhi rabban wa bil-islâmi dînan wa bimuḫammadin nabiyyan wa rasûla(n). 3x",
+      "translation": "Kami ridha Allah sebagai Tuhan, Islam sebagai agama, dan Muhammad sebagai nabi dan rasul. (3×)"
     },
     {
       "no": 13,
-      "arabic": "بِسْمِ اللَّهِ وَالْحَمْدُ لِلَّهِ وَالْخَيْرُ وَالشَّرُّ بِمَشِيئَةِ اللَّهِ ❁ (٣)",
-      "latin": "Bismi Llāhi wa-l-ḥamdu li-Llāhi wa-l-khayru wa-sh-sharru bi-mashī'ati Llāh. (3×)",
-      "translation": "13. In the name of Allah, and all praise belongs to Allah. Good and evil are by the will of Allah. (3×)"
+      "arabic": "بِسْمِ اللهِ وَالْحَمْدُ لِلّٰهِ وَالْخَيْرُ وَالشَّـرُّ بِمَشِيْئَـةِ اللهِ ×٣",
+      "latin": "Bismillâhi wal-ḫamdulillâhi wal-khairu wasy-syarru bimasyî’atillâhi. 3x",
+      "translation": "Dengan nama Allah, segala pujian bagi-Nya, dan segala kebaikan dan kejahatan adalah kehendak Allah. (3×)"
     },
     {
       "no": 14,
-      "arabic": "آمَنَّا بِاللَّهِ وَالْيَوْمِ الْآخِرِ ❁ تُبْنَا إِلَى اللَّهِ بَاطِنًا وَظَاهِرًا ❁ (٣)",
-      "latin": "Āmannā bi-Llāhi wa-l-yawmi l-ākhiri, tubnā ilā Llāhi bāṭinan wa-ẓāhirā. (3×)",
-      "translation": "14. We believe in Allah and the Last Day, we turn in repentance to Allah, inwardly and outwardly. (3×)"
+      "arabic": "اٰمَنَّا بِاللهِ وَالْيَوْمِ الْاٰخِرِ تُبْنَا إِلَى اللهِ بَاطِنًا وَظَاهِرًا ×٣",
+      "latin": "Âmannâ billâhi wal-yaumil-âkhiri tubnâ ilalllâhi bâthinan wa dhâhiran. 3x",
+      "translation": "Kami beriman kepada Allah dan hari akhir. Kami bertaubat kepada Allah batin dan lahir. (3×)"
     },
     {
       "no": 15,
-      "arabic": "يَا رَبَّنَا وَاعْفُ عَنَّا وَامْحُ الَّذِي كَانَ مِنَّا ❁ (٣)",
-      "latin": "Yā Rabbanā wa-ʿfu ʿannā wa-mḥu lladhī kāna minnā. (3×)",
-      "translation": "15. O our Lord, pardon us and erase the wrongs that have come from us. (3×)"
+      "arabic": "يَا رَبَّنَا وَاعْفُ عَنَّا وَامْحُ الَّذِيْ كَانَ مِنَّا ×٣",
+      "latin": "Yâ rabbanâ wa`fu `annâ wamḫul-ladzî kâna minnâ. 3x",
+      "translation": "Ya Tuhan kami, maafkan kami dan hapuskanlah apa-apa (dosa) yang ada pada kami. (×3)"
     },
     {
       "no": 16,
-      "arabic": "يَا ذَا الْجَلَالِ وَالْإِكْرَامِ ❁ أَمِتْنَا عَلَى دِينِ الْإِسْلَامِ ❁ (٧)",
-      "latin": "Yā dhā l-Jalāli wa-l-Ikrāmi, amitnā ʿalā dīni l-Islām. (7×)",
-      "translation": "16. O Possessor of Majesty and Honour, cause us to die upon the religion of Islam. (7×)"
+      "arabic": "يَا ذَاالْجَلَالِ وَالْإِكْرَامِ أَمِتْنَا عَلَى دِيْنِ الْإِسْلَامِ ×٧",
+      "latin": "Yâ dzal-jalâli wal-ikrâmi amitnâ `ala dînil-islâmi. 7x",
+      "translation": "Wahai Tuhan, Dzat yang mempunyai sifat keagungan dan sifat pemurah, matikanlah kami dalam keadaan beragama Islam . (7x)"
     },
     {
       "no": 17,
-      "arabic": "يَا قَوِيُّ ❁ يَا مَتِينُ ❁ اِكْفِ شَرَّ الظَّالِمِينَ ❁ (٣)",
-      "latin": "Yā Qawiyyu, yā Matīnu, kfi sharra ẓ-ẓālimīn. (3×)",
-      "translation": "17. O All-Strong, O Firm in Strength, protect us from the evil of the oppressors. (3×)"
+      "arabic": "يَا قَوِيُّ يَا مَتِيْنُ، اِكْفِ شَرَّ الظَّالِمِيْـنَ ×٣",
+      "latin": "Yâ qawiyyu yâ matînu ikfi syarradh-dhâlimîn(a). 3x",
+      "translation": "Wahai Tuhan yang Mahakuat lagi Mahagagah, hindarkanlah kami dari kejahatan orang-orang yang zalim. (×3)"
     },
     {
       "no": 18,
-      "arabic": "أَصْلَحَ اللَّهُ أُمُورَ الْمُسْلِمِينَ ❁ صَرَفَ اللَّهُ شَرَّ الْمُؤْذِينَ ❁ (٣)",
-      "latin": "Aṣlaḥa Llāhu umūra l-muslimīna, ṣarafa Llāhu sharra l-mu'dhīn. (3×)",
-      "translation": "18. May Allah rectify the affairs of the Muslims, may Allah turn away the evil of those who cause harm. (3×)"
+      "arabic": "أَصْلَحَ اللهُ أُمُوْرَ الْمُسْلِمِيْنَ صَرَفَ اللهُ شَرَّ الْمُؤْذِيْنَ ×٣",
+      "latin": "Ashlahallâhul umûral-muslimîna sharafallâhu syarral-mu’dzîna. 3x",
+      "translation": "Semoga Allah memperbaiki urusan-urusan kaum muslimim dan menghindarkan mereka dari kejahatan orang-orang yang suka menyakiti. (3×)"
     },
     {
       "no": 19,
-      "arabic": "يَا عَلِيُّ ❁ يَا كَبِيرُ ❁ يَا عَلِيمُ ❁ يَا قَدِيرُ ❁ يَا سَمِيعُ ❁ يَا بَصِيرُ ❁ يَا لَطِيفُ ❁ يَا خَبِيرُ ❁ (٣)",
-      "latin": "Yā ʿAliyyu, yā Kabīru, yā ʿAlīmu, yā Qadīru, yā Samīʿu, yā Baṣīru, yā Laṭīfu, yā Khabīr. (3×)",
-      "translation": "19. O Most High, O Most Great, O All-Knowing, O All-Powerful, O All-Hearing, O All-Seeing, O Most Gentle, O All-Aware. (3×)"
+      "arabic": "يـَا عَلِيُّ يـَا كَبِيْرُ يـَا عَلِيْمُ يـَا قَدِيْرُ يـَا سَمِيْعُ يـَا بَصِيْرُ يـَا لَطِيْفُ يَـــا خَبِيْرُ ×٣",
+      "latin": "Yâ `aliyyu yâ kabîru yâ `alîmu yâ qadîru yâ samî`u yâ bashîru yâ lathîfu yâ khabîr(u). 3x",
+      "translation": "Wahai Tuhan yang Mahamulia, lagi Mahabesar, Maha Mengetahui, Mahakuasa, Maha Mendengar, Maha Melihat, Mahalemah-lembut lagi Maha Mengetahui (3×)"
     },
     {
       "no": 20,
-      "arabic": "يَا فَارِجَ الْهَمِّ ❁ يَا كَاشِفَ الْغَمِّ ❁ يَا مَنْ لِعَبْدِهِ يَغْفِرُ وَيَرْحَمُ ❁  (٣)",
-      "latin": "Yā Fārija l-hammi, yā Kāshifa l-ghammi, yā man li-ʿabdihi yaghfiru wa-yarḥam. (3×)",
-      "translation": "20. O Reliever of distress, O Remover of grief, O You Who forgive Your slave and have mercy upon him. (3×)"
+      "arabic": "يَا فَارِجَ الْهَمِّ يَا كَاشِفَ الْغَّمِّ يَا مَنْ لِعَبْدِهِ يَغْفِرُ وَيَرْحَمُ ×٣",
+      "latin": "Yâ farijal-hammi yâ kâsyifal-ghammi yâ man li`abdihi yaghfiru wa yarḫam(u). 3x",
+      "translation": "Wahai Dzat yang menyenangkan orang yang sedang galau, Wahai Dzat yang melapangkan kesedihan. Wahai Dzat yang mengampuni dan menyayangi hamba-Nya. (3×)"
     },
     {
       "no": 21,
-      "arabic": "أَسْتَغْفِرُ اللَّهَ رَبَّ الْبَرَايَا ❁ أَسْتَغْفِرُ اللَّهَ مِنَ الْخَطَايَا ❁  (٤)",
-      "latin": "Astaghfiru Llāha Rabba l-barāyā, astaghfiru Llāha mina l-khaṭāyā. (4×)",
-      "translation": "21. I seek forgiveness from Allah, the Lord of all creation, I seek forgiveness from Allah for my sins. (4×)"
+      "arabic": "أَسْتَغْفِرُ اللهَ رَبَّ الْبَرَايَا أَسْتَغْفِرُ اللهَ مِنَ الْخَطَايَا ×٤",
+      "latin": "Astaghfirullâha rabbal-barâyâ astaghfirullahâ minal-khathâyâ. 4x",
+      "translation": "Aku memohon ampun kepada Allah, Tuhannya semua makhluk. Aku memohon ampunan kepada Allah dari segala kesalahan. (4x)"
     },
     {
       "no": 22,
-      "arabic": "لَا إِلَهَ إِلَّا اللَّهُ ❁ (٥٠/١٠٠/١٠٠٠)",
-      "latin": "Lā ilāha illā Llāh. (50×/100×/1000×)",
-      "translation": "22. There is no god but Allah. (50×/100×/1000×)"
+      "arabic": "لَا إِلٰهَ إِلَّا اللهُ ×٥٠",
+      "latin": "Lâ ilâha illallâhu. 50x",
+      "translation": "Tidak ada Tuhan selain Allah (50x)"
     },
     {
       "no": 23,
-      "arabic": "لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ ❁ وَشَرَّفَ وَكَرَّمَ وَمَجَّدَ وَعَظَّمَ وَرَضِيَ اللَّهُ تَعَالَى عَنْ أَهْلِ بَيْتِهِ الْمُطَهَّرِينَ وَأَصْحَابِهِ الْمُهْتَدِينَ وَالتَّابِعِينَ لَهُمْ بِإِحْسَانٍ إِلَى يَوْمِ الدِّينِ ❁ وَعَلَيْنَا مَعَهُمْ وَفِيهِمْ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ ❁",
-      "latin": "Lā ilāha illā Llāhu, Muḥammadun rasūlu Llāhi ṣallā Llāhu ʿalayhi wa-ālihi wa-sallama, wa-sharrafa wa-karrama wa-majjada wa-ʿaẓẓama wa-raḍiya Llāhu taʿālā ʿan ahli baytihi l-muṭahharīna wa-aṣḥābihi l-muhtadīna wa-t-tābiʿīna lahum bi-iḥsānin ilā yawmi d-dīni, wa-ʿalaynā maʿahum wa-fīhim bi-raḥmatika yā Arḥama r-rāḥimīn.",
-      "translation": "23. There is no god but Allah. Muhammad is the Messenger of Allah. May Allah send prayers and peace upon him and his Family, and grant him honour, nobility, glory, and greatness. May Allah Most High be pleased with the purified members of his household, his rightly guided Companions, and those who follow them with excellence until the Day of Judgement, and with us together with them and among them, through Your mercy, O Most Merciful of the merciful."
+      "arabic": "مُحَمَّدٌ رَسُوْلُ اللهِ صَلَّى اللهُ عَلَيْهِ وَاٰلِهِ وَسَلَّمَ",
+      "latin": "Muhammadun rasûlullâhi shallallâhu `alaihi wa âlihi wa sallama.",
+      "translation": "Muhammad utusan Allah, semoga Allah mencurahkan rahmat dan kesejahteraan kepadanya beserta keluarganya."
     },
     {
       "no": 24,
-      "arabic": "﴿بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ❁\nقُلْ هُوَ ٱللَّهُ أَحَدٌ ❁ ٱللَّهُ ٱلصَّمَدُ ❁ لَمْ يَلِدْ وَلَمْ يُولَدْ ❁ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ❁﴾  (٣)",
-      "latin": "﴾Bismi Llāhi r-Raḥmāni r-Raḥīm.\nQul huwa Llāhu Aḥadun, Allāhu ṣ-Ṣamadu, lam yalid wa-lam yūlad, wa-lam yakun lahu kufuwan aḥad﴿. (3×)",
-      "translation": "24. “In the name of Allah, the Most Compassionate, the Most Merciful.\nSay, ‘He is Allah, the One. Allah, upon Whom all depend. He neither begets nor was He begotten, and none is equal to Him.’” (112:1–4) (3×)"
+      "arabic": "وَشَرَّفَ وَكَرَّمَ وَمَجَّدَ وَعَظَّمَ رَضِيَ اللهُ تَعَالَى عَنْ أهْلِ بَيْتِهِ الْمُطَهَّرِيْنَ وَأَصْحَابِهِ الْمُهْتَدِيْنَ وَالتَّابِعِيْنَ لَهُمْ بِإِحْسَانٍ إِلَى يَوْمِ الدِّيْنِ",
+      "latin": "Wa syarrafa wa karrama wa majjada wa `adhdhama radiyallâhu ta`ala `an ahli baitihil-muthahharîna wa ash-hâbihil-muhtadîna wat-tâbi`îna lahum bi ihsânin ila yaumid-dîn(i).",
+      "translation": "Semoga Allah memberi kemuliaan, kemurahan hati, keluhuran dan keagungan. Serta semoga Allah Ta'ala meridhoi keluarganya yang disucikan, para sahabat yang diberi petunjuk serta pengikut mereka dengan sikap baik sampai hari kiamat."
     },
     {
       "no": 25,
-      "arabic": "﴿بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ❁\nقُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ❁ مِن شَرِّ مَا خَلَقَ ❁ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ❁ وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ ❁ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ❁﴾",
-      "latin": "﴾Bismi Llāhi r-Raḥmāni r-Raḥīm.\nQul aʿūdhu bi-Rabbi l-falaqi, min sharri mā khalaqa, wa-min sharri ghāsiqin idhā waqaba, wa-min sharri n-naffāthāti fī l-ʿuqadi, wa-min sharri ḥāsidin idhā ḥasad﴿.",
-      "translation": "25. “In the name of Allah, the Most Compassionate, the Most Merciful.\nSay, ‘I seek refuge in the Lord of daybreak, from the evil of what He has created, from the evil of darkness as it descends, from the evil of those who blow upon knots, and from the evil of an envier when he envies.’” (113:1–5)"
+      "arabic": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ هُوَ اللّٰهُ اَحَدٌۚ، اَللّٰهُ الصَّمَدُۚ، لَمْ يَلِدْ وَلَمْ يُوْلَدْۙ، وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَـــــدٌ ×٣",
+      "latin": "Bismillâhir-rahmânir-rahîm(i).\nQul huwallâhu ahad(un), Allâhush-shamad(u), lam yalid wa lam yûlad, wa lam yakun lahu kufuwan ahad(un). 3x",
+      "translation": "Dengan menyebut nama Allah yang maha pengasih lagi maha penyayang. Katakanlah (Muhammad), “Dialah Allah, Yang Maha Esa. Allah tempat meminta segala sesuatu. (Allah) tidak beranak dan tidak pula diperanakkan. Dan tidak ada sesuatu yang setara dengan Dia.” (3 kali)."
     },
     {
       "no": 26,
-      "arabic": "﴿بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ❁\nقُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ❁ مَلِكِ ٱلنَّاسِ ❁ إِلَـٰهِ ٱلنَّاسِ ❁ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ❁ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ❁ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ❁﴾",
-      "latin": "﴾Bismi Llāhi r-Raḥmāni r-Raḥīm.\nQul aʿūdhu bi-Rabbi n-nāsi, Maliki n-nāsi, Ilāhi n-nāsi, min sharri l-waswāsi l-khannāsi, lladhī yuwaswisu fī ṣudūri n-nāsi, mina l-jinnati wa-n-nās﴿.",
-      "translation": "26. “In the name of Allah, the Most Compassionate, the Most Merciful.\nSay, ‘I seek refuge in the Lord of humankind, the King of humankind, the God of humankind, from the evil of the whisperer who retreats, who whispers into the hearts of humankind, from among jinn and humankind.’” (114:1–6)"
+      "arabic": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ اَعُوْذُ بِرَبِّ الْفَلَقِۙ، مِنْ شَرِّ مَـــا خَلَقَۙ، وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ، وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِۙ، وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ",
+      "latin": "Bismillâhir-rahmânir-rahîm(i).\nQul a`ûdzu birabbil-falaq(i), min syarri mâ khalaq(a), wa min syarri ghâsiqin idzâ waqab(a), wa min syarrin-naffatsâti fil-`uqad(i), wa min syarri hâsidin idzâ hasad(a).",
+      "translation": "Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah, ‘Aku berlindung kepada tuhan yang menguasai waktu subuh dari kejahatan makhluk-Nya. Dari kejahatan malam apabila telah gelap gulita. Dan dari kejahatan wanita-wanita tukang sihir yang mengembus nafasnya pada buhul-buhul. Dan dari kejahatan orang-orang yang dengki apabila ia mendengki.’"
     },
     {
       "no": 27,
-      "arabic": "الْفَاتِحَةْ إِلَى رُوحِ سَيِّدِنَا رَسُولِ اللَّهِ مُحَمَّدِ بْنِ عَبْدِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ❁ ثُمَّ إِلَى رُوحِ الْمُهَاجِرِ إِلَى اللَّهِ سَيِّدِنَا أَحْمَدَ بْنِ عِيسَى ❁ ثُمَّ إِلَى رُوحِ الْأُسْتَاذِ الْأَعْظَمِ بَابِ الْعَلَوِيِّينَ سَيِّدِنَا الْفَقِيهِ الْمُقَدَّمِ مُحَمَّدِ بْنِ عَلِيّ بَا عَلَوِيّ وَأُصُولِهِمْ وَفُرُوعِهِمْ ❁ أَنَّ اللَّهَ يُعْلِي دَرَجَاتِهِمْ فِي الْجَنَّةِ وَيَنْفَعُنَا بِهِمْ وَبِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُومِهِمْ وَبَرَكَاتِهِمْ وَنَفَحَاتِهِمْ وَإِمْدَادِهِمْ فِي الدِّينِ وَالدُّنْيَا وَالْآخِرَةِ ❁ الْفَاتِحَةْ أَثَابَكُمُ اللَّهُ ❁",
-      "latin": "Al-Fātiḥah ilā rūḥi sayyidinā rasūli Llāhi Muḥammadi bni ʿAbdi Llāhi ṣallā Llāhu ʿalayhi wa-sallama, thumma ilā rūḥi l-muhājiri ilā Llāhi sayyidinā Aḥmada bni ʿĪsā, thumma ilā rūḥi l-ustādhi l-aʿẓami bābi l-ʿAlawiyyīna sayyidinā l-Faqīhi l-Muqaddami Muḥammadi bni ʿAliyyi Bā ʿAlawiyy wa-uṣūlihim wa-furūʿihim, anna Llāha yuʿlī darajātihim fī l-jannati wa-yanfaʿunā bihim wa-bi-asrārihim wa-anwārihim wa-ʿulūmihim wa-barakātihim wa-nafaḥātihim wa-imdādihim fī d-dīni wa-d-dunyā wa-l-ākhirati, al-Fātiḥah, athābakumu Llāh.",
-      "translation": "27. May the Fatihah be offered to the soul of our master, the Messenger of Allah, Muhammad ibn Abdullah, may Allah send prayers and peace upon him, then to the soul of our master Ahmad ibn Isa, the Emigrant to Allah, then to the soul of our master, the Greatest Teacher, the Gateway of the Alawis, al-Faqih al-Muqaddam Muhammad ibn Ali Ba Alawi, and to all their ancestors and descendants, that Allah may raise their ranks in Paradise and benefit us through them, their secrets, lights, knowledge, blessings, spiritual breezes, and spiritual support in religion, this world, and the Hereafter. Al-Fatihah. May Allah reward you."
+      "arabic": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ اَعُوْذُ بِرَبِّ النَّاسِۙ، مَلِكِ النَّـــاسِۙ، اِلٰهِ النَّاسِۙ، مِنْ شَرِّ الْوَسْوَاسِ ەۙ الْخَنَّاسِۖ، الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِۙ، مِنَ الْجِنَّةِ وَالنَّــاسِ",
+      "latin": "Bismillâhir-rahmânir-rahîm(i), Qul a`udhû bi rabbin-nâs, malikin-nâs, ilahin-nâs, min syarril-waswâsil khannâs, alladzi yuwaswisu fî shudûrin-nâs, minal-jinnati wan-nâs. 3x",
+      "translation": "Dengan menyebut nama Allah yang maha pengasih lagi maha penyayang. Katakanlah, ‘Aku berlindung kepada tuhan manusia, raja manusia. Sesembahan manusia, dari kejahatan bisikan setan yang biasa bersembunyi. Yang membisikkan kejahatan ke dalam dada manusia. Dari setan dan manusia.’"
     },
     {
       "no": 28,
-      "arabic": "ثُمَّ الْفَاتِحَةْ إِلَى أَرْوَاحِ سَادَاتِنَا الصُّوفِيَّةِ أَيْنَمَا كَانُوا وَحَلَّتْ أَرْوَاحُهُمْ فِي مَشَارِقِ الْأَرْضِ وَمَغَارِبِهَا ❁ أَنَّ اللَّهَ يُعْلِي دَرَجَاتِهِمْ فِي الْجَنَّةِ وَيَنْفَعُنَا بِهِمْ وَبِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُومِهِمْ وَبَرَكَاتِهِمْ وَنَفَحَاتِهِمْ وَإِمْدَادِهِمْ فِي الدِّينِ وَالدُّنْيَا وَالْآخِرَةِ ❁ الْفَاتِحَةْ أَثَابَكُمُ اللَّهُ ❁",
-      "latin": "Thumma l-Fātiḥah ilā arwāḥi sādātinā ṣ-ṣūfiyyati aynamā kānū wa-ḥallat arwāḥuhum fī mashāriqi l-arḍi wa-maghāribihā, anna Llāha yuʿlī darajātihim fī l-jannati wa-yanfaʿunā bihim wa-bi-asrārihim wa-anwārihim wa-ʿulūmihim wa-barakātihim wa-nafaḥātihim wa-imdādihim fī d-dīni wa-d-dunyā wa-l-ākhirati, al-Fātiḥah, athābakumu Llāh.",
-      "translation": "28. Then may the Fatihah be offered to the souls of our Sufi masters, wherever they may be and wherever their souls have come to rest throughout the eastern and western lands of the earth, that Allah may raise their ranks in Paradise and benefit us through them, their secrets, lights, knowledge, blessings, spiritual breezes, and spiritual support in religion, this world, and the Hereafter. Al-Fatihah. May Allah reward you."
+      "arabic": "اَلْفَاتِحَةُ إِلَى سَيِّدِنَا وَشَفِعِيْنَا رَسُوْلِ اللهِ ﷺ وَاٰلِهِ وَأَصْحَابِهِ وَأَزْوَاجِهِ وَذُرِّيَاتِهِ أَنَّ اللهَ يُعْلِيْ دَرَجَاتِهِمْ فِي الْجَنَّةِ وَيَنْفَعُنَا بِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُوْمِهِمْ وَبَرَكَاتِهِمْ فِي الدِّيْنِ وَالدُّنْيَا وَالْاٰخِرَةِ، وَأَنَّ اللهَ يَجْعَلُنَا مِنْ حِزْبِهِمْ وَيَرْزُقُنَا مَحَبَّتَهُمْ وَيَتَوَفَّانَا عَلَى مِلَّتِهِمْ وَيَحْشُرُنَا فِيْ زُمْرَتِهِمْ فِيْ خَيْرٍ وَلُطْفٍ وَعَافِيَةٍ، اَلْفَاتِحَةُ",
+      "latin": "Al-fâtiḫata ilâ sayyidinâ wa wa syafi`înâ rasulillâhi shallallâhu 'alaihi wasallam wa âlihi wa ash-ḫâbihi wa azwâjihi wa dzurriyatihi anna-Llâha yu`lî darajâtihim fil jannati wa yanfa'unâ bi asrârihim wa anwârihi wa `ulûmihim wa barakâtihim fid diîni wad dun-yâ wal âkhirah, wa annallâha jaj'alunâ min ḫizbihim wa yarzuqunâ mahabbatahum wa yatawaffanâ `alâ millatihim wa yaḫsyurunâ fî zumratihim fî khairin wa luthfin wa 'âfiyatin, al-fâtiḫah",
+      "translation": "Al-fatihah untuk ruh tuan kami, kekasih dan pemberi syafaat kami Rasulullah, Muhammad beserta keluarga, sahabat-sahabat, para istri, keturunan, dan ahli baitnya. Semoga Allah meninggikan derajat mereka di surga, memberikan manfaat kepada kami sebab rahasia-rahasia mereka, cahaya-cahaya mereka, ilmu-ilmu mereka, dan keberkahan-keberkahan mereka, baik dalam urusan agama, dunia, maupun di akhirat. Dan semoga Allah menjadikan kami termasuk menjadi kelompok mereka. Semoga Allah menganugerahi kami bisa mencintai mereka, Allah mematikan kami sesuai agama mereka, Allah mengumpulkan kami bersama kelompok mereka dengan kebaikan, kelembutan, dan kesejahteraan. Al-Fatihah."
     },
     {
       "no": 29,
-      "arabic": "الْفَاتِحَةْ إِلَى رُوحِ صَاحِبِ الرَّاتِبِ قُطْبِ الْإِرْشَادِ وَغَوْثِ الْعِبَادِ وَالْبِلَادِ سَيِّدِنَا الْإِمَامِ الْحَبِيبِ عَبْدِ اللَّهِ بْنِ عَلَوِيّ الْحَدَّادْ وَأُصُولِهِ وَفُرُوعِهِ ❁ أَنَّ اللَّهَ يُعْلِي دَرَجَاتِهِمْ فِي الْجَنَّةِ وَيَنْفَعُنَا بِهِمْ وَبِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُومِهِمْ وَبَرَكَاتِهِمْ وَنَفَحَاتِهِمْ وَإِمْدَادِهِمْ فِي الدِّينِ وَالدُّنْيَا وَالْآخِرَةِ ❁ الْفَاتِحَةْ أَثَابَكُمُ اللَّهُ ❁",
-      "latin": "Al-Fātiḥah ilā rūḥi ṣāḥibi r-rātibi quṭbi l-irshādi wa-ghawthi l-ʿibādi wa-l-bilādi sayyidinā l-imāmi l-ḥabībi ʿAbdi Llāhi bni ʿAlawiyy al-Ḥaddād wa-uṣūlihi wa-furūʿihi, anna Llāha yuʿlī darajātihim fī l-jannati wa-yanfaʿunā bihim wa-bi-asrārihim wa-anwārihim wa-ʿulūmihim wa-barakātihim wa-nafaḥātihim wa-imdādihim fī d-dīni wa-d-dunyā wa-l-ākhirati, al-Fātiḥah, athābakumu Llāh.",
-      "translation": "29. May the Fatihah be offered to the soul of the author of this Ratib, the Pole of Guidance, the Succour of the slaves and the lands, our master Imam Habib Abdullah ibn Alawi al-Haddad, and to his ancestors and descendants, that Allah may raise their ranks in Paradise and benefit us through them, their secrets, lights, knowledge, blessings, spiritual breezes, and spiritual support in religion, this world, and the Hereafter. Al-Fatihah. May Allah reward you."
+      "arabic": "اَلْفَاتِحَةُ إِلَى سَيِّدِنَا الْمُهَاجِرِ إِلَى اللهِ أَحْمَدَ بْنِ عِيْسَى وَسَيِّدِنَا الْفَقِيْهِ الْمُقَدَّمِ مُحَمَّدٍ ࣙ بْنِ عَلِيٍّ بَاعَلَوِيٍّ وَعَمِّهِ السَّيِّدِ عَلَوِيٍّ بَاعَلَوِيٍّ وَصَاحِبِ الرَّاتِبِ الْحَبِيْبِ عَبْدِ اللهِ بِنْ عَلَوِيٍّ ࣙ بِنْ مُحَمَّدٍ  ࣙ الْحَدَّادِ وَمَشَايِخِهِمْ وَتَلَامِيْذِهِمْ وَأُصُولِهِمْ وَفُرُوعِهِمْ وَجَمِيْعِ سَادَاتِنَا اٰلِ بَاعَلَوِيٍّ أَنَّ اللهَ يَغْفِرُ لَهُمْ وَيَرْحَمُهُمْ وَ يُعْلِيْ دَرَجَاتِهِمْ فِي الْجَنَّةِ وَيَنْفَعُنَا بِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُوْمِهِمْ وَبَرَكَاتِهِمْ فِي الدِّيْنِ وَالدُّنْياَ وَالْاٰخِرَةِ، بِسِرِّ الْفَاتِحَةِ",
+      "latin": "Al-fâtiḫatu ilâ sayydinâ al-muhâjir ilâ-Llâh aḫmada-bni ‘îsâ wa sayyidinâl faqîh al-muqaddami muḫammadin-ibni ‘aliyyin bâ ‘alawî wa shâḫibir râtib al-ḫabîb ‘abdillahi-bni ‘alawiyin-ibni muhammadin al-ḫaddâd wa masyâyikhihim wa talâmidzihim wa ushûlihim wa furû’ihim wa jamî‘I sâdâtinâ âli bâ‘alawîyyin annallâha yaghfiru lahum wa yarḫamuhum wa yu‘lî darajâtihim fil jannati wa yanfa‘unâ bi asrârihim wa anwârihim wa ‘ulûmihim wa barkâtihim fid dîni wad dunyâ wal âkhirah bi sirril fâtiḫah",
+      "translation": "Al-Fatihah untuk ruh tuan kami, al-Muhajir Ahmad bin Isa dan tuan kami ai-Faqih al-Muaaddam Muhammad bin Ali Ba 'Alawi dan pemannya Sayyid Alawi Ba 'Alawi dan pemilik Ratib Habib Abduliah bin Alawi al-Haddad bersama guru-guru mereka, murid-murid mereka, leluhur-nasab dan keturunan mereka beserta semua keluarga tuan kami dan keluarga Ba 'Alawi. Semoga Allah mengampuni mereka, mengasihi mereka, dan meninggikan derajat mereka di surga,. Semoga Allah memberikan manfaat kepada kita berkat rahasia-rahasia mereka, cahaya-cahaya mereka, ilmu-ilmu mereka, dan keberkahan-keberkahan mereka baik dalam urusan agama, dunia, maupun di akhirat, dengan rahasia al-Fatihah."
     },
     {
       "no": 30,
-      "arabic": "الْفَاتِحَةْ إِلَى أَرْوَاحِ كَافَّةِ عِبَادِ اللَّهِ الصَّالِحِينَ وَلِوَالِدِينَا وَجَمِيعِ الْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ وَالْمُسْلِمِينَ وَالْمُسْلِمَاتِ ❁ أَنَّ اللَّهَ يَغْفِرُ لَهُمْ وَيَرْحَمُهُمْ وَيَنْفَعُنَا بِأَسْرَارِهِمْ وَبَرَكَاتِهِمْ ❁",
-      "latin": "Al-Fātiḥah ilā arwāḥi kāffati ʿibādi Llāhi ṣ-ṣāliḥīna wa-li-wālidīnā wa-jamīʿi l-mu'minīna wa-l-mu'mināti wa-l-muslimīna wa-l-muslimāti, anna Llāha yaghfiru lahum wa-yarḥamuhum wa-yanfaʿunā bi-asrārihim wa-barakātihim.",
-      "translation": "30. May the Fatihah be offered to the souls of all the righteous slaves of Allah, to our parents, and to all believing men and women and Muslim men and women, that Allah may forgive them, have mercy upon them, and benefit us through their secrets and blessings.\n(The reader should praise Allah, then make whatever supplications they wish.)"
+      "arabic": "اَلْفَاتِحَةُ إِلَى أَرْوَاحِ الْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالْأَئِمَّةِ الرَّاشِدِيْنَ ثُمَّ إِلَى أَرْوَاحِ وَالِدِيْنَا وَمشَايِخِنَا وَذَوِي الْحُقُوْقِ عَلَيْنَا وَعَلَيْهِمْ أَجْمَعِيْنَ. ثُمَّ إِلَى أَرْوَاحِ أَمْوَاتِ هٰذِهِ الْبَلْدَةِ مِنَ الْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ وَالْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ أَنَّ اللهَ يَغْفِرُ لَهُمْ وَيَرْحَمُهُمْ وَ يُسْكِنُهُمْ فِي الْجَنَّةِ وَيَنْفَعُنَا بِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُوْمِهِمْ وَبَرَكَاتِهِمْ فِي الدِّيْنِ وَالدُّنْيَا وَالْاٰخِرَةِ، بِسِرِّ الْفَاتِحَةِ",
+      "latin": "Al-fâtiḫatu ilâ arwâḫil auliyâ’ wasy syuhadâ’ wash shâliḫîn wal aimmatir râsyidîn, tsumma ilâ arwâḫil wâlidîna wa masyâyikhinâ wa dzawil ḫuqûqi ‘alainâ wa ‘alaihim ajma‘în. Tsumma ilâ arwâḫi amwâti hâdzihil baldari minal mu’minîna wal mu’minâti wal muslimîna wal muslimâti anna-Llâha yaghfiru lahum wa yarḫamuhu wa yuskinuhum fil jannati wa yanfa‘unâ bi asrârihim wa anwârihim wa ‘ulûmihim wa barakâtihim fid dîni wad dunyâ wal âkhirah, bisirrihim al-fâtihah",
+      "translation": "Al-Fatihah untuk para wali, syuhada', orang-orang saleh, para imam yang memberi petunjuk. Kemudian kepada arwah orang-orang tua kita, guru-guru kita, orang-orang yang mempunyai hak atas kita, dan kepada mereka semuanya. Kemudian kepede para ruh keluarga kita yang telah meninggal dunia dan semua orang Islam yang telah meninggal baik dari orang-orang mu'min laki-laki dan perempuan, muslim laki-laki dan perempuan. Semoga Allah mengampuni mereka, mengasihi mereka, dan menempatkan mereka di surga. Semoga Allah memberikan manfaat kepada kita berkat rahasia-rahasia mereka, cahaya-cahaya mereka, ilmu-ilmu mereka, dan keberkahan-keberkahan mereka baik dalam urusan agama, dunia, maupun di akhirat, dengan rahasia al-Fatihah."
     },
     {
       "no": 31,
-      "arabic": "وَإِلَى حَضْرَةِ النَّبِيِّ سَيِّدِنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ❁ الْفَاتِحَةْ ❁",
-      "latin": "Wa-ilā ḥaḍrati n-nabiyyi sayyidinā Muḥammadin ṣallā Llāhu ʿalayhi wa-sallama, al-Fātiḥah.",
-      "translation": "31. And may the Fatihah be offered to the presence of the Prophet, our master Muhammad, may Allah send prayers and peace upon him. Al-Fatihah."
+      "arabic": "اَلْفَاتِحَةُ بِالْقَبُوْلِ وَتَمَامِ كُلِّ سُؤْلٍ وَمَأْمُوْلٍ وَصَلَاحِ الشَّأْنِ ظَاهِرًا وَبَاطِنًا فِي الدُّنْيَا وَالْاٰخِرَةِ دَافِعَةً لِكُلِّ شَرٍّ جَالِبَةً لِكُلِّ خَيْرٍ لَنَا وَلِوَالِدِيْنَا وَمَشَايِخِنَا فِي الدِّيْنِ مَعَ اللُّطْفِ وَالْعَافِيَةِ وَعَلَى نِيَّةِ أَنَّ اللهَ يُنَوِّرُ قُلُوْبَنَا وَقوَالِبَنَا مَعَ التُّقَى وَالْعَفَافِ وَالْغِنَى وَالْمَوْتِ عَلَى دِيْنِ الْإِسْلَامِ وَالْإِيْمَانِ بِلَا مِحْنَةٍ وَلَا امْتِحَانٍ بِحَقِّ سَيِّدِ وَلَدِ عَدْنَانَ وَعَلَى كُلِّ نِيَّةٍ صَالِحَةٍ وَإِلَى حَضْرَةِ النَّبِيِّ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَاٰلِهِ وَسَلَّمَ، بِسِرِّ الْفَاتِحَةِ",
+      "latin": "Al-fâtiḫatu bi qabûli wa tamâmi su’lin wa ma’mUlin wa shalâḫisy sya’ni dhâhiran wa bâthinan fid dunyâ wal âkhirati dâfi‘an li kulli syarrin jâlibatan li kulli khairin lanâ wa li wâlidînâ wa masyâyikhinâ fid dîni ma‘al luthfi wal ‘âfiyati wa ‘alâ biyyati anna-Llâha yunawwiru qulûbanâ wa qawâlibanâ ma‘attuqâ wal ‘afâfa wal ghinâ wal mauti ‘alâ dînil islâm wal îmâni bilâ miḫnatin wa lamtiḫânin bi ḫaqqi sayyidi waladi ‘adnâna wa ‘alâ kulli niyyatin shâliḫatin wa ilâ ḫadlratin nabiyyi muḫammadin shallallâhu ‘alaihi wa âlihi wasallam, bisirril fâtiḫah",
+      "translation": "Al-Fatihah dengan harapan diterimanya amal, sempurnanya semua permohonan dan cita-cita, kebaikan sikap baik luar maupun dalam di dunia dan akhirat; menolak semua keburukan, menarik semua kebaikan untuk kita, orang-orang tua kita, guru-guru kita, dalam urusan agarna, beserta dengan kelembutan, kesejahteraan, dan dengan niat semoga Allah menerangi hati-hati kita serta mendapatkan petunjuk takwa, terjaga dari keburukan, tidak membutuhkan selain Allah, mati dalam keedaan beragama Islam tanpa ada ujian yang berarti, melalui perantara Nabi Muhemmad yang menjadi keturunan Adnan dan dengan setiap niat yang baik. Kepada Nabi Muhammad, melalui perantara rahasia al-Fatihah."
     },
     {
       "no": 32,
-      "arabic": "اللَّهُمَّ إِنَّا نَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ وَنَعُوذُ بِكَ مِنْ سَخَطِكَ وَالنَّارِ ❁  (٣)",
-      "latin": "Allāhumma innā nas'aluka riḍāka wa-l-jannata wa-naʿūdhu bika min sakhaṭika wa-n-nār. (3×)",
-      "translation": "32. O Allah, we ask You for Your pleasure and Paradise, and we seek refuge in You from Your displeasure and the Fire. (3×)"
+      "arabic": "اَللّٰهُمَّ إِنَّا نَسْـأَلُكَ رِضَـاكَ وَالْجَنَّـةَ، وَنَـعُوْذُ بِكَ مِنْ سَـخَطِكَ وَالنَّـارِ ×٣",
+      "latin": "Allâhumma innâ nas’aluka ridlâka wal-jannata wa na`udzûbika min sakhathika wan-nâr(i). (3x)",
+      "translation": "Wahai Tuhan kami, sesungguhnya kami mohon ridla dan surga-Mu dan kami berlindung kepada-Mu dari murka-Mu dan api neraka. (3x)"
+    },
+    {
+      "no": 33,
+      "arabic": "يَاعَالِمَ السِّرِّ مِنَّا لَاتَهْتِكِ السِّتْرَ عَنَّا وَعَافِنَا وَاعْفُ عَنَّا وَكُنْ لَنَا حَيْثُ كُنَّا ×٣",
+      "latin": "Yâ `Alimas-sirri minnâ lâ tahtikis-sitra `annâ wa `âfinâ wa`fu `annâ wa kun lanâ haitsu kunnâ. (3x)",
+      "translation": "Wahai Dzat yang Maha Mengetahui segala rahasia kami, janganlah kiranya Engkau bongkar tirai rahasia kami (aib), berilah kami ‘afiat (kesejahteraan) dan maafkanlah kami dan lindungilah-tolonglah kami dimanapun kami berada. (3x)"
+    },
+    {
+      "no": 34,
+      "arabic": "يَا اَللهُ بِهَا يَا اَللهُ بِهَا يَا اَللهُ بِحُسْنِ الْخَاتِمَةِ ×٣",
+      "latin": "Yâ Allâhu bihâ Yâ Allâhu bihâ Yâ Allâhu biḫusnil-khâtimah. (3x)",
+      "translation": "Ya Allah dengan penutup, ya Allah dengan penutup, ya Allah kami minta ditutup usia kami dengan husnul khatimah. (3 x)"
+    },
+    {
+      "no": 35,
+      "arabic": "يَالَطِيْفًا لَمْ يَزَلْ اُلْطُفْ بِنَا فِيْمَا نَزَلْ. إِنَّكَ لَطِيْفٌ لَمْ تَزَلْ اُلْطُفْ بِنَا وَالْمُسْلِمِيْنَ ×٣",
+      "latin": "Yâ lathîfan lam yazal ulthuf binâ fîmâ nazal, innaka lathîfun lam tazal, ulthuf binâwal-muslimîn(a). (3x)",
+      "translation": "Wahai Dzat yang Mahalembut yang tidak akan pernah hilang, bersikaplah lembut kepada kami atas apa saja yang turun kepada kami. Sesungguhnya Engkau Maha Lembut tidak akan pernah bergeser sedikit pun. Berlemah-lembutlah kepada kami dan juga kaum muslimin sekalian. (3x)"
+    },
+    {
+      "no": 36,
+      "label": "Doa",
+      "arabic": "﴿الدعـــاء﴾",
+      "latin": "",
+      "translation": "Doa"
+    },
+    {
+      "no": 37,
+      "label": "Doa • Bagian 1",
+      "arabic": "بِسْم اللهِ الرَّحْمنِ الرَّحِيْمِ. الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ، حَمْدًا يُوَافِيْ نِعَمَهُ وَيُكَافِئُ مَزِيْدَهُ، يَا رَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِيْ لِجَلَالِ وَجْهِكَ وَعَظِيْمِ سُلْطَانِكَ",
+      "latin": "Bismillâhir-rahmânir-rahîm(i). Al-hamdulillâhi rabbil-âlamîna. ḫamdan yuwâfî wa yukâfi’u mazîdahu, yâ rabbanâ lakal-ḫamdu kamâ yanbaghî lijalâli wajhika wa `adhîmi sulthânika.",
+      "translation": "Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Segala bagi Allah Tuhan seru sekalian alam. Pujian yang menepati nikmat-nikmatnya dan mencukupi kelebihannya. Ya Tuhan kami, hanya bagi-Mu segala puji sebagaimana yang layak untuk keagungan-Mu dan keagungan kerajaan-Mu."
+    },
+    {
+      "no": 38,
+      "label": "Doa • Bagian 2",
+      "arabic": "سُبْحَانَكَ لَا نُحْصِيْ ثَنَاءً عَلَيْكَ أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ، فَلَكَ الْحَمْدُ حَتَّى تَرْضَى، وَلَكَ الْحَمْدُ إِذَا رَضِيْتَ، وَلَكَ الْحَمْدُ بَعْدَ الرِّضَى",
+      "latin": "Subḫânaka lâ nuḫshî tsanâ’an `alaika anta kamâ atsnaita `ala nafsika, falakal-ḫamdu ḫatta tardla, walakal-ḫamdu idza radlaita wa lakal-hamdu ba`dar-ridla.",
+      "translation": "Mahasuci Engkau. Kami tidak akan bisa menghitung pujaan bagi-Mu sebagaimana Engkau memuji Dzat-Mu sendiri. Hanya bagi-Mu segala puji sehingga Engkau akan meridhainya, hanya milik-Mu segala puji ketika Engkau sudah meridhainya, hanya milik-Mu segala puji setelah ridha."
+    },
+    {
+      "no": 39,
+      "label": "Doa • Bagian 3",
+      "arabic": "اَللّٰهُمَّ صَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ فِي الْأَوَّلِيْنَ، وَصَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ فِي اْلاٰخِرِيْنَ، وَصَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ فِي كُلِّ وَقْتٍ وَحِيْنٍ، وَصَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ فِي الْمَلَإِ اْلأَعْلَى إِلَى يَوْمِ الدِّيْنِ، وَصَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ حَتَّى تَرِثَ الْأَرْضَ وَمَنْ عَلَيْهَا وَأَنْتَ خَيْرُ الْوَارِثِيْنَ",
+      "latin": "Allâhumma shalli wa sallim `ala sayyidinâ Muḫammadin fil-awwalîn(a). wa shalli wa sallim `ala sayyidinâ Muḫammadin fil-âkhirîn(a). wa shalli wa sallim `ala sayyidinâ Muḫammadin fî kulli waqtin wa ḫîni. wa shalli wa sallim `ala sayyidinâ Muḫammadin fil-malâ’il-a`la ila yaumid-dîni. wa shalli wa sallim `ala sayyidinâ Muḫammadin ḫatta taritsal-ardla wa man `alaihâ wa anta Khairul-wâritsîn(a).",
+      "translation": "Ya Allah, limpahkan rahmat dan kesejahteraan untuk tuan kami, Nabi Muhammad pada masa orang-orang yang awal, limpahkan rahmat dan kesejahteraan untuk tuan kami, Nabi Muhammad pada masa orang-orang yang akhir, limpahkan rahmat dan kesejahteraan untuk tuan kami, Nabi Muhammad pada segala macam keadaan. limpahkan rahmat dan kesejahteraan untuk tuan kami, Nabi Muhammad sampai hari kiamat. limpahkan rahmat dan kesejahteraan untuk tuan kami, Nabi Muhammad sampai Engkau mewariskan bumi dan siapapun yang berada di atasnya. Engkau adalah Dzat yang Maha pemberi waris terbaik."
+    },
+    {
+      "no": 40,
+      "label": "Doa • Bagian 4",
+      "arabic": "اَللّٰهُمَّ إِنَّا نَسْتَحْفِظُكَ وَنَسْتَوْدِعُكَ أَدْيَانَنَا وَأَنْفُسَنَا وَأَمْوَالَنَا وَأَهْلَنَا وَكُلَّ شَيْءٍ أَعْطَيْتَنَا",
+      "latin": "Allâhumma innâ nastahfidhuka wa nastaudi`uka adyânanâ wa anfusanâ wa amwâlanâ wa ahlanâ wa kulla syai’in a`thaitanâ.",
+      "translation": "Ya Allah, sesungguhnya kami memohon penjagaan-Mu dan kami mohon perlindungan kepada-Mu untuk menjaga agama-agama, pribadi, harta, keluarga dan semua benda yang Engkau berikan kepada kami."
+    },
+    {
+      "no": 41,
+      "label": "Doa • Bagian 5",
+      "arabic": "اَللّٰهُمَّ اجْعَلْنَا وَإِيَّاهُمْ فِيْ كَنَفِكَ وَأَمَانِكَ وَعِيَاذِكَ مِنْ كُلِّ شَيْطَانٍ مَرِيْدٍ وَجَبَّارٍ عَنِيْدٍ وَذِيْ عَيْنٍ وَذِيْ بَغْيٍ وَذِيْ حَسَدٍ وَمِنْ شَرِّ كُلِّ ذِيْ شَرٍّ، إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ",
+      "latin": "Allâhummaj-`alnâ wa iyyâhum fî kanafika wa amânatika wa`iyâdzika min kulli syaithâni marîdin wa jabbârin `anîdin wa dzî `ainin wa dzi baghyin wa dzi ḫasadin wa min syarri kulli dzî syarrin innaka `ala kulli syai’in qadîr(u)",
+      "translation": "Ya Allah, jadikanlah kami dan mereka supaya berada di dalam pengawasan-Mu, keamanan-Mu, perlindungan-Mu, dari setiap setan durhaka yang selalu menindas, dari penyakit ‘ain, langkah kudeta, orang-orang dengki dan tiap-tiap kejahatan yang dilakukan oleh pelakunya. Sungguh, Engkau di atas segala sesuatu sangat berkuasa."
+    },
+    {
+      "no": 42,
+      "label": "Doa • Bagian 6",
+      "arabic": "اَللّٰهُمَّ حُطْنَا بِالتَّقْوَى وَالْاِسْتِقَامَةِ وَأَعِذْنَا مِنْ مُوْجِبَاتِ النَّدَامَةِ فِي الْحَالِ وَالْمَاٰلِ، إِنَّكَ سَمِيْعُ الدُّعَاءِ",
+      "latin": "Allâhumma ḫuthnâ bit-taqwa wal-istiqâmati wa a`idznâ min mûjibâtin-nadâmati fil-ḫâli wal-mâli innaka sami`ud-du`a(i).",
+      "translation": "Ya Allah, liputi kami dengan takwa dan istiqamah.. Lindungi kami dari hal-hal yang bisa mengakibatkan penyesalan baik seketika maupun di kemudian hari. Sesungguhnya Engkau adalah Dzat yang Maha Mendengar doa."
+    },
+    {
+      "no": 43,
+      "label": "Doa • Bagian 7",
+      "arabic": "وَصَلِّ اللّٰهُمَّ بِجَلَالِكَ وَجَمَالِكَ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ أَجْمَعِيْنَ، وَارْزُقْنَا كَمَالَ الْمُتَابَعَةِ لَهُ ظَاهِرًا وَبَاطِنًا يَا أَرْحَمَ الرَّاحِمِيْنَ",
+      "latin": "Wa shalli Allâhumma bijalâlika wa jamâlika `ala sayyidinâ Muḫammadin wa `ala âlihi wa shaḫbihi ajma`în(a). warzuqnâ kamâlal-mutâba`ata lahu dhâhiran wa bâthinan yâ arḫamar-râḫimîn(a)",
+      "translation": "Limpahkan rahmat Ya Allah dengan keagungan dan keindahan-Mu untuk tuan kami, Muhammad beserta keluarga dan sahabatnya semua. Berikan kami anugerah rezeki berupa kesempurnaan mengikuti Nabi secara lahir batin, Wahai Dzat yang paling mengasihi di antara para pengasih."
+    },
+    {
+      "no": 44,
+      "label": "Doa • Bagian 8",
+      "arabic": "بِفَضْلِ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُوْنَ. وَسَلَامٌ عَلَى الْمُرْسَلِيْنَ وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
+      "latin": "Bifadl-li subḫâna rabbika rabbil-`izzati `ammâ yashifûn(a). wa salâmun `alal-mursalîna wal-ḫamdulillâhi rabbil-`âlamîn(a).",
+      "translation": "Dengan keutamaanMahasuci Tuhanmu Tuhan yang Mahamulia dari segala tuduhan yang mereka sifatkan. Kesejahteraan atas para Rasul. Segala puji bagi Allah Tuhan semesta alam."
     }
   ],
   "athos": [
     {
       "no": 1,
-      "arabic": "الْفَاتِحَةْ إِلَى حَضْرَةِ سَيِّدِنَا وَحَبِيبِنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ ❁ وَإِلَى رُوحِ سَيِّدِنَا الْحَبِيبِ عُمَرَ بْنِ عَبْدِ الرَّحْمَانِ الْعَطَّاسِ ❁ صَاحِبِ الرَّاتِبِ ❁ وَالشَّيْخِ عَلِيِّ بْنِ عَبْدِ اللَّهِ بَارَاسْ ❁ وَإِلَى رُوحِ سَيِّدِنَا الْإِمَامِ الْحَبِيبِ أَحْمَدَ بْنِ حَسَنِ بْنِ عَبْدِ اللَّهِ الْعَطَّاسِ ❁ الْفَاتِحَةْ ❁",
-      "latin": "Al-Fātiḥah ilā ḥaḍrati sayyidinā wa-ḥabībinā Muḥammadin ṣallā Llāhu ʿalayhi wa-ālihi wa-ṣaḥbihi wa-sallama, wa-ilā rūḥi sayyidinā l-ḥabībi ʿUmara bni ʿAbdi r-Raḥmāni l-ʿAṭṭāsi, ṣāḥibi r-rātibi, wa-sh-shaykhi ʿAliyyi bni ʿAbdi Llāhi Bā Rās, wa-ilā rūḥi sayyidinā l-imāmi l-ḥabībi Aḥmada bni Ḥasani bni ʿAbdi Llāhi l-ʿAṭṭāsi, al-Fātiḥah.",
-      "translation": "1. May the Fatihah be offered to the presence of our master and beloved Muhammad, may Allah send prayers and peace upon him, his Family and his Companions, and to the soul of our master Habib Umar ibn Abd al-Rahman al-Attas, the author of this Ratib, and to the soul of Shaykh Ali ibn Abdullah Ba Ras, and to the soul of our master Imam Habib Ahmad ibn Hasan ibn Abdullah al-Attas. Al-Fatihah."
+      "arabic": "الْفَاتِحَةُ إِلَى حَضْرَةِ النَّبِيِّ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَاٰلِهِ وَسَلَّمَ، الْفَاتِحَة: أَعُوْذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ. بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ، الرَّحْمٰنِ الرَّحِيْمِۙ، مٰلِكِ يَوْمِ الدِّيْنِۗ، اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ، اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَۙ، صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ. اٰمِيْن",
+      "latin": "Al-Fâtiḫata ila hadlratin-nabiyyi Muḫammadin shallallâhu `alaihi wa âlihi wa sallama, al-fâtihah:\nA`ûdzu billahi minasy-syaithânir-rajîm(i). Bismillâhir-rahmânir-rahîm(i). Al-hamdulillâhi rabbil-`âlamîn(a). Arrahmânir-rahîm. Mâliki yaumid-dîn(i). Iyyâka na`budu wa iyyâka nasta`în(u). Ihdinash-shirâtal-mustqîm(a). Shirâtal-ladzîna an`amta `alaihim ghairil-maghdûbi `alaihim wa lâdl-dlâllîn(a). âmîn",
+      "translation": "Untuk keharibân Nabi Muhammad shallallâhu ‘alaihi wa sallam, al-Fatihah...\nAku berlindung dengan Allah dari godaan setan yang terkutuk. Dengan nama Allah yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah, Tuhan seluruh alam. Yang Maha Pengasih lagi Maha Penyayang. Pemilik hari pembalasan. Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan. Tunjukilah kami jalan yang lurus. (yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat."
     },
     {
       "no": 2,
-      "arabic": "﴿بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ❁\nٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ ❁ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ❁ مَـٰلِكِ يَوْمِ ٱلدِّينِ ❁ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ❁ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ❁ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ ❁﴾",
-      "latin": "﴾Bismi Llāhi r-Raḥmāni r-Raḥīm.\nAl-ḥamdu li-Llāhi Rabbi l-ʿālamīna, r-Raḥmāni r-Raḥīmi, Māliki yawmi d-dīni, iyyāka naʿbudu wa-iyyāka nastaʿīnu, ihdinā ṣ-ṣirāṭa l-mustaqīma, ṣirāṭa lladhīna anʿamta ʿalayhim, ghayri l-maghḍūbi ʿalayhim wa-lā ḍ-ḍāllīn﴿.",
-      "translation": "2. “In the name of Allah, the Most Compassionate, the Most Merciful.\nAll praise belongs to Allah, Lord of all worlds, the Most Compassionate, the Most Merciful, Master of the Day of Judgement. You alone we worship, and You alone we ask for help. Guide us along the straight path, the path of those You have favoured, those who have neither incurred Your anger nor gone astray.” (1:1–7)"
+      "arabic": "أَعُوْذُ بِاللهِ السَّمِيْعِ الْعَلِيْمِ مِنَ الشَّيْطَانِ الرَّجِيْمِ ×٣",
+      "latin": "A`udzubillâhis-samî`il-`alîmi minasy-syaithanir-rajîm(i). 3x",
+      "translation": "Aku berlindung kepada Allah yang Maha Mendengar lagi Maha Mengetahui dari godaan setan yang terkutuk. (3x)"
     },
     {
       "no": 3,
-      "arabic": "أَعُوذُ بِاللَّهِ السَّمِيعِ الْعَلِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ ❁ (٣)",
-      "latin": "Aʿūdhu bi-Llāhi s-Samīʿi l-ʿAlīmi mina sh-shayṭāni r-rajīm. (3×)",
-      "translation": "3. I seek refuge in Allah, the All-Hearing, the All-Knowing, from Satan, the accursed. (3×)"
+      "arabic": "لَوْ اَنْزَلْنَا هٰذَا الْقُرْاٰنَ عَلٰى جَبَلٍ لَّرَاَيْتَهٗ خَاشِعًا مُّتَصَدِّعًا مِّنْ خَشْيَةِ اللّٰهِۗ  وَتِلْكَ الْاَمْثَالُ نَضْرِبُهَا لِلنَّاسِ لَعَلَّهُمْ يَتَفَكَّرُوْنَ",
+      "latin": "Lau anzalnâ hâdzal-qur’âna ‘ala jabalin lara’aitahu khâsyi‘an mutashaddi‘an min khasyatillâh(i), watilkal amtsâlu nadlribuhâ linnâsi la‘allahum yatafakkarun(a)",
+      "translation": "Sekiranya Kami turunkan Al-Qur'an ini kepada sebuah gunung, pasti kamu akan melihatnya tunduk terpecah belah disebabkan takut kepada Allah. Dan perumpamaan-perumpamaan itu Kami buat untuk manusia agar mereka berpikir. (QS Al-Hashr: 21)"
     },
     {
       "no": 4,
-      "arabic": "﴿لَوْ أَنزَلْنَا هَـٰذَا ٱلْقُرْءَانَ عَلَىٰ جَبَلٍ لَّرَأَيْتَهُ خَـٰشِعًا مُّتَصَدِّعًا مِّنْ خَشْيَةِ ٱللَّهِ وَتِلْكَ ٱلْأَمْثَـٰلُ نَضْرِبُهَا لِلنَّاسِ لَعَلَّهُمْ يَتَفَكَّرُونَ ❁ هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَـٰهَ إِلَّا هُوَ عَـٰلِمُ ٱلْغَيْبِ وَٱلشَّهَـٰدَةِ هُوَ ٱلرَّحْمَـٰنُ ٱلرَّحِيمُ ❁ هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْمَلِكُ ٱلْقُدُّوسُ ٱلسَّلَـٰمُ ٱلْمُؤْمِنُ ٱلْمُهَيْمِنُ ٱلْعَزِيزُ ٱلْجَبَّارُ ٱلْمُتَكَبِّرُ سُبْحَـٰنَ ٱللَّهِ عَمَّا يُشْرِكُونَ ❁ هُوَ ٱللَّهُ ٱلْخَـٰلِقُ ٱلْبَارِئُ ٱلْمُصَوِّرُ لَهُ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ يُسَبِّحُ لَهُ مَا فِى ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ ❁﴾",
-      "latin": "﴾Law anzalnā hādhā l-Qur'āna ʿalā jabalin lara'aytahu khāshiʿan mutaṣaddiʿan min khashyati Llāhi, wa-tilka l-amthālu naḍribuhā li-n-nāsi laʿallahum yatafakkarūna, huwa Llāhu lladhī lā ilāha illā huwa ʿĀlimu l-ghaybi wa-sh-shahādati huwa r-Raḥmānu r-Raḥīmu, huwa Llāhu lladhī lā ilāha illā huwa l-Maliku l-Quddūsu s-Salāmu l-Mu'minu l-Muhayminu l-ʿAzīzu l-Jabbāru l-Mutakabbiru, subḥāna Llāhi ʿammā yushrikūna, huwa Llāhu l-Khāliqu l-Bāri'u l-Muṣawwiru lahu l-asmā'u l-ḥusnā, yusabbiḥu lahu mā fī s-samāwāti wa-l-arḍi wa-huwa l-ʿAzīzu l-Ḥakīm﴿.",
-      "translation": "4. “Had We sent down this Qur’an upon a mountain, you would have seen it humbled and splitting apart from fear of Allah. We offer these examples to people so that they may reflect. He is Allah, there is no deity except Him, Knower of the unseen and the seen. He is the Most Compassionate, the Most Merciful. He is Allah, there is no deity except Him, the Sovereign, the Most Holy, the Source of Peace, the Giver of Security, the Guardian, the Almighty, the Compeller, the Supremely Great. Glory be to Allah above all that they associate with Him. He is Allah, the Creator, the Originator, the Fashioner. His are the most beautiful names. Everything in the heavens and the earth glorifies Him, and He is the Almighty, the All-Wise.” (59:21–24)"
+      "arabic": "هُوَ اللّٰهُ الَّذِيْ لَآ اِلٰهَ اِلَّا هُوَۚ عَالِمُ الْغَيْبِ وَالشَّهَادَةِۚ هُوَ الرَّحْمٰنُ الرَّحِيْمُ",
+      "latin": "Huwallâhul-Ladzî Lâ Ilâha Illâ Huwa `âlimul-ghaibi wasy-syahâdati huwar-raḫmânur-raḫîm(u)",
+      "translation": "Dialah Allah tidak ada tuhan selain Dia. Yang Mengetahui yang gaib dan yang nyata, Dialah Yang Maha Pengasih, Maha Penyayang.  (QS Al-Hashr: 22)"
     },
     {
       "no": 5,
-      "arabic": "أَعُوذُ بِاللَّهِ السَّمِيعِ الْعَلِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ ❁ (٣)",
-      "latin": "Aʿūdhu bi-Llāhi s-Samīʿi l-ʿAlīmi mina sh-shayṭāni r-rajīm. (3×)",
-      "translation": "5. I seek refuge in Allah, the All-Hearing, the All-Knowing, from Satan, the accursed. (3×)"
+      "arabic": "هُوَ اللّٰهُ الَّذِيْ لَآ اِلٰهَ اِلَّا هُوَۚ  اَلْمَلِكُ الْقُدُّوْسُ السَّلٰمُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيْزُ الْجَبَّارُ الْمُتَكَبِّرُۗ سُبْحٰنَ اللّٰهِ عَمَّا يُشْرِكُوْنَ",
+      "latin": "Huwallâhul-ladzî lâ ilâha illâ huwal-malikul-quddûsus-salamul-mu’minul-muhaimnul-`azîzul-jabbârul-mutakabbir(u), subhânallâhi `ammâ yusyrikûn(a).",
+      "translation": "Dialah Allah tidak ada tuhan selain Dia. Maharaja, Yang Mahasuci, Yang Mahasejahtera, Yang Menjaga Keamanan, Pemelihara Keselamatan, Yang Mahaperkasa, Yang Mahakuasa, Yang Memiliki Segala Keagungan, Mahasuci Allah dari apa yang mereka persekutukan. (QS Al-Hashr: 23)"
     },
     {
       "no": 6,
-      "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ ❁ (٣)",
-      "latin": "Aʿūdhu bi-kalimāti Llāhi t-tāmmāti min sharri mā khalaq. (3×)",
-      "translation": "6. I seek refuge in the perfect words of Allah from the evil of what He has created. (3×)"
+      "arabic": "هُوَ اللّٰهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ لَهُ الْاَسْمَاۤءُ الْحُسْنٰىۗ يُسَبِّحُ لَهٗ مَا فِى السَّمٰوٰتِ وَالْاَرْضِۚ وَهُوَ الْعَزِيْزُ الْحَكِيْمُ",
+      "latin": "Huwallâhul-khâliqul-bâriul-mushawwiru lahul-asmâul husna, yusabbihu lahu mâ fis-samawâti wal-ardl(i), wa huwal-`azizul-hakîm(u).",
+      "translation": "Dialah Allah Yang Menciptakan, Yang Mengadakan, Yang Membentuk Rupa, Dia memiliki nama-nama yang indah. Apa yang di langit dan di bumi bertasbih kepada-Nya. Dan Dialah Yang Mahaperkasa, Mahabijaksana. (QS Al-Hashr: 24)"
     },
     {
       "no": 7,
-      "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ ❁ (٣)",
-      "latin": "Bismi Llāhi lladhī lā yaḍurru maʿa smihi shay'un fī l-arḍi wa-lā fī s-samā'i wa-huwa s-Samīʿu l-ʿAlīm. (3×)",
-      "translation": "7. In the name of Allah, with Whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing. (3×)"
+      "arabic": "أَعُوْذُ بِاللهِ السَّمِيْعِ اْلعَلِيْمِ مِنَ الشَّيْطَانِ الرَّجِيْمِ ×٣",
+      "latin": "A`udzubillâhis-samî`il-`alîmi minasy-syaithanir-rajîm(i). 3x",
+      "translation": "Aku berlindung kepada Allah yang Maha Mendengar lagi Maha Mengetahui dari godaan setan yang terkutuk. (3x)"
     },
     {
       "no": 8,
-      "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ❁ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ ❁ (١٠)",
-      "latin": "Bismi Llāhi r-Raḥmāni r-Raḥīmi, wa-lā ḥawla wa-lā quwwata illā bi-Llāhi l-ʿAliyyi l-ʿAẓīm. (10×)",
-      "translation": "8. In the name of Allah, the Most Compassionate, the Most Merciful. There is no power and no strength except through Allah, the Most High, the Magnificent. (10×)"
+      "arabic": "أَعُوْذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ ×٣",
+      "latin": "A`ûdzu bikalimâtillâhit-tâmmâti min syarri mâ khalaq(a). 3x",
+      "translation": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari keburukan apa pun yang diciptakan oleh Allah. (3x)"
     },
     {
       "no": 9,
-      "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ❁ (٣)",
-      "latin": "Bismi Llāhi r-Raḥmāni r-Raḥīm. (3×)",
-      "translation": "9. In the name of Allah, the Most Compassionate, the Most Merciful. (3×)"
+      "arabic": "بِسْمِ اللهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ ×٣",
+      "latin": "Bismillâhil-ladzî lâ yadurru ma`asmihi syai’un fil-ardli wa lâ fis-samâ’i wa huwas-samî`ul-`alîm(u). 3x",
+      "translation": "Dengan menyebut nama Allah yang bersama nama-Nya tak ada sesuatu pun di bumi dan di langit dapat memberi bencana, dan Dia Maha Mendengar lagi Maha Mengetahui. (3x)"
     },
     {
       "no": 10,
-      "arabic": "بِسْمِ اللَّهِ تَحَصَّنَّا بِاللَّهِ ❁ بِسْمِ اللَّهِ تَوَكَّلْنَا بِاللَّهِ ❁ (٣)",
-      "latin": "Bismi Llāhi taḥaṣṣannā bi-Llāhi, bismi Llāhi tawakkalnā bi-Llāhi. (3×)",
-      "translation": "10. In the name of Allah, we seek protection through Allah, in the name of Allah, we place our trust in Allah. (3×)"
+      "arabic": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ، وَلَاحَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْمِ ×١٠",
+      "latin": "Bismillâhir-rahmânir-rahîm(i). wa lâ haula wa lâ quwwata illâ billâhil-`aliyyil `adhîm(i). 10x",
+      "translation": "Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Tidak ada daya upaya untuk bisa mengerjakan ibadah dan tidak ada kekuatan untuk meninggalkan maksiat melainkan dengan pertolongan Allah yang Mahatinggi lagi Mahaagung. (10x)"
     },
     {
       "no": 11,
-      "arabic": "بِسْمِ اللَّهِ آمَنَّا بِاللَّهِ وَمَنْ يُؤْمِنْ بِاللَّهِ لَا خَوْفٌ عَلَيْهِ ❁ (٣)",
-      "latin": "Bismi Llāhi āmannā bi-Llāhi wa-man yu'min bi-Llāhi lā khawfun ʿalayh. (3×)",
-      "translation": "11. In the name of Allah, we believe in Allah, and whoever believes in Allah, no fear shall be upon them. (3×)"
+      "arabic": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ ×٣",
+      "latin": "Bismillâhir-rahmânir-rahîm(i). 3x",
+      "translation": "Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. (3 x)"
     },
     {
       "no": 12,
-      "arabic": "سُبْحَانَ اللَّهِ عَزَّ اللَّهُ ❁ سُبْحَانَ اللَّهِ جَلَّ اللَّهُ ❁ (٣)",
-      "latin": "Subḥāna Llāhi ʿazza Llāhu, subḥāna Llāhi jalla Llāh. (3×)",
-      "translation": "12. Glory be to Allah, Allah is Mighty, glory be to Allah, Allah is Majestic. (3×)"
+      "arabic": "بِسْمِ اللهِ تَحَصَّنَّا بِاللهِ، بِسْمِ اللهِ تَوَكَّلْنَا بِاللهِ ×٣",
+      "latin": "Bismillâhi taḫashshannâ billâhi, Bismillâhi tawakkalnâ billâhi. 3x",
+      "translation": "Dengan menyebut nama Allah, kami berlindung kepada Allah, dengan menyebut nama Allah kami bertawakal kepada Allah. (3x)"
     },
     {
       "no": 13,
-      "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ❁ سُبْحَانَ اللَّهِ الْعَظِيمِ ❁ (٣)",
-      "latin": "Subḥāna Llāhi wa-bi-ḥamdihi, subḥāna Llāhi l-ʿAẓīm. (3×)",
-      "translation": "13. Glory be to Allah and praise be to Him, glory be to Allah, the Magnificent. (3×)"
+      "arabic": "بِسْمِ اللهِ اٰمَنَّا بِاللهِ، وَمَنْ يُؤْمِنْ بِاللهِ لَا خَوْفٌ عَلَيْهِ ×٣",
+      "latin": "Bismillâhi âmannâ billâhi, wa man yu’min billâhi lâ khaufun `alaihi. 3x",
+      "translation": "Dengan menyebut nama Allah kami beriman kepada Allah, barangsiapa yang beriman kepada Allah tidak ada ketakutan pada dirinya. (3x)"
     },
     {
       "no": 14,
-      "arabic": "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ ❁ وَلَا إِلَـٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ ❁ (٤)",
-      "latin": "Subḥāna Llāhi wa-l-ḥamdu li-Llāhi, wa-lā ilāha illā Llāhu wa-Llāhu akbar. (4×)",
-      "translation": "14. Glory be to Allah, and all praise belongs to Allah, there is no god but Allah, and Allah is the greatest. (4×)"
+      "arabic": "سُبْحَانَ اللهِ عَزَّ اللهُ، سُبْحَانَ اللهِ جَلَّ اللهُ ×٣",
+      "latin": "Subḫânallâhi `azzallâh(u). Subḫânallâhi jallallâh(u). 3x",
+      "translation": "Mahasuci Allah Mahamulia Allah, Mahasuci Allah Mahaagung Allah. (3 x)"
     },
     {
       "no": 15,
-      "arabic": "يَا لَطِيفًا بِخَلْقِهِ يَا عَلِيمًا بِخَلْقِهِ يَا خَبِيرًا بِخَلْقِهِ اُلْطُفْ بِنَا يَا لَطِيفُ يَا عَلِيمُ يَا خَبِيرُ ❁ (٣)",
-      "latin": "Yā Laṭīfan bi-khalqihi yā ʿAlīman bi-khalqihi yā Khabīran bi-khalqihi lṭuf binā yā Laṭīfu yā ʿAlīmu yā Khabīr. (3×)",
-      "translation": "15. O You Who are Gentle with Your creation, O You Who are All-Knowing of Your creation, O You Who are All-Aware of Your creation, be gentle with us, O Most Gentle, O All-Knowing, O All-Aware. (3×)"
+      "arabic": "سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيْمِ ×٣",
+      "latin": "Subḫânallâhi wa biḫamdihi. subḫânallâhil-`adhîm(i). 3x",
+      "translation": "Mahasuci Allah dan dengan pujian-Nya, Mahasuci Allah yang Mahaagung. (3 x)"
     },
     {
       "no": 16,
-      "arabic": "يَا لَطِيفًا لَمْ يَزَلْ اُلْطُفْ بِنَا فِيمَا نَزَلْ إِنَّكَ لَطِيفٌ لَمْ تَزَلْ اُلْطُفْ بِنَا وَالْمُسْلِمِينَ ❁ (٣)",
-      "latin": "Yā Laṭīfan lam yazal ulṭuf binā fīmā nazal innaka Laṭīfun lam tazal ulṭuf binā wa-l-muslimīn. (3×)",
-      "translation": "16. O Ever-Gentle One, be gentle with us regarding what has befallen us. Indeed, You are Ever-Gentle. Be gentle with us and with the Muslims. (3×)"
+      "arabic": "سُبْحَانَ اللهِ وَالْحَمْدُ لِلّٰهِ وَلَآ إِلٰهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ ×٤",
+      "latin": "Subḫânallâhi wal-hamdulillâhi wa lâ ilâha illâllâhu wallâhu akbar(u). 4x",
+      "translation": "Mahasuci Allah, segala puji bagi Allah, tidak Tuhan selain Allah, dan Allah Mahabesar. (4x)"
     },
     {
       "no": 17,
-      "arabic": "لَا إِلَهَ إِلَّا اللَّهُ ❁ (٤٠)",
-      "latin": "Lā ilāha illā Llāh. (40×)",
-      "translation": "17. There is no god but Allah. (40×)"
+      "arabic": "يَا لَطِيْفًا بِخَلْقِهِ، يَا عَلِيْمًا بِخَلْقِهِ، يَا خَبِيْرًا بِخَلْقِهِ، اُلْطُفْ بِنَا يَا لَطِيْفُ، يَا عَلِيْمُ يَا خَبِيْرُ ×٣",
+      "latin": "Yâ lathîfan bikhalqihi, yâ `âlîman bikhalqihi, yâ khabîran bikhalqihi, ulthuf binâ yâ lathîfu ya `alîmu yâ khabîru. 3x",
+      "translation": "Wahai Dzat yang Maha Lembut terhadap makhluk-Nya, wahai Dzat yang Maha Mengetahui makhluk-Nya, wahai Dzat yang Maha Mengerti makhluk-Nya, berlaku lembutlah kepada kami wahai Dzat yang Maha Lembut, Wahai Dzat yang Maha Mengetahui, wahai Dzat yang Maha Mengerti. (3x)"
     },
     {
       "no": 18,
-      "arabic": "مُحَمَّدٌ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ ❁",
-      "latin": "Muḥammadun rasūlu Llāhi ṣallā Llāhu ʿalayhi wa-ālihi wa-sallam.",
-      "translation": "18. Muhammad is the Messenger of Allah. May Allah send prayers and peace upon him and his Family."
+      "arabic": "يَا لَطِيْفًا لَمْ يَزَلْ، اُلْطُفْ بِنَا فِيْمَا نَزَلَ، إِنَّكَ لَطِيْفٌ لَمْ تَزَلْ، اُلْطُفْ بِنَا وَالْمُسْلِمِيْنَ ×٣",
+      "latin": "Yâ lathîfan lam yazal, ulthuf binâ fîmâ nazal, innaka lathîfun lan tazal, ulthuf binâ wal-muslimîn(a). 3x",
+      "translation": "Wahai Dzat yang Mahalembutnya tidak akan hilang selamanya, perlakukan kami dengan lembut dalam semua hal yang turun kepada kami. Sesungguhnya Engkau Mahalembut tidak akan pernah hilang sekali pun. Perlakukan kami dan semua orang Islam dengan lembut. (3x)"
     },
     {
       "no": 19,
-      "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ ❁ (٧)",
-      "latin": "Ḥasbunā Llāhu wa-niʿma l-Wakīl. (7×)",
-      "translation": "19. Allah is sufficient for us, and He is the best Disposer of affairs. (7×)"
+      "arabic": "لَا إِلٰهَ إِلَّا اللهُ ×٤٠",
+      "latin": "Lâ ilâha illâllâh(u). 40x",
+      "translation": "Tidak ada Tuhan yang berhak disembah kecuali Allah (40x)"
     },
     {
       "no": 20,
-      "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ ❁ اللَّهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ ❁ (١٠)",
-      "latin": "Allāhumma ṣalli ʿalā Muḥammadin, Allāhumma ṣalli ʿalayhi wa-sallim. (10×)",
-      "translation": "20. O Allah, send prayers upon Muhammad, O Allah, send prayers and peace upon him. (10×)"
+      "arabic": "مُحَمَّدٌ رَسُوْلُ اللهِ صَلَّى اللهُ عَلَيْهِ وَاٰلِهِ وَسَلَّمَ",
+      "latin": "Muḫammadun rasûlullâḫi shallallâhu `alaihi wa âlihi wa sallama.",
+      "translation": "Muhammad shallallâhu ‘alaihi wa sallam adalah utusan Allah"
     },
     {
       "no": 21,
-      "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ ❁ يَا رَبِّ صَلِّ عَلَيْهِ وَسَلِّمْ ❁",
-      "latin": "Allāhumma ṣalli ʿalā Muḥammadin, yā Rabbi ṣalli ʿalayhi wa-sallim.",
-      "translation": "21. O Allah, send prayers upon Muhammad, O Lord, send prayers and peace upon him."
+      "arabic": "حَسْبُنَا اللهُ وَنِعْمَ الْوَكِيْلُ ×٧",
+      "latin": "Ḫasbunallâhu wani`mal-wakîl(u). 7x",
+      "translation": "Sebaik-baiknya Dzat yang memberikan kecukupan kepada kami adalah Allah. Dan Dia adalah sebaik-baik Dzat yang diserahi (urusan). (7x)"
     },
     {
       "no": 22,
-      "arabic": "أَسْتَغْفِرُ اللَّهَ ❁ (١١)",
-      "latin": "Astaghfiru Llāh. (11×)",
-      "translation": "22. I seek Allah’s forgiveness. (11×)"
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ، اَللّٰهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ ×١٠",
+      "latin": "Allâhumma shalli `ala Muhammadin, allâhummâ shalli `alaihi wa sallim. 10x",
+      "translation": "Ya Allah, limpahkan rahmat kepada Nabi Muhammad. Ya Allah, limpahkan rahmat dan keselamatan kepada beliau. (10x)"
     },
     {
       "no": 23,
-      "arabic": "تَائِبُونَ إِلَى اللَّهِ ❁ (٣)",
-      "latin": "Tā'ibūna ilā Llāh. (3×)",
-      "translation": "23. We turn in repentance to Allah. (3×)"
+      "arabic": "أَسْتَغْفِرُ اللهَ ×١١",
+      "latin": "Astaghfirullâh(a). 11x",
+      "translation": "Aku memohon ampunan kepada Allah. (11x)"
     },
     {
       "no": 24,
-      "arabic": "يَا اللَّهُ بِهَا ❁ يَا اللَّهُ بِهَا ❁ يَا اللَّهُ بِحُسْنِ الْخَاتِمَةِ ❁ (٣)",
-      "latin": "Yā Allāhu bihā, yā Allāhu bihā, yā Allāhu bi-ḥusni l-khātimah. (3×)",
-      "translation": "24. O Allah, we ask You for it! O Allah, we ask You for it! O Allah, we ask You for a good ending. (3×)"
+      "arabic": "تَائِبُوْنَ إِلَى اللهِ ×٣",
+      "latin": "Tâ’ibûna ilallâhi. 3x",
+      "translation": "Sebagai orang-orang yang bertaubat kepada Allah. (3x)"
     },
     {
       "no": 25,
-      "arabic": "﴿غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ ❁ لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًا كَمَا حَمَلْتَهُ عَلَى ٱلَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ ❁﴾",
-      "latin": "﴾Ghufrānaka Rabbanā wa-ilayka l-maṣīru, lā yukallifu Llāhu nafsan illā wusʿahā, lahā mā kasabat wa-ʿalayhā mā ktasabat, Rabbanā lā tu'ākhidhnā in nasīnā aw akhṭa'nā, Rabbanā wa-lā taḥmil ʿalaynā iṣran kamā ḥamaltahu ʿalā lladhīna min qablinā, Rabbanā wa-lā tuḥammilnā mā lā ṭāqata lanā bihi, wa-ʿfu ʿannā wa-ghfir lanā wa-rḥamnā, anta Mawlānā fa-nṣurnā ʿalā l-qawmi l-kāfirīn﴿.",
-      "translation": "25. “Grant us Your forgiveness, our Lord. To You is our return. Allah places no burden upon a soul beyond its capacity. Whatever good it earns is to its credit, and whatever evil it earns counts against it. Our Lord, do not hold us accountable if we forget or make a mistake. Our Lord, do not place upon us a burden like that which You placed upon those before us. Our Lord, do not burden us with what we cannot bear. Pardon us, forgive us and have mercy on us. You are our Protector, so grant us victory over the disbelieving people.” (2:285–286)"
+      "arabic": "يَا اَللهُ بِهَا، يَا اَللهُ بِهَا، يَا اَللهُ بِحُسْنِ الْخَاتِمَةِ ×٣",
+      "latin": "Yâ Allâhu bihâ, Yâ Allâhu bihâ, Yâ Allâhu biḫusnil-khâtimah. 3x",
+      "translation": "Ya Allah dengan kalimat lâ ilâha illallâh, ya Allah dengan kalimat lâ ilâha illallâh, ya Allah tutup usia kami dengan husnul khatimah. (3x)"
     },
     {
       "no": 26,
-      "arabic": "الْفَاتِحَةْ إِلَى رُوحِ سَيِّدِنَا رَسُولِ اللَّهِ سَيِّدِنَا مُحَمَّدِ بْنِ عَبْدِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَآلِهِ وَأَصْحَابِهِ وَأَزْوَاجِهِ وَذُرِّيَّتِهِ ❁ أَنَّ اللَّهَ يُعْلِي دَرَجَاتِهِمْ فِي الْجَنَّةِ وَيَنْفَعُنَا بِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُومِهِمْ فِي الدِّينِ وَالدُّنْيَا وَالْآخِرَةِ وَيَجْعَلُنَا مِنْ حِزْبِهِمْ وَيَرْزُقُنَا مَحَبَّتَهُمْ وَيَتَوَفَّانَا عَلَى مِلَّتِهِمْ وَيَحْشُرُنَا فِي زُمْرَتِهِمْ ❁ الْفَاتِحَةْ ❁",
-      "latin": "Al-Fātiḥah ilā rūḥi sayyidinā rasūli Llāhi sayyidinā Muḥammadi bni ʿAbdi Llāhi ṣallā Llāhu ʿalayhi wa-sallama, wa-ālihi wa-aṣḥābihi wa-azwājihi wa-dhurriyyatihi, anna Llāha yuʿlī darajātihim fī l-jannati wa-yanfaʿunā bi-asrārihim wa-anwārihim wa-ʿulūmihim fī d-dīni wa-d-dunyā wa-l-ākhirati wa-yajʿalunā min ḥizbihim wa-yarzuqunā maḥabbatahum wa-yatawaffānā ʿalā millatihim wa-yaḥshurunā fī zumratihim, al-Fātiḥah.",
-      "translation": "26. May the Fatihah be offered to the soul of our master, the Messenger of Allah, our master Muhammad ibn Abdullah, may Allah send prayers and peace upon him, and to his Family, Companions, wives, and descendants, that Allah may raise their ranks in Paradise, benefit us through their secrets, lights, and knowledge in religion, this world, and the Hereafter, make us among their company, grant us love for them, cause us to die upon their way, and gather us among their company. Al-Fatihah."
+      "arabic": "غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيْرُ، لَا يُكَلِّفُ اللهُ نَفْسًا إِلَّا وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ، رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِيْنَا أَوْ أَخْطَأْنَا، رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا، رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ، وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِيْنَ",
+      "latin": "Ghufrânaka rabbanâ wa ilaikal-mashîru, lâ yukallifullâhu nafsan illâ wus`aha laha mâ kasabat wa `alaiha mâktasabat, rabbanâ lâ tu’akhidznâ in nasîna au akhtha’nâ, rabbanâ wa lâ taḫmil `alainâ ishran kamâ ḫamaltahu `alal-ladzîna min qablinâ, rabbanâ wa lâ tuḫammilnâ mâ lâ thâqata lanâ bihi. Wa`fu `annâ waghfirlanâ warhamnâ anta maulana fanshurnâ `alal-qaumil-kâfirîn(a).",
+      "translation": "Kami berharap ampunan-Mu, wahai Tuhanku dan hanya kepada Engkaulah tempat kembali. Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya. Ia mendapat pahala (dari kebajikan) yang diusahakannya dan ia mendapat siksa (dari keburukan) yang dikerjakannya. Ya Tuhan kami, janganlah Engkau hukum kami jika kami lupa atau kami salah. Ya Tuhan kami, janganlah Engkau bebankan kepada kami beban yang berat sebagaimana Engkau bebankan kepada orang-orang sebelum kami. Ya Tuhan kami, janganlah Engkau pikulkan kepada kami apa yang tak sanggup kami memikulnya. Beri maaflah kami, ampunilah kami, dan rahmatilah kami. Engkaulah Penolong kami, maka tolonglah kami atas kaum yang kafir."
     },
     {
       "no": 27,
-      "arabic": "الْفَاتِحَةْ إِلَى رُوحِ سَيِّدِنَا الْمُهَاجِرِ إِلَى اللَّهِ أَحْمَدَ بْنِ عِيسَى وَإِلَى رُوحِ سَيِّدِنَا الْأُسْتَاذِ الْأَعْظَمِ الْفَقِيهِ الْمُقَدَّمِ مُحَمَّدِ بْنِ عَلِيِّ بَاعَلَوِيِّ ❁ وَأُصُولِهِمْ وَفُرُوعِهِمْ وَذَوِي الْحُقُوقِ عَلَيْهِمْ أَجْمَعِينَ ❁ أَنَّ اللَّهَ يَغْفِرُ لَهُمْ وَيَرْحَمُهُمْ وَيُعْلِي دَرَجَاتِهِمْ فِي الْجَنَّةِ وَيَنْفَعُنَا بِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُومِهِمْ فِي الدِّينِ وَالدُّنْيَا وَالْآخِرَةِ ❁ الْفَاتِحَةْ ❁",
-      "latin": "Al-Fātiḥah ilā rūḥi sayyidinā l-muhājiri ilā Llāhi Aḥmada bni ʿĪsā wa-ilā rūḥi sayyidinā l-ustādhi l-aʿẓami l-Faqīhi l-Muqaddami Muḥammadi bni ʿAliyyi Bā ʿAlawiyyi, wa-uṣūlihim wa-furūʿihim wa-dhawi l-ḥuqūqi ʿalayhim ajmaʿīna, anna Llāha yaghfiru lahum wa-yarḥamuhum wa-yuʿlī darajātihim fī l-jannati wa-yanfaʿunā bi-asrārihim wa-anwārihim wa-ʿulūmihim fī d-dīni wa-d-dunyā wa-l-ākhirati, al-Fātiḥah.",
-      "translation": "27. May the Fatihah be offered to the soul of our master Ahmad ibn Isa, the Emigrant to Allah, and to the soul of our master, the Greatest Teacher, al-Faqih al-Muqaddam Muhammad ibn Ali Ba Alawi, and to all their ancestors, descendants, and all those who have rights over them, that Allah may forgive them, have mercy upon them, raise their ranks in Paradise, and benefit us through their secrets, lights, and knowledge in religion, this world, and the Hereafter. Al-Fatihah."
+      "arabic": "اَلْفَاتِحَةَ إِلَى رُوْحِ سَيِّدِنَا وَحَبِيْبِنَا وَشَفِيْعِنَا رَسُوْلِ اللهِ، مُحَمَّدٍ ࣙبْنِ عَبْدِ اللهِ، وَاٰلِهِ وَأَصْحَابِهِ وَأَزْوَاجِهِ وَذُرِّيَّتِهِ، أَنَّ اللهَ يُعْلِيْ دَرَجَاتِهِمْ فِي الْجَنَّةِ، وَيَنْفَعُنَا بِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُوْمِهِمْ فِي الدِّيْنِ وَالدُّنْيَا وَاْلاٰخِرَةِ، وَيَجْعَلُنَا مِنْ حِزْبِهِمْ، وَيَرْزُقُنَا مَحَبَّتَهُمْ، وَيَتَوَفَّانَا عَلَى مِلَّتِهِمْ، وَيَحْشُرُنَا فِي زُمْرَتِهِمْ فِيْ خَيْرٍ وَلُطْفٍ وَعَافِيَةٍ، بِسِرِّ الْفَاتِحَة",
+      "latin": "Alfâtiḫata ila rûḫi sayyidinâ wa ḫabîbinâ wa syafî`înâ Rasûlillâhi Muḫammadidni `Abdillâhi, wa alihi wa ashḫâbihi wa azwâjihi wa dzurriyatihi, annallâha yu`li darajâtihin fil-jannati, wa yanfa`unâ biasrârihim wa anwârihim wa `ulûmihim fid-dîni wad-dunyâ wal-âkhirati, wa yaj`alnâ min ḫizbihim, wa yarzuqunâ maḫabbatahum, wa yatawaffânâ `ala millatihim, wa yaḫsyurunâ fî zumratihim fî khairin wa luthfin wa `âfiyatin, bisirril-fâtiḫah…",
+      "translation": "Bacaan Al-Fatihah untuk ruh tuan, kekasih, pemberi syafa’at, dan Rasul kita, Nabi Muhammad bin Abdullah dan juga kepada keluarga, para sahabat, isteri dan keturunan beliau, semoga Allah mengangkatkan derajat mereka di dalam surga, dan memberikan kemanfâtan kepada kami dengan asrâr, cahaya, dan ilmu mereka dalam hal agama, dunia, dan akherat. Dan semoga Allah menjadikan kami sebagai bagian dari golongan mereka, memberi kami kecintaan kepada mereka, mematikan kami di atas jalan mereka, dan mengumpulkan kami dalam rombongan mereka dalam kebaikan, kelembutan dan kesejahteraan, dengan lantaran rahasianya surat Al-Fatihah. (Membaca surat Al-Fatihah)"
     },
     {
       "no": 28,
-      "arabic": "الْفَاتِحَةْ إِلَى رُوحِ سَيِّدِنَا وَحَبِيبِنَا وَبَرَكَتِنَا صَاحِبِ الرَّاتِبِ قُطْبِ الْأَنْفَاسِ الْحَبِيبِ عُمَرَ بْنِ عَبْدِ الرَّحْمَانِ الْعَطَّاسِ ❁ وَإِلَى رُوحِ الشَّيْخِ عَلِيِّ بْنِ عَبْدِ اللَّهِ بَارَاسْ ❁ وَإِلَى رُوحِ الْحَبِيبِ أَحْمَدَ بْنِ حَسَنِ بْنِ عَبْدِ اللَّهِ الْعَطَّاسِ ❁ وَأُصُولِهِمْ وَفُرُوعِهِمْ وَذَوِي الْحُقُوقِ عَلَيْهِمْ أَجْمَعِينَ ❁ أَنَّ اللَّهَ يَغْفِرُ لَهُمْ وَيَرْحَمُهُمْ وَيُعْلِي دَرَجَاتِهِمْ فِي الْجَنَّةِ وَيَنْفَعُنَا بِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُومِهِمْ وَنَفَحَاتِهِمْ فِي الدِّينِ وَالدُّنْيَا وَالْآخِرَةِ ❁ الْفَاتِحَةْ ❁",
-      "latin": "Al-Fātiḥah ilā rūḥi sayyidinā wa-ḥabībinā wa-barakatinā ṣāḥibi r-rātibi quṭbi l-anfāsi l-ḥabībi ʿUmara bni ʿAbdi r-Raḥmāni l-ʿAṭṭāsi, wa-ilā rūḥi sh-shaykhi ʿAliyyi bni ʿAbdi Llāhi Bā Rās, wa-ilā rūḥi l-ḥabībi Aḥmada bni Ḥasani bni ʿAbdi Llāhi l-ʿAṭṭāsi, wa-uṣūlihim wa-furūʿihim wa-dhawi l-ḥuqūqi ʿalayhim ajmaʿīna, anna Llāha yaghfiru lahum wa-yarḥamuhum wa-yuʿlī darajātihim fī l-jannati wa-yanfaʿunā bi-asrārihim wa-anwārihim wa-ʿulūmihim wa-nafaḥātihim fī d-dīni wa-d-dunyā wa-l-ākhirati, al-Fātiḥah.",
-      "translation": "28. May the Fatihah be offered to the soul of our master, our beloved, and our source of blessing, the author of this Ratib, Qutb al-Anfas, Habib Umar ibn Abd al-Rahman al-Attas, and to the soul of Shaykh Ali ibn Abdullah Ba Ras, and to the soul of Habib Ahmad ibn Hasan ibn Abdullah al-Attas, and to all their ancestors, descendants, and all those who have rights over them, that Allah may forgive them, have mercy upon them, raise their ranks in Paradise, and benefit us through their secrets, lights, knowledge, and spiritual breezes in religion, this world, and the Hereafter. Al-Fatihah."
+      "arabic": "اَلْفَاتِحَةَ إِلَى رُوْحِ سَيِّدِنَا الْمُهَاجِرْ إِلَى اللهِ أَحْمَدَ بْنِ عِيْسَى، وَإِلَى رُوْحِ سَيِّدِنَا الْأُسْتَاذِ الْأَعْظَمِ الْفَقِيْهِ الْمُقَدَّمِ مُحَمَّدٍ ࣙبْنِ عَلِيٍّ بَاعَلَوِيْ، وَاُصُوْلِهِمْ وَفُرُوْعِهِمْ وَذَوِي الْحُقُوْقِ عَلَيْهِمْ أَجْمَعِيْنَ، أَنَّ اللهَ يَغْفِرُ لَهُمْ وَيَرْحَمُهُمْ وَيُعْلِيْ دَرَجَاتِهِمْ فِي الْجَنَّةِ، وَيَنْفَعُنَا بِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُوْمِهِمْ فِي الدِّيْنِ وَالدُّنْيَا وَالْاٰخِرَةِ، بِسِرِّ الْفَاتِحَة",
+      "latin": "Alfâtiḫata ila rûḫi sayyidinâl-muhâjir ilallâhi Ahmadabni `Isa, wa ila rûḫi sayyidinâl-ustadzil-a`dhamil-faqîhil-muqaddami Muḫammad ibni `Aliyyi Ba`alawî, wa ushûlihim wa furû`ihim wa dzawil-ḫuqûqi `alaihim ajma`îna, annallâha yaghfiru lahum wa yarḫamuhum wa yu`lî darajâtihim fil-jannati, wa yanfa`unâ biasrarihim wa anwârihim wa `ulûmihim fid-dîni wad-dunyâ wal-âkhirati, bisirril-fâtiḫah…",
+      "translation": "Al-Fatihah untuk tuan kita,orang yang berjuang di jalan Allah Ahmad bin Isa, tuan guru kita yang agung al-Faqih al-Muqadddam, al-Habib Muhammad bin Ali Ba’alawi dan kepada orang tua dan nenek moyangnya, keturunannya dan orang-orang yang mempunyai hak atas mereka. Semoga Allah mengampuni mereka dan merahmati mereka serta mengangkatkan derajat-derajat mereka itu di dalam Surga-Nya, dan memberikan kemanfaatan kepada kami dengan rahasia-rahasia mereka, cahaya-cahaya mereka, ilmu-ilmu mereka tentang agama,dunia dan akhirat. (Dengan rahasia Al-Fatihah)"
     },
     {
       "no": 29,
-      "arabic": "الْفَاتِحَةْ إِلَى أَرْوَاحِ الْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِينَ وَالْأَئِمَّةِ الرَّاشِدِينَ ❁ وَإِلَى أَرْوَاحِ وَالِدِينَا وَمَشَائِخِنَا وَذَوِي الْحُقُوقِ عَلَيْنَا وَعَلَيْهِمْ أَجْمَعِينَ ❁ ثُمَّ إِلَى أَرْوَاحِ أَمْوَاتِ الْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ وَالْمُسْلِمِينَ وَالْمُسْلِمَاتِ ❁ أَنَّ اللَّهَ يَغْفِرُ لَهُمْ وَيَرْحَمُهُمْ وَيُعْلِي دَرَجَاتِهِمْ فِي الْجَنَّةِ وَيُعِيدُ عَلَيْنَا مِنْ أَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُومِهِمْ وَبَرَكَاتِهِمْ فِي الدِّينِ وَالدُّنْيَا وَالْآخِرَةِ ❁ الْفَاتِحَةْ ❁",
-      "latin": "Al-Fātiḥah ilā arwāḥi l-awliyā'i wa-sh-shuhadā'i wa-ṣ-ṣāliḥīna wa-l-a'immati r-rāshidīna, wa-ilā arwāḥi wālidīnā wa-mashā'ikhinā wa-dhawi l-ḥuqūqi ʿalaynā wa-ʿalayhim ajmaʿīna, thumma ilā arwāḥi amwāti l-mu'minīna wa-l-mu'mināti wa-l-muslimīna wa-l-muslimāti, anna Llāha yaghfiru lahum wa-yarḥamuhum wa-yuʿlī darajātihim fī l-jannati wa-yuʿīdu ʿalaynā min asrārihim wa-anwārihim wa-ʿulūmihim wa-barakātihim fī d-dīni wa-d-dunyā wa-l-ākhirati, al-Fātiḥah.",
-      "translation": "29. May the Fatihah be offered to the souls of the awliya, the martyrs, the righteous, and the rightly guided imams, and to the souls of our parents, our shaykhs, and all those who have rights over us and over them, then to the souls of the deceased believing men and women and Muslim men and women, that Allah may forgive them, have mercy upon them, raise their ranks in Paradise, and bestow upon us from their secrets, lights, knowledge, and blessings in religion, this world, and the Hereafter. Al-Fatihah."
+      "arabic": "الْفَاتِحَةَ إِلَى رُوْحِ سَيِّدِنَا وَحَبِيْبِنَا وَبَرَكَاتِنَا صَاحِبِ الرَّاتِبِ قُطْبِ اْلأَنْفَاسِ الْحبِيْبِ عُمَرَ بْنِ عَبْدِ الرَّحْمٰنِ الْعَطَّاسِ، ثُمَّ إِلَى رُوْحِ الشَّيْخِ عَلِيٍّ ࣙبْنِ عَبْدِ اللهِ بَارَاسْ، ثُمَّ إِلَى رُوْحِ الْحبِيْبِ عَبْدِ الرَّحْمٰنِ بْنِ عَقِيْلٍ ࣙالْعَطَّاسِ، ثُمَّ إِلَى رُوْحِ الْحبِيْبِ حُسَيْنٍ ࣙبْنِ عُمَرَ الْعَطَّاسِ وَإِخْوَانِهِ، ثُمَّ إِلَى رُوْحِ عَقِيْلٍ وَعَبْدِ اللهِ وَصَالِحٍ ࣙبْنِ عَبْدِ الرَّحْمٰنِ الْعَطَّاسِ، ثُمَّ إِلَى رُوْحِ الْحبِيْبِ عَلِيٍ ࣙبْنِ حَسَنٍ ࣙالْعَطَّاسِ، ثُمَّ إِلَى رُوْحِ الْحبِيْبِ أَحْمَد بْنِ حَسَنٍ ࣙالْعَطَّاسِ وَأُصُوْلِهِمْ وَفُرُوْعِهِمْ وَذَوِى الْحُقُوْقِ عَلَيْهِمْ اَجْمَعِيْنَ، أَنَّ اللهَ يَغْفِرُ لَهُمْ وَيَرْحَمُهُمْ وَيُعْلِيْ دَرَجَاتِهِمْ فِي الْجَنَّةِ وَيَنْفَعُنَا بِأَسْرَارِهِمْ وَأَنْوَارِهِمْ وَعُلُوْمِهِمْ وَنَفَحَاتِهِمْ فِي الدِّيْنِ وَالدُّنْيَا وَاْلاٰخِرَةِ، اَلْفَاتِحَة",
+      "latin": "Alfâtiḫata ila rûḫi wa ḫabîbinâ wa barakâtinâ shâḫibir-râtibi quthbil-anfâsil-ḫabîbi `Umarabni `Abdir-rahmâni al-`aththâs. Tsumma ila rûḫisy-Syaikh `Aliyyi Ibni `Abdillâhi Bârâs, tsumma ila rûḫil-ḫabîbi `Abdir-raḫmâni ibni `Aqîl al-`aththâs. Tsumma ila rûḫîl-ḫabîbi ḫusain ibni `Umar Al-`Aththas wa ikhwânihi, tsumma ila rûḫî `Aqîl wa `Abdillâhi wa shâlihi ibni `Abdar-Raḫmâni Al-`Aththas, tsumma ila rûḫil-ḫabîbi Aḫmad bin Ḫasan Al-`Aththas wa ushulûhim wa furû`ihim wa dzawil-huqûqi `alaihim ajma`îna. Annallâha yaghfiru lahum wa yarḫamuhum wa yu`li darajâtihim fil-jannati wa yanfa`unâ biasrârihim wa anwâriihim wa `ulumihim wa nafatahâtihim fid-dîni wad-dunya wal-akhirati. Al-fâtiḫah…",
+      "translation": "Al-Fatihah kepada ruh tuan, kekasih dan media berkah kita, sang pemiik ratib ini, Quthbil Anfâs al-Habib Umar bin Abdul Rahman al-Attas (membaca surat Al-Fatihah). Untuk ruh Syeikh ‘Ali bin Abdullah Barâs dan kepada Habib Abdurrohman bin Aqil Al-Atthos (membaca surat Al-Fatihah). Kepada ruh habib Husain bin Umar al-Athas dan saudara-saudaranya lalu, kepada ruh Aqil, Abdullah, Shalih bin Abdurrahman al-Athas, Habib Ali bin Hasan al-Athas, Habib Ahmad bin Hasan al-Athas, nenek moyang dan keturunan mereka, dan orang yang mempunyai hak atas mereka semua. Semoga Allah mengampuni, merahmati, dan mengangkatkan derajat mereka di surga, dan semoga Allah memberikan kemanfaatan kepada kami dengan rahasia, cahaya, ilmu dan kebaikan mereka dalam urusan agama, dunia dan akhirat. Al-Fatihah..."
     },
     {
       "no": 30,
-      "arabic": "الْفَاتِحَةْ بِالْقَبُولِ وَتَمَامِ كُلِّ سُولٍ وَمَأْمُولٍ وَصَلَاحِ الشَّأْنِ ظَاهِرًا وَبَاطِنًا فِي الدِّينِ وَالدُّنْيَا وَالْآخِرَةِ ❁ دَافِعَةً لِكُلِّ شَرٍّ جَالِبَةً لِكُلِّ خَيْرٍ لَنَا وَلِوَالِدِينَا وَأَوْلَادِنَا وَأَحْبَابِنَا وَمَشَائِخِنَا فِي الدِّينِ مَعَ اللُّطْفِ وَالْعَافِيَةِ وَعَلَى نِيَّةِ أَنَّ اللَّهَ يُنَوِّرُ قُلُوبَنَا وَقَوَالِبَنَا مَعَ الْهُدَى وَالتُّقَى وَالْعَفَافِ وَالْغِنَى وَالْمَوْتِ عَلَى دِينِ الْإِسْلَامِ وَالْإِيمَانِ بِلَا مِحْنَةٍ وَلَا امْتِحَانٍ بِحَقِّ سَيِّدِ وَلَدِ عَدْنَانَ وَعَلَى كُلِّ نِيَّةٍ صَالِحَةٍ ❁ وَإِلَى حَضْرَةِ النَّبِيِّ مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ ❁ الْفَاتِحَةْ ❁",
-      "latin": "Al-Fātiḥah bi-l-qabūli wa-tamāmi kulli sūlin wa-ma'mūlin wa-ṣalāḥi sh-sha'ni ẓāhiran wa-bāṭinan fī d-dīni wa-d-dunyā wa-l-ākhirati, dāfiʿatan li-kulli sharrin jālibatan li-kulli khayrin lanā wa-li-wālidīnā wa-awlādinā wa-aḥbābinā wa-mashā'ikhinā fī d-dīni maʿa l-luṭfi wa-l-ʿāfiyati wa-ʿalā niyyati anna Llāha yunawwiru qulūbanā wa-qawālibanā, maʿa l-hudā wa-t-tuqā wa-l-ʿafāfi wa-l-ghinā wa-l-mawti ʿalā dīni l-Islāmi wa-l-imāni bi-lā miḥnatin wa-lā mtihānin bi-ḥaqqi sayyidi waladi ʿAdnāna wa-ʿalā kulli niyyatin ṣāliḥatin, wa-ilā ḥaḍrati n-nabiyyi Muḥammadin ṣallā Llāhu ʿalayhi wa-ālihi wa-sallama, al-Fātiḥah.",
-      "translation": "30. May the Fatihah be offered for acceptance, the complete fulfilment of every need and hope, and the rectification of all our affairs, outwardly and inwardly, in religion, this world, and the Hereafter, repelling every evil and bringing every good to us, our parents, our children, our loved ones, and our shaykhs in religion, together with divine gentleness and well-being, and with the intention that Allah illuminate our hearts and bodies, grant us guidance, piety, chastity, self-sufficiency, and death upon the religion of Islam and faith, without tribulation or trial, by the rank of the master of the descendants of Adnan, and for every righteous intention, and may it be offered to the presence of the Prophet Muhammad, may Allah send prayers and peace upon him and his Family. Al-Fatihah."
+      "arabic": "اَلْفَاتِحَةَ إِلَى أَرْوَاحِ الْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِيْنَ وَالْأَئِمَّةِ الرَّاشِدِيْنَ، وَإِلَى أَرْوَاحِ وَالِدِيْنَا وَمَشَايِخِنَا وَذَوِى الْحُقُوْقِ عَلَيْنَا وَعَلَيْهِمْ أَجْمَعِيْنَ، ثُمَّ إِلَى أَرْوَاحِ أَمْوَاتِ أَهْلِ هٰذِهِ الْبَلْدَةِ مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ، أَنَّ اللهَ يَغْفِرُ لَهُمْ وَيَرْحَمُهُمْ وَيُعْلِيْ دَرَجَاتِهِمْ فِي الْجَنَّةِ، وَيُعِيْدُ عَلَيْنَا مِنْ أَسْرَارِهِمْ وَأنْوَارِهِمْ وَعُلُوْمِهِمْ وَبَرَكَاتِهِمْ فِي الدِّيْنِ وَالدُّنْيَا وَاْلاٰخِرَةِ، اَلْفَاتِحَة",
+      "latin": "Al-fâtiḫata ila arwaḫil-auliyâ’i wasy-syuhadâ’i wash-shâlihîna wal-a’immatir-râsyidîna, wa ila arwâhi wâlidînâ wa maysâyikhînâ wa dzawil-ḫuqûqi `alainâ wa `alaihim ajma`îna, tsumma ila arwâhi amwâti ahli hâdzihil-baldati minal-muslimîna wal-muslimâti annallâha yaghfiru lahum wa yarḫamuhuhum wa yu`lî darajâtihim fil-jannati, wa yu`îdu `alainâ min asrarârihim wa anwârihim wa `ulûmihim wa barakâtihim fid-dîni wad-dunyâ wal-âkhiarati, al-fâtiḫâh…",
+      "translation": "Al-Fatihah untuk ruh para wali, para syuhada, orang-orang shalih, para pemimpin yang memberikan petunjuk, para orang tua kami, para guru dan orang memiliki hak pada kami pada mereka semuanya. Kemudian untuk ruh kaum muslimin dan muslimat di dalam daerah ini, semoga Allah mengampuni, merahmati, dan mengangkatkan derajat mereka di surga, dan semoga Allah memberikan kemanfaatan kepada kami dengan rahasia, cahaya, ilmu dan keberkahan mereka dalam hal agama, dunia dan akhirat. Al-Fatihah"
+    },
+    {
+      "no": 31,
+      "arabic": "اَلْفَاتِحَة بِالْقَبُوْلِ وَتَمَامِ كُلِّ سُوْلٍ وَمَأْمُوْلٍ وَصَلَاحِ الشَّأْنِ ظَاهِرًا وَبَاطِنًا فِي الدِّيْنِ وَالدُّنْيَا وَاْلاٰخرَةِ، دَافِعَةً لِكُلِّ شَرٍّ جَالِبَةً لِكُلِّ خَيْرٍ، لَنَا وَلِوَالِدِيْنَا وَأَوْلَادِنَا وَأَحْبَابِنَا وَمَشَايِخِنَا فِي الدِّيْنِ مَعَ اللُّطْفِ وَالْعَافِيَةِ، وَعَلَى نِيَّةِ أَنَّ اللهَ يُنَوِّرُ قُلُوْبَنَا وَقَوَالِبَنَا مَعَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى وَالْمَوْتَ عَلَى دِيْنِ الْإِسْلَامِ وَالْإِيْمَانِ بِلَا مِحْنَةٍ وَلَا امْتِحَانٍ بِحَقِّ سَيِّدِنَا وَلَدِ عَدْنَانَ، وَعَلَى كُلِّ نِيَّةٍ صَالِحَةٍ، وَإِلَى حَضْرَةِ النَّبيِّ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَاٰلِهِ وَسَلَّمَ، اَلْفَاتِحَة",
+      "latin": "Al-Fâtiḫata bil-qabûli wa tamâmi kulli sûlin wa ma’mûlin wa shalâhisy-sya’ni dhâhiran wa bâthinan fid-dîni wad-dunyâ wal-âkhirati, dâfi`atan likulli syarrin jâlibatin likulli khairin, lanâ wa wâlidînâ wa aḫbâbinâ wa masyâyikhinâ fid-dîni ma`al-luthfi wal-`âfiyati, wa `ala niyyati annallâha yunawwiru qulûbana wa qawâlibanâ ma`al-huda wat-tuqa wal-`âfâfa wal-ghina wal-mauta `ala dînil-islâmi wal-îmâni bilâ miḫnatin wa lâmtiḫânin biḫaqqi sayyidinâ waladi 'adnâna, wa `ala kulli niyyatin shâliḫatin, wa ila ḫadlratin-nabiyyi Muḫammadin shallallâhu `alaihi wa âlihi wa sallama, al-fâtihah…",
+      "translation": "Al-Fatihah untuk diterimanya segala amal dan kesempurnaan semua permintaan dan cita-cita, sebagai upaya perbaikan keadaan baik yang lahir mapun yang batin dalam urusan agama, dunia dan akhirat, juga sebagai media penolak semua keburukan dan penarik setiap kebaikan bagi kami, para orang tua, anak-anak, para kekasih, dan para guru agama kami dengan kelembutan dan kesejahteraan, dan dengan niat semoga Allah menyinari hati dan raga kami dengan petunjuk, ketakwaan, pejagaan diri, kecukupan dan kematian dalam keadaan beragama Islam dan beriman tanpa disertai cobaan dan ujian, berkat tuan kami yang menjadi keturunan Adnan serta berdasarkan setiap niat yang baik dan untuk Nabi Muhammad shallallâhu ‘alaihi wa sallam, Al-Fatihah."
+    },
+    {
+      "no": 32,
+      "arabic": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ، حَمْدًا يُوَافِي نِعَمَهُ وَيُكَافِئُ مَزِيْدَهُ، يَا رَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيْمِ سُلْطَانِكَ",
+      "latin": "Bismillâhir-rahmânir-rahîm(i). Al-hamdulillâhi rabbil-âlamîna. ḫamdan yuwâfî wa yukâfi’u mazîdahu, yâ rabbanâ lakal-ḫamdu kamâ yanbaghî lijalâli wajhika wa `adhîmi sulthânika.",
+      "translation": "Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah Tuhan semesta alam. Pujian yang menepati nikmat-nikmatnya dan mencukupi kelebihannya. Ya Tuhan kami, hanya bagi-Mu segala puji sebagaimana yang layak untuk keagungan-Mu dan keagungan kerajaan-Mu."
+    },
+    {
+      "no": 33,
+      "arabic": "سُبْحَانَكَ لَا نُحْصِي ثَنَاءً عَلَيْكَ أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ، فَلَكَ الْحَمْدُ حَتَّى تَرْضَى، وَلَكَ الْحَمْدُ إِذَا رَضِيْتَ، وَلَكَ الْحَمْدُ بَعْدَ الرِّضَى",
+      "latin": "Subḫânaka lâ nuhsji tsanâ’an `alaika anta kamâ atsnaita `ala nafsika falakal-ḫamdu ḫatta tardla wa lakal-ḫamdu idzâ râdlaita wa lakal-ḫamdu ba`dar-ridla",
+      "translation": "Mahasuci Engkau, kami tidak dapat menghitung pujaan bagi-Mu sebagaimana Engkau memuji Dzat-Mu sendiri. Hanya bagi-Mu segala puji hingga Engkau ridha, hanya milik-Mu segala puji ketika Engkau sudah meridhainya, dan hanya milik-Mu segala puji setelah ridha."
+    },
+    {
+      "no": 34,
+      "arabic": "اَللّٰهُمَّ صَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ فِي الْأَوَّلِيْنَ، وَصَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ فِي الْاٰخِرِيْنَ، وَصَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ فِيْ كُلِّ وَقْتٍ وَحِيْنٍ، وَصَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ فِي الْمَلَإِ الْأَعْلَى إِلَى يَوْمِ الدِّيْنِ، وَصَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ حَتَّى تَرِثَ الْأَرْضَ وَمَنْ عَلَيْهَا وَأَنْتَ خَيْرُ الْوَارِثِيْنَ",
+      "latin": "Allâhumma shalli wa sallim `ala sayyidinâ Muḫammadin fil-awwalîna wa shalli wa sallim `ala sayyidinâ Muḫammadin fil-âkhirîna, wa shalli wa sallim `ala sayyidinâ Muḫammadin fi kulli waqtin wa hîn, wa shalli wa sallim `ala sayyidinâ Muḫammadin fil-mala’il-a`la ila yaumid-dîni, wa shalli wa sallim `ala sayyidinâ Muḫammadin ḫatta taritsal-ardla wa man `alaihâ wa anta Khairul-wâritsîn(a).",
+      "translation": "Ya Allah, limpahkan rahmat dan keselamatan untuk junjungan kami Baginda Muhammad bersama orang-orang yang awal, limpahkan rahmat dan keselamatan untuk junjungan kami Baginda Muhammad bersama orang-orang yang akhir, limpahkan rahmat dan keselamatan untuk junjungan kami Baginda Muhammad pada segala macam waktu dan keadaan, limpahkan rahmat dan keselamatan untuk junjungan kami Baginda Muhammad di alam yang tinggi sampai datangnya hari kiamat, limpahkan rahmat dan keselamatan untuk junjungan kami Baginda Muhammad sampai Engkau mewarisi bumi dan siapa pun yang berada di atasnya, Engkau adalah sebaik-baik Dzat yang mewarisi."
+    },
+    {
+      "no": 35,
+      "arabic": "اَللّٰهُمَّ إِنَّا نَسْتَحْفِظُكَ وَنَسْتَوْدِعُكَ أَدْيَانَنَا وَأَنْفُسَنَا وَأَمْوَالَنَا وَأَهْلَنَا وَكُلَّ شَيْءٍ أَعْطَيْتَنَا",
+      "latin": "Allâhumma innâ nastahfidhuka wa nastaudi`uka adyânanâ wa anfusanâ wa amwâlanâ wa ahlanâ wa kulla syai’in a`thaitanâ.",
+      "translation": "Ya Allah, sesungguhnya kami memohon penjagaan-Mu dan kami titipkan kepada-Mu agama, diri, harta, keluarga kami dan segala sesuatu yang Engkau berikan kepada kami."
+    },
+    {
+      "no": 36,
+      "arabic": "اَللّٰهُمَّ اجْعَلْنَا وَإِيَّاهُمْ فِيْ كَنَفِكَ وَأَمَانِكَ وَعِيَاذِكَ مِنْ كُلِّ شَيْطَانٍ مَرِيْدٍ وَجَبَّارٍ عَنِيْدٍ وَذِيْ عَيْنٍ وَذِيْ بَغْيٍ وَذِيْ حَسَدٍ وَمِنْ شَرِّ كُلِّ ذِيْ شَرٍّ، إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ",
+      "latin": "Allâhummaj`alnâ wa iyyâhum fî kanafika wa amânika wa `iyâdzika min kulli syaithânin marîdin wa jabbârin `anîdin wa dzî `ainin wa dzî baghyin wa dzî ḫasadin wa min syarri kulli dzi syarrin innaka `alâ kulli syai’in qadîr(un).",
+      "translation": "Ya Allah, jadikanlah kami dan mereka berada di dalam pengawasan-Mu, keamanan-Mu, dan perlindungan-Mu, dari setiap setan durhaka yang selalu menindas, dari penyakit ‘ain, dari orang yang dengki, dari orang yang hasut, dan dari tiap-tiap kejahatan orang yang jahat. Sesungguhnya Engkau Maha Berkuasa atas segala sesuatu."
+    },
+    {
+      "no": 37,
+      "arabic": "اَللّٰهُمَّ جَمِّلْنَا بِالْعَافِيَةِ وَالسَّلَامَةِ، وَحَقِّقْنَا بِالتَّقْوَى وَالْاِسْتِقَامَةِ وَأَعِذْنَا مِنْ مُوْجِبَاتِ النَّدَامَةِ فِي الْحَالِ وَالْمَاٰلِ، إِنَّكَ سَمِيْعُ الدُّعَاءِ",
+      "latin": "Allâhumma jammilnâ bil`âfiyati was-salâmati, wa haqqiqnâ bit-taqwa wal-istiqâmati wa a`idznâ min mûjibâtin-nadâmati fil-hâli wal-mâli innaka samîud-du`â.",
+      "translation": "Ya Allah, indahkan pribadi kami dengan kesejahteraan dan keselamatan, wujudkan kepada kami untuk benar-benar bisa bertakwa dan istiqamah. Lindungi kami dari hal-hal yang bisa mengakibatkan penyesalan baik seketika maupun di kemudian hari. Sesungguhnya Engkau adalah Dzat yang Maha Mendengar doa."
+    },
+    {
+      "no": 38,
+      "arabic": "وَصَلِّ اللّٰهُمَّ بِجَلَالِكَ وَجَمَالِكَ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ أَجْمَعِيْنَ، وَارْزُقْنَا كَمَالَ الْمُتَابَعَةِ لَهُ ظَاهِرًا وَبَاطِنًا يَا أَرْحَمَ الرَّاحِمِيْنَ",
+      "latin": "Wa shalli allâhumma bijalâlika wajamâlika `ala sayyidinâ Muḫammadin wa `ala âlihi wa shaḫbihi ajma`îna. Warzuqnâ kamâlal-mutâba`ati lahu dhâhiran wa bâthinan yâ arḫamar-râḫimîn(a).",
+      "translation": "Ya Allah limpahkan rahmat dengan keagungan dan keindahan-Mu untuk junjungan kami Baginda Muhammad beserta keluarga dan sahabatnya semua. Berikan kami anugerah rezeki berupa kesempurnaan dalam mengikuti beliau secara lahir batin, wahai Dzat yang paling mengasihi di antara para pengasih."
+    },
+    {
+      "no": 39,
+      "arabic": "بِفَضْلِ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُوْنَ، وَسَلَامٌ عَلَى الْمُرْسَلِيْنَ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
+      "latin": "Bifadl-li subḫâna rabbika rabbil-`izzati `ammâ yashifûna wa salâmun `alal-mursalîna wal-ḫamdulillâhi rabbil-`alamîna.",
+      "translation": "Dengan keutamaan Mahasuci Tuhanmu, Tuhan yang Mahamulia dari segala apa pun yang mereka sifatkan. Kesejahhteraan atas para Rasul. Segala puji bagi Allah Tuhan semesta alam."
+    }
+  ],
+  "aydrus": [
+    {
+      "no": 1,
+      "arabic": "اَلْفَاتِحَةُ إِلَى رُوْحِ صَاحِبِ هٰذَا الرَّاتِبِ وَإِلَى حَضْرَةِ النَّبِيِّ سَيِّدِنَا مُحَمَّدٍ ﷺ",
+      "latin": "Al-Fâtihah ilâ rûhi shâhibi hâdzar râtib, wa ilâ hadhratin nabiyyi sayyidina muḫammadin shallallâhu ‘alaihi wasallam",
+      "translation": "Al-Fatihah untuk ke hadirat ruh penyusun ratib ini, dan kehadirat junjungan kami Baginda Nabi Muhammad ﷺ"
+    },
+    {
+      "no": 2,
+      "arabic": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ، الرَّحْمٰنِ الرَّحِيْمِۙ، مٰلِكِ يَوْمِ الدِّيْنِۗ، اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ، اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَۙ، صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ",
+      "latin": "Bismillâhir-raḫmânir-raḫîm(i), al-ḫamdu lillâhi rabbil-`âlamîn, ar-raḫmânir-raḫîm, mâliki yaumid-dîn, iyyâka na`budu wa iyyâka nasta`în, ihdinâsh-shirâtal-mustaqîm, shirâtal ladhîna an`amta `alaihim ghairil-maghdhûbi `alaihim wa lâdl-dlallîn. Âmîn",
+      "translation": "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah, Tuhan semesta alam. Yang Maha Pengasih lagi Maha Penyayang. Pemilik hari Pembalasan. Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan. Bimbinglah kami ke jalan yang lurus. (Yaitu) jalan orang-orang yang telah Engkau beri nikmat, bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) orang-orang yang sesat."
+    },
+    {
+      "no": 3,
+      "arabic": "الۤــــــمّۤۚ، ذٰلِكَ الْكِتٰبُ لَا رَيْبَۛ فِيْهِۛ هُدًى لِّلْمُتَّقِيْنَۙ، الَّذِيْنَ يُؤْمِنُوْنَ بِالْغَيْبِ وَيُقِيْمُوْنَ الصَّلٰوةَ وَمِمَّا رَزَقْنٰهُمْ يُنْفِقُوْنَۙ، وَالَّذِيْنَ يُؤْمِنُوْنَ بِمَآ اُنْزِلَ اِلَيْكَ وَمَآ اُنْزِلَ مِنْ قَبْلِكَۚ وَبِالْاٰخِرَةِ هُمْ يُوْقِنُوْنَۗ، اُولٰۤىِٕكَ عَلٰى هُدًى مِّنْ رَّبِّهِمْۙ وَاُولٰۤىِٕكَ هُمُ الْمُفْلِحُوْنَ",
+      "latin": "Bismillâhir-rahmânir-rahîm(i), Alif Lâm Mîm, dzâlikal-kitâbu lâ raiba fîhi, hudal-lilmuttaqîn, al-ladzîna yu’minûna bil-ghaibi wa yuqîmûnash-shalâta wa mimmâ razaqnâhum yunfiqûn, wal-ladzîna yu’minûna bimâ unzila ilaika wa mâ unzila min qablika, wa bil-âkhirati hum yûqinûn, ulâ'ika `alâ hudam mir rabbihim wa ulâ'ika humul-mufliḫûn.",
+      "translation": "Alif Lâm Mîm. Kitab (Al-Qur’an) ini tidak ada keraguan di dalamnya; (ia merupakan) petunjuk bagi orang-orang yang bertakwa. (Yaitu) orang-orang yang beriman pada yang gaib, menegakkan salat, dan menginfakkan sebagian rezeki yang Kami anugerahkan kepada mereka, dan mereka yang beriman pada (Al-Qur’an) yang diturunkan kepadamu (Nabi Muhammad) dan (kitab-kitab suci) yang telah diturunkan sebelum engkau dan mereka yakin akan adanya akhirat. Merekalah yang mendapat petunjuk dari Tuhannya dan mereka itulah orang-orang yang beruntung. (QS al-Baqarah: 1-5)"
+    },
+    {
+      "no": 4,
+      "arabic": "وَإِلٰهُكُمْ إِلٰهٌ وَّاحِدٌ لَا إِلٰهَ إِلَّا هُوَ الرَّحْمٰنُ الرَّحِيمُ",
+      "latin": "Wa ilâhukum ilâhuw wâḫidul lâ ilâha illa Huwar-raḫmânur-raḫîm",
+      "translation": "Dan Tuhan kalian adalah Tuhan yang maha esa. Tiada tuhan yang layak disembah kecuali Dia yang maha pengasih lagi maha penyayang."
+    },
+    {
+      "no": 5,
+      "arabic": "اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّوْمُ ەۚ لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌۗ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِۗ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖۗ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَاۤءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَۚ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ",
+      "latin": "Allahu lâ ilâha illa huwal-ḫayyul-qayyûm(u). Lâ ta’khudhuhû sinatuw wa lâ naûm(u). Lahû mâ fis-samâwâti wa mâ fil-ardl. Man dzal ladzî yasyfa’u ‘indahû illâ bi idznih(i). Ya'lamu mâ baina aidîhim wa mâ khalfahum. Wa lâ yuḫithûna bi syai’in min ‘ilmihî illâ bimâ syâ’a wasi’a kursiyyuhus-samawâti wal-ardl. Wa lâ ya’ûduhu ḫifdhuhumâ wahuwal-‘aliyyul-adhîm",
+      "translation": "Allah, tidak ada tuhan selain Dia, Yang Mahahidup lagi terus-menerus mengurus (makhluk-Nya). Dia tidak dilanda oleh kantuk dan tidak (pula) oleh tidur. Milik-Nyalah apa yang ada di langit dan apa yang ada di bumi. Tidak ada yang dapat memberi syafaat di sisi-Nya tanpa izin-Nya. Dia mengetahui apa yang ada di hadapan mereka dan apa yang ada di belakang mereka. Mereka tidak mengetahui sesuatu apa pun dari ilmu-Nya, kecuali apa yang Dia kehendaki. Kursi-Nya (ilmu dan kekuasaan-Nya) meliputi langit dan bumi. Dia tidak merasa berat memelihara keduanya. Dialah yang Mahatinggi lagi Mahaagung. (QS al-Baqarah: 255)"
+    },
+    {
+      "no": 6,
+      "arabic": "لِلّٰهِ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِۗ وَاِنْ تُبْدُوْا مَا فِيْٓ اَنْفُسِكُمْ اَوْ تُخْفُوْهُ يُحَاسِبْكُمْ بِهِ اللّٰهُۗ فَيَغْفِرُ لِمَنْ يَّشَاۤءُ وَيُعَذِّبُ مَنْ يَّشَاۤءُۗ وَاللّٰهُ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ، اٰمَنَ الرَّسُوْلُ بِمَآ اُنْزِلَ اِلَيْهِ مِنْ رَّبِّهٖ وَالْمُؤْمِنُوْنَۗ كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰۤىِٕكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖۗ لَا نُفَرِّقُ بَيْنَ اَحَدٍ مِّنْ رُّسُلِهٖۗ وَقَالُوْا سَمِعْنَا وَاَطَعْنَا غُفْرَانَكَ رَبَّنَا وَاِلَيْكَ الْمَصِيْرُ، لَا يُكَلِّفُ اللّٰهُ نَفْسًا اِلَّا وُسْعَهَاۗ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْۗ رَبَّنَا لَا تُؤَاخِذْنَآ اِنْ نَّسِيْنَآ اَوْ اَخْطَأْنَاۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ اِصْرًا كَمَا حَمَلْتَهٗ عَلَى الَّذِيْنَ مِنْ قَبْلِنَاۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهٖۚ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+      "latin": "lillâhi mâ fis-samâwâti wa mâ fil-ardl, wa in tubdû mâ fî anfusikum au tukhfûhu yuḫâsibkum bihillâh, fa yaghfiru limay yasyâ'u wa yu‘adzdzibu may yasyâ', wallâhu ‘alâ kulli syai'ing qadîr, âmanar-rasûlu bimâ unzila ilaihi mir rabbihî wal-mu'minûn, kullun âmana billâhi wa malâ'ikatihî wa kutubihî wa rusulih, lâ nufarriqu baina aḫadim mir rusulih, wa qâlû sami‘nâ wa atha‘nâ ghufrânaka rabbanâ wa ilaikal-mashîr. lâ yukallifullâhu nafsan illâ wus‘ahâ, lahâ mâ kasabat wa ‘alaihâ maktasabat, rabbanâ lâ tu'âkhidznâ in nasînâ au akhtha'nâ, rabbanâ wa lâ taḫmil ‘alainâ ishrang kamâ ḫamaltahû ‘alalladzîna ming qablinâ, rabbanâ wa lâ tuḫammilnâ mâ lâ thâqata lanâ bih, wa‘fu ‘annâ, waghfir lanâ, war-ḫamnâ, anta maulânâ fanshurnâ ‘alal-qaumil-kâfirîn",
+      "translation": "Milik Allahlah apa yang ada di langit dan apa yang ada di bumi. Jika kamu menyatakan apa yang ada di dalam hatimu atau kamu menyembunyikannya, niscaya Allah memperhitungkannya bagimu. Dia mengampuni siapa saja yang Dia kehendaki dan mengazab siapa pun yang Dia kehendaki. Allah Mahakuasa atas segala sesuatu. Rasul (Muhammad) beriman pada apa (Al-Qur’an) yang diturunkan kepadanya dari Tuhannya, demikian pula orang-orang mukmin. Masing-masing beriman kepada Allah, malaikat-malaikat-Nya, kitab kitab-Nya, dan rasul-rasul-Nya. (Mereka berkata,) “Kami tidak membeda-bedakan seorang pun dari rasul-rasul-Nya.” Mereka juga berkata, “Kami dengar dan kami taat. Ampunilah kami, wahai Tuhan kami. Hanya kepada-Mu tempat (kami) kembali.” Allah tidak membebani seseorang, kecuali menurut kesanggupannya. Baginya ada sesuatu (pahala) dari (kebajikan) yang diusahakannya dan terhadapnya ada (pula) sesuatu (siksa) atas (kejahatan) yang diperbuatnya. (Mereka berdoa,) “Wahai Tuhan kami, janganlah Engkau hukum kami jika kami lupa atau kami salah. Wahai Tuhan kami, janganlah Engkau bebani kami dengan beban yang berat sebagaimana Engkau bebankan kepada orang-orang sebelum kami. Wahai Tuhan kami, janganlah Engkau pikulkan kepada kami apa yang tidak sanggup kami memikulnya. Maafkanlah kami, ampunilah kami, dan rahmatilah kami. Engkaulah pelindung kami. Maka, tolonglah kami dalam menghadapi kaum kafir.” (QS al-Baqarah: 284-286)"
+    },
+    {
+      "no": 7,
+      "arabic": "لَاإِلٰهَ إِلَّا اللهُ، لَاإِلٰهَ إِلَّا اللهُ، لَاإِلٰهَ إِلَّا اللهُ، مُحَمَّـدٌ رَسُوْلُ اللهِ ×٣",
+      "latin": "Lâ ilâha illallâh, lâ ilâha illallâh, lâ ilâha illallâh, muḫammadur rasûlullâh 3x",
+      "translation": "Tiada Tuhan selain Allah. Tiada Tuhan selain Allah. Tiada Tuhan selain Allah. Mahammad adalah utusan Allah."
+    },
+    {
+      "no": 8,
+      "arabic": "سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيْمِ ×٣",
+      "latin": "Subḫânallâh wa biḫamdihi, subḫânallâhil-adhîm(i) 3x",
+      "translation": "Mahasuci Allah dan dengan pujian-Nya. Mahasuci Allah yang Mahaagung."
+    },
+    {
+      "no": 9,
+      "arabic": "سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ وَبِحَمْدِهِ ×٣",
+      "latin": "Subḫânallâh wa biḫamdihi, subhânallâh wa biḫamdihi, subhânallâh wa biḫamdihi 3x",
+      "translation": "Mahasuci Allah dan dengan pujian-Nya. Mahasuci Allah dan dengan pujian-Nya. Mahasuci Allah dan dengan pujian-Nya."
+    },
+    {
+      "no": 10,
+      "arabic": "سُبْحَانَ اللهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ ×٣",
+      "latin": "Subḫânallâh wal ḫamdulillâh wa lâ ilâha illallâhu wallâhu akbar x3",
+      "translation": "Mahasuci Allah. Segala puji bagi Allah. Tiada Tuhan selain Allah. Allah Mahabesar."
+    },
+    {
+      "no": 11,
+      "arabic": "اَلْحَمْدُ لِلّٰهِ، اَلْحَمْدُ لِلّٰهِ، اَلْحَمْدُ لِلّٰهِ، اَلشُّكْرُ لِلّٰهِ ×٣",
+      "latin": "Alḫamdulillâh alḫamdulillâh alḫamdulillâh asy-syukru lillâh x3",
+      "translation": "Segala puji bagi Allah. Segala puji bagi Allah. Segala puji bagi Allah. Segala syukur bagi Allah."
+    },
+    {
+      "no": 12,
+      "arabic": "أَسْتَغْفِرُ اللهَ، أَسْتَغْفِرُ اللهَ، أَسْتَغْفِرُ اللهَ، وَأَتُوْبُ إِلَى اللهِ ×٣",
+      "latin": "Astaghfirullâh astaghfirullâh astaghfirullâh wa atûbu ilallâh x3",
+      "translation": "Aku memohon ampun kepada Allah. Aku memohon ampun kepada Allah. Aku memohon ampun kepada Allah. Aku bertaubat kepada Allah."
+    },
+    {
+      "no": 13,
+      "arabic": "أَشْهَدُ أَنْ لَاإِلٰهَ إِلَّا اللهُ، أَسْتَغْفِرُ اللهَ، أَسْأَلُكَ الْجَنَّةَ، وَأَعُوْذُبِكَ مِنَ النَّارِ ×٣",
+      "latin": "Asyhadu al-lâ ilâha illallâhu, astaghfirullâha, as-alukal jannata, wa a‘ûdzubika minan nâr 3x",
+      "translation": "Aku bersaksi bahwa tiada Tuhan selain Allah. Aku memohon ampun kepada Allah. Aku memohon kepada-Mu surga dan berlindung kepada-Mu dari (siksa) neraka."
+    },
+    {
+      "no": 14,
+      "arabic": "يَا لَطِيْفًا بِخَلْقِهِ يَا عَلِيْمًا بِخَلْقِهِ يَا خَبِيْرًا بِخَلْقِهِ اُلْطُفْ بِنَا يَا لَطِيْفُ يَا عَلِيْمُ يَا خَبِيْرُ ×٣",
+      "latin": "Yâ lathîfan bi khalqih yâ khabîran bi khalqih ulthuf bi nâ yâ lathîfu yâ ‘alîmu yâ khabîru 3x",
+      "translation": "Yang Mahalembut terhadap makhluk-Nya, Yang Maha Mengetahui terhadap makhluk-Nya, Yang Maha Mengamati terhadap makhluk-Nya, berlemah lembutlah kepada kami Yang Mahalembut, Yang Maha Mengetahui, Yang Maha Mengamati"
+    },
+    {
+      "no": 15,
+      "arabic": "أَلَا يَا اَلله بِنَظْرَةْ ۞ مِنَ الْعَيْنِ الرَّحِيْمَةْ \nتُدَاوِيْ كُلَّ مَابِيْ ۞ مِنْ أَمْرَاضٍ سَقِيْمَةٍ ×٣",
+      "latin": "Alâ yâ Allâhu binadhrah minal ‘aini rahîmah\nTudâwî kulla ma bî min ‘Amradhin saqîmah 3x",
+      "translation": "Wahai Allah dengan sebab pandangan-Mu yang penuh kasih sayang\nEngkau sembuhkan segala yang menimpa diriku, dari segala macam penyakit"
+    },
+    {
+      "no": 16,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ اَللّٰهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nAllâhumma shalli ‘alaihi wasallim",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah kepadanya rahmat dan keselamatan"
+    },
+    {
+      "no": 17,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ صَلِّ عَلَيْهِ وَسَلِّمْ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi shalli ‘alaihi wasallim",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah rahmat dan keselamatan"
+    },
+    {
+      "no": 18,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ صَلِّ عَلَيْهِ وَاٰلِهِ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi shalli ‘alaihi wa âlih",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah rahmat kepada Nabi ﷺ dan keluarganya"
+    },
+    {
+      "no": 19,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ عَلَى النَّبِيِّنَ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi shalli ‘alan nabiyyîn",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah rahmat kepada para Nabi"
+    },
+    {
+      "no": 20,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَارْضَ عَنِ الصَّحَـابَةِ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi wardla ‘anish shaḫâbah",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah keridhaan kepada para sahabat Nabi"
+    },
+    {
+      "no": 21,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَارَبِّ وَارْضَ عَنِ السُّــــلَالَةِ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi wardla ‘anis-sulâlah",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah keridhaan kepada anak keturunannya"
+    },
+    {
+      "no": 22,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَارْضَ عَنِ الْمَشَــايِخِ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi wardla ‘anil masyâyikh",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah keridhaan kepada para guru"
+    },
+    {
+      "no": 23,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَارْضَ عَنِ الْأَئِمَّةِ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi wardla ‘anil a-immah",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah keridhaan kepada para pemimpin"
+    },
+    {
+      "no": 24,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَارْحَــــمْ وَالِدِيْنَـــــا",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi warḫam wâlidînâ",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah kasih sayang kepada orang tua kami"
+    },
+    {
+      "no": 25,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَارْحَــــمْ كُلَّ مُسْــــلِمٍ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi warḫam kulla muslim",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah kasih sayang kepada tiap Muslim"
+    },
+    {
+      "no": 26,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَارْحَــــمْ كُلَّ مُذْنِبٍ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi warḫam kulla mudznib",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah kasih sayang kepada tiap pendosa"
+    },
+    {
+      "no": 27,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَاغْفِــرْ لِيْ ذُنُوْبِيْ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi waghfir lî dzunûbî",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb ampunilah dosa-dosaku"
+    },
+    {
+      "no": 28,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَاسْتُرْ لِيْ عُيُوْبِيْ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi wastur lî ‘uyûbî",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb tutupilah aib-aib kami"
+    },
+    {
+      "no": 29,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَاكْشِفْ لِي كُرُوْبِيْ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi waksyif lî kurubî",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb lepaskanlah kesulitan kami"
+    },
+    {
+      "no": 30,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَاكْـفِ كُلَّ مُؤْذِيْ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi wakfi kulla mu’dzî",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb hentikanlah setiap orang yang menyakiti hamba"
+    },
+    {
+      "no": 31,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَاصْلِحْ كُلَّ مُصْلِحٍ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi washliḫ kulla muslih",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah kebaikan setiap orang yang menciptakan perbaikan"
+    },
+    {
+      "no": 32,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَارْحَــــمْنَا جَمِيْعًا",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi warḫamnâ jamî’an",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb berilah kasih sayang kepada kami semuanya"
+    },
+    {
+      "no": 33,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ ۞ يَا رَبِّ وَارْحَــــمْنَا بِرَحْمَتِكَ",
+      "latin": "Allâhuma shalli ‘alâ Muḫammad\nYâ rabbi warḫamnâ bi raḫmatika",
+      "translation": "Ya Allah rahmatilah Nabi Muhammad ﷺ\nYa Rabb kasih sayangilah kami dengan rahmat-Mu"
+    },
+    {
+      "no": 34,
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلَى حَبِيْبِكَ سَيِّدِنَا مُحَمَّدٍ وَاٰلِهِ وَصَحْبِهِ وَسَلِّمْ",
+      "latin": "Allâhumma shalli `ala ḫabîbika sayyidinâ muḫammadin wa âlihi wa shaḫbihi wa sallim",
+      "translation": "Ya Allah, limpahkan rahmat takzim dan keselamatan kepada kekasih-Mu, pemimpin kami, Nabi Muhammad ﷺ, berikut keluarga dan sahabatnya."
     }
   ],
   "barzanji": [

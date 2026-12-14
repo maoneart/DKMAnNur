@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import id.maoneart.dkmannur.quran.QuranScreen
+import id.maoneart.dkmannur.maulid.MaulidRatibMode
 import id.maoneart.dkmannur.maulid.MaulidRatibScreen
 import id.maoneart.dkmannur.kitab.KitabScreen
 import id.maoneart.dkmannur.tasbih.TasbihScreen
@@ -137,6 +138,7 @@ fun DkmMainScreen() {
     var showAllMenusScreen by remember { mutableStateOf(false) }
     var showQiblaDirect by remember { mutableStateOf(false) }
     var showTasbihScreen by remember { mutableStateOf(false) }
+    var showRatibScreen by remember { mutableStateOf(false) }
     var showMaulidScreen by remember { mutableStateOf(false) }
     var showKitabScreen by remember { mutableStateOf(false) }
     var showWiridScreen by remember { mutableStateOf(false) }
@@ -224,7 +226,11 @@ fun DkmMainScreen() {
                 showAllMenusScreen = false
                 showTasbihScreen = true
             }
-            "maulid_ratib" -> {
+            "ratib" -> {
+                showAllMenusScreen = false
+                showRatibScreen = true
+            }
+            "maulid", "maulid_ratib" -> {
                 showAllMenusScreen = false
                 showMaulidScreen = true
             }
@@ -307,8 +313,19 @@ fun DkmMainScreen() {
         return
     }
 
+    if (showRatibScreen) {
+        MaulidRatibScreen(
+            mode = MaulidRatibMode.RATIB,
+            onBackToHome = { showRatibScreen = false }
+        )
+        return
+    }
+
     if (showMaulidScreen) {
-        MaulidRatibScreen(onBackToHome = { showMaulidScreen = false })
+        MaulidRatibScreen(
+            mode = MaulidRatibMode.MAULID,
+            onBackToHome = { showMaulidScreen = false }
+        )
         return
     }
 
