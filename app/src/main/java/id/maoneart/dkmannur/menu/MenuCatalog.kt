@@ -30,15 +30,6 @@ object MenuCatalog {
     val allMenus: List<DkmMenuItem> = listOf(
         // Ibadah & Al-Qur'an
         DkmMenuItem(
-            id = "quran",
-            gridLabel = "Al-Qur'an\nDigital",
-            fullTitle = "Al-Qur'an Digital",
-            category = MenuCategory.IBADAH,
-            icon = Icons.Rounded.MenuBook,
-            bgBrush = Brush.linearGradient(listOf(Color(0xFF10A884), Color(0xFF0A7D61))),
-            accentColor = Color(0xFF0A7D61)
-        ),
-        DkmMenuItem(
             id = "prayer",
             gridLabel = "Jadwal\nSholat",
             fullTitle = "Jadwal Sholat",
@@ -55,15 +46,6 @@ object MenuCatalog {
             icon = Icons.Rounded.Explore,
             bgBrush = Brush.linearGradient(listOf(Color(0xFF14B8A6), Color(0xFF0F766E))),
             accentColor = Color(0xFF0F766E)
-        ),
-        DkmMenuItem(
-            id = "calendar",
-            gridLabel = "Kalender\nHijriah",
-            fullTitle = "Kalender Hijriah",
-            category = MenuCategory.IBADAH,
-            icon = Icons.Rounded.CalendarMonth,
-            bgBrush = Brush.linearGradient(listOf(Color(0xFFFF5C8A), Color(0xFFE02B5F))),
-            accentColor = Color(0xFFE02B5F)
         ),
         DkmMenuItem(
             id = "hadis",
@@ -223,12 +205,12 @@ object MenuCatalog {
     )
 
     val defaultShortcutIds = listOf(
-        "quran",
         "ratib",
         "maulid",
         "kitab",
+        "wirid_tahlil",
         "prayer",
-        "calendar",
+        "tasbih",
         "media_share"
     )
 

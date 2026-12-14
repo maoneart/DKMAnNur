@@ -49,11 +49,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.EventNote
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Mosque
-import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -191,18 +191,8 @@ fun DkmMainScreen() {
         }
     }
 
-    if (showQuranScreen) {
-        QuranScreen(onBackToHome = { showQuranScreen = false })
-        return
-    }
-
     if (showPrayerScreen) {
         PrayerScheduleScreen(onBackToHome = { showPrayerScreen = false })
-        return
-    }
-
-    if (showCalendarScreen) {
-        HijriCalendarScreen(onBackToHome = { showCalendarScreen = false })
         return
     }
 
@@ -216,10 +206,6 @@ fun DkmMainScreen() {
 
     val handleMenuAction: (DkmMenuItem) -> Unit = { menu ->
         when (menu.id) {
-            "quran" -> {
-                showAllMenusScreen = false
-                showQuranScreen = true
-            }
             "prayer" -> {
                 showAllMenusScreen = false
                 showPrayerScreen = true
@@ -271,10 +257,6 @@ fun DkmMainScreen() {
             "pengurus" -> {
                 showAllMenusScreen = false
                 profileInitialTab = 1
-            }
-            "calendar" -> {
-                showAllMenusScreen = false
-                showCalendarScreen = true
             }
             "video" -> {
                 val ytUrl = "https://youtube.com/@an-nurmediacenter813?si=PyaXKczC6vaLJBWz"
@@ -359,19 +341,32 @@ fun DkmMainScreen() {
     val handleBottomNavClick: (String, ImageVector) -> Unit = { tabName, icon ->
         when (tabName) {
             "Beranda" -> {
+                showCalendarScreen = false
+                showQuranScreen = false
                 showKegiatanScreen = false
                 profileInitialTab = null
             }
+            "Kalender" -> {
+                showQuranScreen = false
+                showKegiatanScreen = false
+                profileInitialTab = null
+                showCalendarScreen = true
+            }
             "Al-Qur'an" -> {
+                showCalendarScreen = false
                 showKegiatanScreen = false
                 profileInitialTab = null
                 showQuranScreen = true
             }
             "Kegiatan" -> {
+                showCalendarScreen = false
+                showQuranScreen = false
                 profileInitialTab = null
                 showKegiatanScreen = true
             }
             "Profil Masjid" -> {
+                showCalendarScreen = false
+                showQuranScreen = false
                 showKegiatanScreen = false
                 profileInitialTab = 0
             }
@@ -382,6 +377,50 @@ fun DkmMainScreen() {
                 EmeraldDeep
             )
         }
+    }
+
+    if (showCalendarScreen) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            HijriCalendarScreen(onBackToHome = { showCalendarScreen = false })
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+            ) {
+                DkmBottomNavBar(
+                    activeTab = "Kalender",
+                    onTabClick = handleBottomNavClick
+                )
+            }
+            if (activeComingSoon != null) {
+                ComingSoonDialog(
+                    feature = activeComingSoon!!,
+                    onDismiss = { activeComingSoon = null }
+                )
+            }
+        }
+        return
+    }
+
+    if (showQuranScreen) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            QuranScreen(
+                onBackToHome = { showQuranScreen = false },
+                bottomBar = {
+                    DkmBottomNavBar(
+                        activeTab = "Al-Qur'an",
+                        onTabClick = handleBottomNavClick
+                    )
+                }
+            )
+            if (activeComingSoon != null) {
+                ComingSoonDialog(
+                    feature = activeComingSoon!!,
+                    onDismiss = { activeComingSoon = null }
+                )
+            }
+        }
+        return
     }
 
     if (showKegiatanScreen) {
@@ -1313,13 +1352,13 @@ private fun DkmBottomNavBar(
                     onClick = { onTabClick("Beranda", Icons.Rounded.Home) }
                 )
 
-                // Tab 2: Kajian
+                // Tab 2: Kalender Hijriah
                 BottomNavItem(
-                    label = "Kajian",
-                    icon = if (activeTab == "Kajian") Icons.Rounded.PlayCircle else Icons.Outlined.PlayCircle,
-                    selected = activeTab == "Kajian",
+                    label = "Kalender",
+                    icon = if (activeTab == "Kalender") Icons.Rounded.CalendarMonth else Icons.Outlined.CalendarMonth,
+                    selected = activeTab == "Kalender",
                     modifier = Modifier.weight(1f),
-                    onClick = { onTabClick("Kajian", Icons.Rounded.PlayCircle) }
+                    onClick = { onTabClick("Kalender", Icons.Rounded.CalendarMonth) }
                 )
 
                 // Tab 3: Al-Qur'an Digital
@@ -1334,10 +1373,10 @@ private fun DkmBottomNavBar(
                 // Tab 4: Kegiatan
                 BottomNavItem(
                     label = "Kegiatan",
-                    icon = if (activeTab == "Kegiatan") Icons.Rounded.CalendarMonth else Icons.Outlined.CalendarToday,
+                    icon = if (activeTab == "Kegiatan") Icons.Rounded.EventNote else Icons.Outlined.EventNote,
                     selected = activeTab == "Kegiatan",
                     modifier = Modifier.weight(1f),
-                    onClick = { onTabClick("Kegiatan", Icons.Rounded.CalendarMonth) }
+                    onClick = { onTabClick("Kegiatan", Icons.Rounded.EventNote) }
                 )
 
                 // Tab 5: Profil Masjid

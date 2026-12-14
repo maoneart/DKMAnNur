@@ -195,7 +195,10 @@ private suspend fun fetchWordByWordSurah(
 }
 
 @Composable
-fun QuranScreen(onBackToHome: () -> Unit) {
+fun QuranScreen(
+    onBackToHome: () -> Unit,
+    bottomBar: @Composable () -> Unit = {}
+) {
     val context = LocalContext.current
     var surahs by remember { mutableStateOf<List<SurahData>>(emptyList()) }
     var juzList by remember { mutableStateOf<List<JuzData>>(emptyList()) }
@@ -371,7 +374,7 @@ fun QuranScreen(onBackToHome: () -> Unit) {
                 onOpenJuz = { juz ->
                     selectedJuz = juz
                 },
-                onBack = onBackToHome
+                bottomBar = bottomBar
             )
         }
     }
@@ -393,7 +396,7 @@ private fun QuranIndexView(
     onOpenSurah: (SurahData, Int?) -> Unit,
     onClearHistory: () -> Unit,
     onOpenJuz: (JuzData) -> Unit,
-    onBack: () -> Unit
+    bottomBar: @Composable () -> Unit
 ) {
     val filteredSurahs = remember(surahs, searchQuery) {
         val q = searchQuery.trim().lowercase()
@@ -416,46 +419,31 @@ private fun QuranIndexView(
         }
     }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MintBackground)
-            .statusBarsPadding()
-            .navigationBarsPadding()
     ) {
-        // Header
-        Surface(
-            color = Color.White,
-            shadowElevation = 3.dp
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+            // Header
+            Surface(
+                color = Color.White,
+                shadowElevation = 3.dp
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth()
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 12.dp)
                 ) {
-                    Surface(
-                        onClick = onBack,
-                        shape = CircleShape,
-                        color = EmeraldSoft,
-                        modifier = Modifier.size(38.dp)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                contentDescription = "Kembali",
-                                tint = EmeraldDeep,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.width(12.dp))
-
-                    Column(modifier = Modifier.weight(1f)) {
+                        Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "Al-Qur'an Digital",
                             fontSize = 18.sp,
@@ -621,9 +609,11 @@ private fun QuranIndexView(
             }
         } else {
             LazyColumn(
-                contentPadding = PaddingValues(16.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 106.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier
+                    .fillMaxSize()
+                    .navigationBarsPadding()
             ) {
                 // Banner Terakhir Dibaca cepat hanya di tab Surah / Juz
                 if (bookmark != null && searchQuery.isEmpty() && activeTab != 2) {
@@ -1029,6 +1019,15 @@ private fun QuranIndexView(
                     }
                 }
             }
+        }
+        }
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+        ) {
+            bottomBar()
         }
     }
 }
