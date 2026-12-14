@@ -561,7 +561,7 @@ fun PanduanIbadahScreen(onBackToHome: () -> Unit) {
 
                 itemsIndexed(
                     selectedGuide.steps,
-                    key = { idx, step -> "${selectedGuide.id}_$idx_${step.title}" }
+                    key = { idx, step -> "${selectedGuide.id}_${idx}_${step.title}" }
                 ) { idx, step ->
                     Column(
                         modifier = Modifier
