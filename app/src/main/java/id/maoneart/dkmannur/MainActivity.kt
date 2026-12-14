@@ -47,7 +47,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarToday
-import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Mosque
 import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
@@ -254,17 +255,13 @@ fun DkmMainScreen() {
                 showAllMenusScreen = false
                 showMediaShareScreen = true
             }
-            "kajian", "kegiatan" -> {
+            "kajian" -> {
                 showAllMenusScreen = false
                 showKegiatanScreen = true
             }
             "tentang_aplikasi" -> {
                 showAllMenusScreen = false
                 showAboutScreen = true
-            }
-            "profil_masjid" -> {
-                showAllMenusScreen = false
-                profileInitialTab = 0
             }
             "pengurus" -> {
                 showAllMenusScreen = false
@@ -354,8 +351,49 @@ fun DkmMainScreen() {
         return
     }
 
+    val handleBottomNavClick: (String, ImageVector) -> Unit = { tabName, icon ->
+        when (tabName) {
+            "Beranda" -> {
+                showKegiatanScreen = false
+                profileInitialTab = null
+            }
+            "Kegiatan" -> {
+                profileInitialTab = null
+                showKegiatanScreen = true
+            }
+            "Profil Masjid" -> {
+                showKegiatanScreen = false
+                profileInitialTab = 0
+            }
+            else -> openComingSoon(
+                "Menu $tabName",
+                "Halaman $tabName sedang dipersiapkan oleh tim pengembang DKM An-Nur.",
+                icon,
+                EmeraldDeep
+            )
+        }
+    }
+
     if (showKegiatanScreen) {
-        KegiatanScreen(onBackToHome = { showKegiatanScreen = false })
+        Box(modifier = Modifier.fillMaxSize()) {
+            KegiatanScreen(onBackToHome = { showKegiatanScreen = false })
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+            ) {
+                DkmBottomNavBar(
+                    activeTab = "Kegiatan",
+                    onTabClick = handleBottomNavClick
+                )
+            }
+            if (activeComingSoon != null) {
+                ComingSoonDialog(
+                    feature = activeComingSoon!!,
+                    onDismiss = { activeComingSoon = null }
+                )
+            }
+        }
         return
     }
 
@@ -366,10 +404,28 @@ fun DkmMainScreen() {
 
     val pTab = profileInitialTab
     if (pTab != null) {
-        MasjidProfileScreen(
-            initialTab = pTab,
-            onBackToHome = { profileInitialTab = null }
-        )
+        Box(modifier = Modifier.fillMaxSize()) {
+            MasjidProfileScreen(
+                initialTab = pTab,
+                onBackToHome = { profileInitialTab = null }
+            )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+            ) {
+                DkmBottomNavBar(
+                    activeTab = "Profil Masjid",
+                    onTabClick = handleBottomNavClick
+                )
+            }
+            if (activeComingSoon != null) {
+                ComingSoonDialog(
+                    feature = activeComingSoon!!,
+                    onDismiss = { activeComingSoon = null }
+                )
+            }
+        }
         return
     }
 
@@ -569,18 +625,8 @@ fun DkmMainScreen() {
                     .fillMaxWidth()
             ) {
                 DkmBottomNavBar(
-                    onTabClick = { tabName, icon ->
-                        when (tabName) {
-                            "Beranda" -> Unit
-                            "Kegiatan" -> showKegiatanScreen = true
-                            else -> openComingSoon(
-                                "Menu $tabName",
-                                "Halaman $tabName sedang dipersiapkan oleh tim pengembang DKM An-Nur.",
-                                icon,
-                                EmeraldDeep
-                            )
-                        }
-                    }
+                    activeTab = "Beranda",
+                    onTabClick = handleBottomNavClick
                 )
             }
         }
@@ -1199,7 +1245,10 @@ private fun SupportedBySection(onPartnerClick: (String) -> Unit) {
 }
 
 @Composable
-private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
+private fun DkmBottomNavBar(
+    activeTab: String = "Beranda",
+    onTabClick: (String, ImageVector) -> Unit
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -1227,44 +1276,20 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
                     .padding(horizontal = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Slot 1: Beranda (Active Pill Capsule)
-                Box(
+                // Slot 1: Beranda
+                BottomNavItem(
+                    label = "Beranda",
+                    icon = if (activeTab == "Beranda") Icons.Rounded.Home else Icons.Outlined.Home,
+                    selected = activeTab == "Beranda",
                     modifier = Modifier.weight(1f),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 2.dp, vertical = 5.dp)
-                            .clip(RoundedCornerShape(26.dp))
-                            .background(EmeraldDeep)
-                            .clickable { onTabClick("Beranda", Icons.Rounded.Home) }
-                            .padding(vertical = 6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Home,
-                            contentDescription = "Beranda",
-                            tint = Color.White,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.height(1.dp))
-                        Text(
-                            text = "Beranda",
-                            fontSize = 10.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White,
-                            maxLines = 1,
-                            softWrap = false
-                        )
-                    }
-                }
+                    onClick = { onTabClick("Beranda", Icons.Rounded.Home) }
+                )
 
                 // Slot 2: Kajian
                 BottomNavItem(
                     label = "Kajian",
-                    icon = Icons.Outlined.PlayCircle,
+                    icon = if (activeTab == "Kajian") Icons.Rounded.PlayCircle else Icons.Outlined.PlayCircle,
+                    selected = activeTab == "Kajian",
                     modifier = Modifier.weight(1f),
                     onClick = { onTabClick("Kajian", Icons.Rounded.PlayCircle) }
                 )
@@ -1275,17 +1300,19 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
                 // Slot 4: Kegiatan
                 BottomNavItem(
                     label = "Kegiatan",
-                    icon = Icons.Outlined.CalendarToday,
+                    icon = if (activeTab == "Kegiatan") Icons.Rounded.CalendarMonth else Icons.Outlined.CalendarToday,
+                    selected = activeTab == "Kegiatan",
                     modifier = Modifier.weight(1f),
                     onClick = { onTabClick("Kegiatan", Icons.Rounded.CalendarMonth) }
                 )
 
-                // Slot 5: Profil
+                // Slot 5: Profil Masjid
                 BottomNavItem(
-                    label = "Profil",
-                    icon = Icons.Outlined.Person,
+                    label = "Profil Masjid",
+                    icon = if (activeTab == "Profil Masjid") Icons.Rounded.Mosque else Icons.Outlined.Mosque,
+                    selected = activeTab == "Profil Masjid",
                     modifier = Modifier.weight(1f),
-                    onClick = { onTabClick("Profil", Icons.Rounded.Person) }
+                    onClick = { onTabClick("Profil Masjid", Icons.Rounded.Mosque) }
                 )
             }
         }
@@ -1322,33 +1349,73 @@ private fun DkmBottomNavBar(onTabClick: (String, ImageVector) -> Unit) {
 private fun BottomNavItem(
     label: String,
     icon: ImageVector,
+    selected: Boolean = false,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxHeight()
-            .clip(RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick)
-            .padding(vertical = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = label,
-            tint = TextPrimary,
-            modifier = Modifier.size(21.dp)
-        )
-        Spacer(modifier = Modifier.height(2.dp))
-        Text(
-            text = label,
-            fontSize = 10.5.sp,
-            fontWeight = FontWeight.Medium,
-            color = TextPrimary,
-            maxLines = 1,
-            softWrap = false
-        )
+    if (selected) {
+        Box(
+            modifier = modifier,
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 2.dp, vertical = 5.dp)
+                    .clip(RoundedCornerShape(26.dp))
+                    .background(EmeraldDeep)
+                    .clickable(onClick = onClick)
+                    .padding(vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = label,
+                    tint = Color.White,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.height(1.dp))
+                Text(
+                    text = label,
+                    fontSize = if (label.length > 9) 8.5.sp else 10.5.sp,
+                    letterSpacing = if (label.length > 9) (-0.2).sp else 0.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    } else {
+        Column(
+            modifier = modifier
+                .fillMaxHeight()
+                .clip(RoundedCornerShape(16.dp))
+                .clickable(onClick = onClick)
+                .padding(vertical = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = TextPrimary,
+                modifier = Modifier.size(21.dp)
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = label,
+                fontSize = if (label.length > 9) 8.5.sp else 10.5.sp,
+                letterSpacing = if (label.length > 9) (-0.2).sp else 0.sp,
+                fontWeight = FontWeight.Medium,
+                color = TextPrimary,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
 

@@ -174,25 +174,6 @@ object MenuCatalog {
 
         // Layanan Masjid & Sosial
         DkmMenuItem(
-            id = "kegiatan",
-            gridLabel = "Kegiatan\nMasjid",
-            fullTitle = "Kegiatan Masjid An-Nur",
-            category = MenuCategory.LAYANAN,
-            icon = Icons.Rounded.EventNote,
-            bgBrush = Brush.linearGradient(listOf(Color(0xFF0EA5E9), Color(0xFF0369A1))),
-            accentColor = Color(0xFF0369A1)
-        ),
-        DkmMenuItem(
-            id = "profil_masjid",
-            gridLabel = "Profil\nMasjid",
-            fullTitle = "Profil Masjid",
-            category = MenuCategory.LAYANAN,
-            icon = Icons.Rounded.Mosque,
-            bgBrush = Brush.linearGradient(listOf(Color(0xFF289DF8), Color(0xFF0D74D1))),
-            accentColor = Color(0xFF0D74D1),
-            comingSoonDesc = "Sejarah, fasilitas, dan informasi lengkap Masjid An-Nur PT. Indonesia Chemi-Con."
-        ),
-        DkmMenuItem(
             id = "pengurus",
             gridLabel = "Pengurus\nDKM",
             fullTitle = "Pengurus DKM",
@@ -248,7 +229,7 @@ object MenuCatalog {
         "kitab",
         "prayer",
         "calendar",
-        "profil_masjid"
+        "media_share"
     )
 
     fun getById(id: String): DkmMenuItem? = allMenus.find { it.id == id }

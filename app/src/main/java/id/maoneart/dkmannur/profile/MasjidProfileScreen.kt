@@ -16,7 +16,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -47,7 +46,7 @@ fun MasjidProfileScreen(
     onBackToHome: () -> Unit
 ) {
     val context = LocalContext.current
-    var activeTab by remember { mutableStateOf(initialTab) }
+    var activeTab by remember(initialTab) { mutableStateOf(initialTab) }
 
     BackHandler { onBackToHome() }
 
@@ -78,17 +77,9 @@ fun MasjidProfileScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 8.dp, vertical = 10.dp),
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    IconButton(onClick = onBackToHome) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Kembali",
-                            tint = Color.White
-                        )
-                    }
-
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "Profil Masjid & DKM An-Nur",
@@ -143,7 +134,7 @@ fun MasjidProfileScreen(
                 modifier = Modifier
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
+                    .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 106.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 // Hero Photo Card
@@ -564,7 +555,8 @@ private fun ZoomableBaganView() {
 
         Surface(
             color = Color.White,
-            shadowElevation = 6.dp
+            shadowElevation = 6.dp,
+            modifier = Modifier.padding(bottom = 86.dp)
         ) {
             Row(
                 modifier = Modifier
