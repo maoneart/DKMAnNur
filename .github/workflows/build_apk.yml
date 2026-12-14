@@ -43,12 +43,24 @@ jobs:
           path: release-output/DKMAnNur.apk
           retention-days: 14
 
+      - name: Read App Version
+        id: app_version
+        run: |
+          VERSION_NAME=$(grep -m1 'versionName' app/build.gradle | tr -d '\r' | sed -E 's/.*versionName[[:space:]]+"([^"]+)".*/\1/')
+          if [ -z "$VERSION_NAME" ]; then
+            MINOR=$(( ${{ github.run_number }} / 100 ))
+            PATCH=$(( ${{ github.run_number }} % 100 ))
+            VERSION_NAME="1.${MINOR}.${PATCH}"
+          fi
+          echo "version=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "Resolved release version: v$VERSION_NAME"
+
       - name: Create GitHub Release & Upload Asset
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/heads/main')
         with:
-          tag_name: "v1.0.${{ github.run_number }}"
-          name: "DKM An-Nur v1.0.${{ github.run_number }}"
+          tag_name: "v${{ steps.app_version.outputs.version }}"
+          name: "DKM An-Nur v${{ steps.app_version.outputs.version }}"
           body: |
             ### 🕌 DKM AN-NUR — Media Dakwah, Informasi & Layanan Jamaah
             - Beranda interaktif sesuai desain DKM An-Nur Masjid PT. Indonesia Chemi-Con
