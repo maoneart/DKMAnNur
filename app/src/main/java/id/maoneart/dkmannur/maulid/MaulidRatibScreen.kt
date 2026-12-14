@@ -57,6 +57,7 @@ private data class MaulidCollection(
     val title: String,
     val subtitle: String,
     val arabicTitle: String,
+    val surahNumber: Int? = null,
     val passages: List<MaulidPassage> = emptyList()
 )
 
@@ -203,11 +204,12 @@ private val maulidCollections = listOf(
         id = "yasin",
         title = "Surat Yasin (83 Ayat)",
         subtitle = "Lengkap Arab, Latin & Terjemah Kemenag RI",
-        arabicTitle = "سورة يس"
+        arabicTitle = "سورة يس",
+        surahNumber = 36
     ),
     MaulidCollection(
         id = "barzanji",
-        title = "Maulid Al-Barzanji",
+        title = "Maulid Barzanji",
         subtitle = "Syaikh Ja’far bin Hasan al-Barzanji",
         arabicTitle = "مولد البرزنجي",
         passages = listOf(
@@ -239,7 +241,7 @@ private val maulidCollections = listOf(
     ),
     MaulidCollection(
         id = "dibai",
-        title = "Maulid Ad-Diba'i",
+        title = "Maulid Diba'i",
         subtitle = "Imam Wajihuddin Abdurrahman ad-Diba'i",
         arabicTitle = "مولد الديبعي",
         passages = listOf(
@@ -271,7 +273,7 @@ private val maulidCollections = listOf(
     ),
     MaulidCollection(
         id = "simtudduror",
-        title = "Maulid Simtudduror",
+        title = "Maulid Simthud Durar",
         subtitle = "Habib Ali bin Muhammad al-Habsyi",
         arabicTitle = "سمط الدرر",
         passages = listOf(
@@ -303,67 +305,17 @@ private val maulidCollections = listOf(
     ),
     MaulidCollection(
         id = "azab",
-        title = "Maulid Al-‘Azab & Ahzab",
-        subtitle = "Syaikh Muhammad al-‘Azab & Hizib Dzikir",
-        arabicTitle = "مولد العزب",
-        passages = listOf(
-            MaulidPassage(
-                "1. Pembukaan Maulid Al-‘Azab",
-                "اَلْحَمْدُ لِلّٰهِ الَّذِيْ اَنْزَلَ عَلٰى عَبْدِهِ الْكِتَابَ وَلَمْ يَجْعَلْ لَهُ عِوَجًا ۞ وَصَلَّى اللّٰهُ عَلٰى سَيِّدِنَا مُحَمَّدٍ خَاتَمِ النَّبِيِّيْنَ",
-                "Alhamdulillāhil-ladzī anzala ‘alā ‘abdihil kitāba walam yaj‘al lahū ‘iwajā, wa shallallāhu ‘alā sayyidinā Muhammadin khātamin-nabiyyīn.",
-                "Segala puji bagi Allah yang telah menurunkan Al-Kitab kepada hamba-Nya tanpa kebengkokan, dan semoga shalawat tercurah atas Nabi Muhammad penutup para nabi."
-            ),
-            MaulidPassage(
-                "2. Ahzab Perlindungan & Kekuatan",
-                "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ نِعْمَ الْمَوْلٰى وَنِعْمَ النَّصِيْرُ ۞ وَلَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ",
-                "Hasbunallāhu wa ni‘mal wakīl, ni‘mal mawlā wa ni‘man nashīr, wa lā hawla wa lā quwwata illā billāhil ‘aliyyil ‘azhīm.",
-                "Cukuplah Allah menjadi penolong kami dan Allah adalah sebaik-baik pelindung, sebaik-baik pemimpin dan sebaik-baik penolong."
-            ),
-            MaulidPassage(
-                "3. Shalawat Munjiyat (Penutup Ahzab)",
-                "اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِيْنَا بِهَا مِنْ جَمِيْعِ الْاَهْوَالِ وَالْاٰفَاتِ ۞ وَتَقْضِيْ لَنَا بِهَا جَمِيْعَ الْحَاجَاتِ",
-                "Allāhumma shalli ‘alā sayyidinā Muhammadin shalātan tunjīnā bihā min jamī‘il ahwāli wal āfāt, wa taqdhī lanā bihā jamī‘al hājāt.",
-                "Ya Allah limpahkan shalawat kepada Nabi Muhammad yang dengannya Engkau selamatkan kami dari segala ketakutan dan bencana serta Engkau penuhi segala hajat kami."
-            )
-        )
+        title = "Surat Al-Ahzab (73 Ayat)",
+        subtitle = "Lengkap Arab, Latin & Terjemah Kemenag RI",
+        arabicTitle = "سورة الأحزاب",
+        surahNumber = 33
     ),
     MaulidCollection(
         id = "qiyam",
-        title = "Mahalul Qiyam & Sholawat",
-        subtitle = "Yaa Nabi Salam ‘Alaika, Nariyah, Badar & Tibbil Qulub",
-        arabicTitle = "محل القيام",
-        passages = listOf(
-            MaulidPassage(
-                "1. Mahalul Qiyam (Yaa Nabi Salam ‘Alaika)",
-                "يَا نَبِيْ سَلَامٌ عَلَيْكَ ۞ يَا رَسُوْلْ سَلَامٌ عَلَيْكَ ۞ يَا حَبِيْبْ سَلَامٌ عَلَيْكَ ۞ صَلَوَاتُ اللّٰهِ عَلَيْكَ",
-                "Yā Nabī salāmun ‘alayka, Yā Rasūl salāmun ‘alayka, Yā Habīb salāmun ‘alayka, shalawātullāhi ‘alayka.",
-                "Wahai Nabi, salam sejahtera atasmu. Wahai Rasul, salam sejahtera atasmu. Wahai Kekasih Allah, salam sejahtera atasmu. Shalawat Allah tercurah kepadamu."
-            ),
-            MaulidPassage(
-                "2. Marhaban Yaa Nuural ‘Aini",
-                "مَرْحَبًا يَا نُوْرَ الْعَيْنِ ۞ مَرْحَبًا جَدَّ الْحُسَيْنِ ۞ صَلَّى اللّٰهُ عَلٰى مُحَمَّدْ ۞ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمْ",
-                "Marhaban yā nūral ‘ayni, marhaban jaddal Husayni, shallallāhu ‘alā Muhammad, shallallāhu ‘alayhi wa sallam.",
-                "Selamat datang wahai cahaya mata, selamat datang kakek Al-Husain. Semoga Allah melimpahkan shalawat dan salam atas Nabi Muhammad."
-            ),
-            MaulidPassage(
-                "3. Sholawat Nariyah",
-                "اَللّٰهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلٰى سَيِّدِنَا مُحَمَّدٍ الَّذِيْ تَنْحَلُّ بِهِ الْعُقَدُ وَتَنْفَرِجُ بِهِ الْكُرَبُ",
-                "Allāhumma shalli shalātan kāmilatan wa sallim salāman tāmman ‘alā sayyidinā Muhammadinil-ladzī tanhallu bihil ‘uqadu wa tanfariju bihil kurab...",
-                "Ya Allah limpahkan shalawat yang sempurna dan salam yang utuh kepada Nabi Muhammad, yang dengan berkahnya terurai segala ikatan dan terlapangkan segala kesulitan."
-            ),
-            MaulidPassage(
-                "4. Sholawat Badar",
-                "صَلَاةُ اللّٰهِ سَلَامُ اللّٰهِ عَلٰى طٰهَ رَسُوْلِ اللّٰهِ ۞ صَلَاةُ اللّٰهِ سَلَامُ اللّٰهِ عَلٰى يٰسۤ حَبِيْبِ اللّٰهِ",
-                "Shalātullāhi salāmullāhi ‘alā Thāhā Rasūlillāh, shalātullāhi salāmullāhi ‘alā Yāsīn Habībillāh.",
-                "Shalawat Allah dan salam Allah semoga tercurah kepada Thaha (Nabi Muhammad) utusan Allah, serta kepada Yasin kekasih Allah."
-            ),
-            MaulidPassage(
-                "5. Sholawat Tibbil Qulub",
-                "اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ طِبِّ الْقُلُوْبِ وَدَوَائِهَا ۞ وَعَافِيَةِ الْاَبْدَانِ وَشِفَائِهَا ۞ وَنُوْرِ الْاَبْصَارِ وَضِيَائِهَا",
-                "Allāhumma shalli ‘alā sayyidinā Muhammadin thibbil qulūbi wa dawā-ihā, wa ‘āfiyatil abdāni wa syifā-ihā, wa nūril abshāri wa dliyā-ihā.",
-                "Ya Allah limpahkan shalawat kepada junjungan kami Nabi Muhammad, penyembuh dan obat hati, penyehat badan, serta cahaya penglihatan."
-            )
-        )
+        title = "Surat Al-Qiyamah (40 Ayat)",
+        subtitle = "Lengkap Arab, Latin & Terjemah Kemenag RI",
+        arabicTitle = "سورة القيامة",
+        surahNumber = 75
     )
 )
 
@@ -415,13 +367,14 @@ fun MaulidRatibScreen(
     val quranFont = remember { FontFamily(Font(R.font.lpmq_isep_misbah)) }
 
     var selectedCollectionId by remember(mode) { mutableStateOf<String?>(null) }
-    var yasinSurah by remember { mutableStateOf<SurahData?>(null) }
+    var surahMap by remember { mutableStateOf<Map<Int, SurahData>>(emptyMap()) }
     var externalData by remember { mutableStateOf<Map<String, List<MaulidPassage>>>(emptyMap()) }
 
     LaunchedEffect(mode) {
-        if (mode == MaulidRatibMode.MAULID && yasinSurah == null) {
+        if (mode == MaulidRatibMode.MAULID && surahMap.isEmpty()) {
+            val neededSurahs = setOf(33, 36, 75)
             val surahs = QuranRepository.loadAllSurahs(context)
-            yasinSurah = surahs.find { it.number == 36 }
+            surahMap = surahs.filter { it.number in neededSurahs }.associateBy { it.number }
         }
         if (externalData.isEmpty()) {
             externalData = loadRatibDataFromAssets(context)
@@ -439,11 +392,11 @@ fun MaulidRatibScreen(
         }
     }
     val selectedCollection = collections.find { it.id == selectedCollectionId }
-    val defaultHeaderTitle = if (mode == MaulidRatibMode.RATIB) "Ratib" else "Maulid & Yasin"
+    val defaultHeaderTitle = if (mode == MaulidRatibMode.RATIB) "Ratib" else "Maulid & Surat Pilihan"
     val defaultHeaderSubtitle = if (mode == MaulidRatibMode.RATIB) {
         "Pilih bacaan Ratib dari daftar di bawah"
     } else {
-        "Pilih bacaan Maulid, Sholawat & Yasin"
+        "Pilih bacaan Maulid & Surat Pilihan"
     }
 
     BackHandler {
@@ -553,9 +506,9 @@ fun MaulidRatibScreen(
                     }
                 }
             }
-        } else if (current.id == "yasin") {
-            val yasin = yasinSurah
-            if (yasin == null) {
+        } else if (current.surahNumber != null) {
+            val surah = surahMap[current.surahNumber]
+            if (surah == null) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = EmeraldDeep)
                 }
@@ -565,15 +518,15 @@ fun MaulidRatibScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    items(yasin.ayahs, key = { it.number }) { ayah ->
+                    items(surah.ayahs, key = { it.number }) { ayah ->
                         PassageCard(
-                            label = "Yasin • Ayat ${ayah.number}",
+                            label = "${surah.latinName} • Ayat ${ayah.number}",
                             arabic = ayah.arabic,
                             latin = ayah.latin,
                             indonesia = ayah.indonesia,
                             quranFont = quranFont,
                             onCopy = {
-                                clipboard.setText(AnnotatedString("Yasin Ayat ${ayah.number}\n${ayah.arabic}\n\n\"${ayah.indonesia}\""))
+                                clipboard.setText(AnnotatedString("${surah.latinName} Ayat ${ayah.number}\n${ayah.arabic}\n\n\"${ayah.indonesia}\""))
                                 Toast.makeText(context, "Ayat disalin", Toast.LENGTH_SHORT).show()
                             }
                         )
@@ -629,7 +582,8 @@ private fun PassageCard(
             ) {
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(50))
+                        .weight(1f, fill = false)
+                        .clip(RoundedCornerShape(12.dp))
                         .background(EmeraldSoft)
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {
@@ -640,6 +594,7 @@ private fun PassageCard(
                         color = EmeraldDeep
                     )
                 }
+                Spacer(modifier = Modifier.width(8.dp))
                 IconButton(onClick = onCopy, modifier = Modifier.size(30.dp)) {
                     Icon(
                         imageVector = Icons.Rounded.ContentCopy,

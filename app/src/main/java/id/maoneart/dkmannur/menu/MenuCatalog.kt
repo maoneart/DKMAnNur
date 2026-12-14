@@ -96,8 +96,8 @@ object MenuCatalog {
         ),
         DkmMenuItem(
             id = "maulid",
-            gridLabel = "Maulid &\nYasin",
-            fullTitle = "Maulid, Sholawat & Yasin",
+            gridLabel = "Maulid &\nSurat",
+            fullTitle = "Maulid & Surat Pilihan",
             category = MenuCategory.IBADAH,
             icon = Icons.Rounded.AutoStories,
             bgBrush = Brush.linearGradient(listOf(Color(0xFF10B981), Color(0xFF047857))),
