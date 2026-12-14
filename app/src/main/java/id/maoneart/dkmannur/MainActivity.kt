@@ -87,12 +87,14 @@ import id.maoneart.dkmannur.zakat.ZakatCalculatorScreen
 import id.maoneart.dkmannur.infak.InfakScreen
 import id.maoneart.dkmannur.kegiatan.KegiatanScreen
 import id.maoneart.dkmannur.about.AboutAppScreen
+import id.maoneart.dkmannur.prayer.PrayerAdzanPlayer
 import id.maoneart.dkmannur.ui.theme.*
 import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        PrayerAdzanPlayer.stop()
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(
                 android.graphics.Color.TRANSPARENT,

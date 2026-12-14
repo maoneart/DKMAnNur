@@ -9,12 +9,55 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
 import android.media.MediaPlayer
-import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import id.maoneart.dkmannur.MainActivity
 import id.maoneart.dkmannur.R
 import java.util.Calendar
+
+object PrayerAdzanPlayer {
+    private var mediaPlayer: MediaPlayer? = null
+
+    @Synchronized
+    fun start(context: Context, rawResId: Int) {
+        stop()
+        try {
+            val mp = MediaPlayer()
+            val afd = context.resources.openRawResourceFd(rawResId) ?: return
+            mp.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_ALARM)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build()
+            )
+            mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+            afd.close()
+            mp.setOnCompletionListener {
+                synchronized(this) {
+                    if (mediaPlayer === it) mediaPlayer = null
+                    runCatching { it.release() }
+                }
+            }
+            mp.prepare()
+            mp.start()
+            mediaPlayer = mp
+        } catch (_: Exception) {
+            stop()
+        }
+    }
+
+    @Synchronized
+    fun stop() {
+        val mp = mediaPlayer
+        mediaPlayer = null
+        if (mp != null) {
+            runCatching {
+                if (mp.isPlaying) mp.stop()
+            }
+            runCatching { mp.release() }
+        }
+    }
+}
 
 object PrayerAlarmScheduler {
     fun rescheduleAll(context: Context) {
@@ -77,7 +120,19 @@ object PrayerAlarmScheduler {
 }
 
 class PrayerAlarmReceiver : BroadcastReceiver() {
+    companion object {
+        const val ACTION_STOP_ADZAN = "id.maoneart.dkmannur.ACTION_STOP_ADZAN"
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (intent.action == ACTION_STOP_ADZAN) {
+            PrayerAdzanPlayer.stop()
+            val notifId = intent.getIntExtra("notif_id", 0)
+            if (notifId != 0) nm.cancel(notifId) else nm.cancelAll()
+            return
+        }
+
         val prayerName = intent.getStringExtra("prayer_name") ?: "Sholat"
         val prayerTime = intent.getStringExtra("prayer_time") ?: ""
         val modeName = intent.getStringExtra("mode") ?: PrayerNotifyMode.BELL.name
@@ -91,12 +146,11 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 
         val voice = PrayerPreferences.getSelectedAdzanVoice(context)
         val channelId = if (mode == PrayerNotifyMode.ADZAN) {
-            "dkm_adzan_${voice.id}"
+            "dkm_adzan_player_v2"
         } else {
             "dkm_prayer_bell"
         }
 
-        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 channelId,
@@ -105,30 +159,39 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
             ).apply {
                 description = "Notifikasi waktu sholat DKM An-Nur"
                 if (mode == PrayerNotifyMode.ADZAN) {
-                    val soundUri = Uri.parse("android.resource://${context.packageName}/${voice.rawResId}")
-                    val audioAttr = AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ALARM)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .build()
-                    setSound(soundUri, audioAttr)
+                    setSound(null, null)
                 }
             }
             nm.createNotificationChannel(channel)
         }
 
+        val notifId = prayerName.hashCode()
         val openIntent = PendingIntent.getActivity(
             context,
-            0,
-            Intent(context, MainActivity::class.java),
+            notifId,
+            Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                putExtra("stop_adzan", true)
+            },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val notif = NotificationCompat.Builder(context, channelId)
+        val stopIntent = PendingIntent.getBroadcast(
+            context,
+            notifId + 1,
+            Intent(context, PrayerAlarmReceiver::class.java).apply {
+                action = ACTION_STOP_ADZAN
+                putExtra("notif_id", notifId)
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val builder = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_launcher_fg)
             .setContentTitle("Waktu $prayerName Telah Tiba ($prayerTime)")
             .setContentText(
                 if (mode == PrayerNotifyMode.ADZAN) {
-                    "Mengumandangkan ${voice.title} • DKM An-Nur"
+                    "Mengumandangkan ${voice.title} • Ketuk untuk hentikan"
                 } else {
                     "Mari tunaikan sholat $prayerName tepat waktu."
                 }
@@ -136,18 +199,16 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentIntent(openIntent)
-            .build()
+            .setDeleteIntent(stopIntent)
 
-        nm.notify(prayerName.hashCode(), notif)
-
-        // Play adzan preview cleanly if channel sound isn't triggered in foreground
         if (mode == PrayerNotifyMode.ADZAN) {
-            try {
-                val mp = MediaPlayer.create(context, voice.rawResId)
-                mp?.setOnCompletionListener { it.release() }
-                mp?.start()
-            } catch (_: Exception) {
-            }
+            builder.addAction(0, "Hentikan Adzan", stopIntent)
+        }
+
+        nm.notify(notifId, builder.build())
+
+        if (mode == PrayerNotifyMode.ADZAN) {
+            PrayerAdzanPlayer.start(context, voice.rawResId)
         }
 
         PrayerAlarmScheduler.rescheduleAll(context)
