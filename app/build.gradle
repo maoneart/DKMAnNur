@@ -11,8 +11,8 @@ android {
         applicationId "id.maoneart.dkmannur"
         minSdk 26
         targetSdk 34
-        versionCode 53
-        versionName "1.0.53"
+        versionCode 63
+        versionName "1.0.63"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
