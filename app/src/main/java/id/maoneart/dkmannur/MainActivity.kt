@@ -29,6 +29,9 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -48,6 +51,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Mosque
 import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.rounded.*
@@ -59,6 +63,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -356,6 +361,11 @@ fun DkmMainScreen() {
             "Beranda" -> {
                 showKegiatanScreen = false
                 profileInitialTab = null
+            }
+            "Al-Qur'an" -> {
+                showKegiatanScreen = false
+                profileInitialTab = null
+                showQuranScreen = true
             }
             "Kegiatan" -> {
                 profileInitialTab = null
@@ -1253,30 +1263,48 @@ private fun DkmBottomNavBar(
         modifier = Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        contentAlignment = Alignment.TopCenter
+            .padding(horizontal = 18.dp, vertical = 12.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Surface(
-            shape = RoundedCornerShape(34.dp),
-            color = Color.White.copy(alpha = 0.98f),
-            shadowElevation = 14.dp,
+        // Floating Liquid Glass Pill (Instagram-inspired minimal icon-only dock)
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 6.dp)
                 .height(62.dp)
+                .shadow(
+                    elevation = 16.dp,
+                    shape = RoundedCornerShape(32.dp),
+                    ambientColor = EmeraldDeep.copy(alpha = 0.18f),
+                    spotColor = EmeraldDeep.copy(alpha = 0.20f)
+                )
+                .clip(RoundedCornerShape(32.dp))
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.92f),
+                            Color(0xFFF2FAF6).copy(alpha = 0.86f)
+                        )
+                    )
+                )
                 .border(
-                    width = 1.dp,
-                    color = Color(0xFFE3F0EA),
-                    shape = RoundedCornerShape(34.dp)
+                    width = 1.2.dp,
+                    brush = Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.96f),
+                            EmeraldPrimary.copy(alpha = 0.22f)
+                        )
+                    ),
+                    shape = RoundedCornerShape(32.dp)
                 )
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                // Slot 1: Beranda
+                // Tab 1: Beranda
                 BottomNavItem(
                     label = "Beranda",
                     icon = if (activeTab == "Beranda") Icons.Rounded.Home else Icons.Outlined.Home,
@@ -1285,7 +1313,7 @@ private fun DkmBottomNavBar(
                     onClick = { onTabClick("Beranda", Icons.Rounded.Home) }
                 )
 
-                // Slot 2: Kajian
+                // Tab 2: Kajian
                 BottomNavItem(
                     label = "Kajian",
                     icon = if (activeTab == "Kajian") Icons.Rounded.PlayCircle else Icons.Outlined.PlayCircle,
@@ -1294,10 +1322,16 @@ private fun DkmBottomNavBar(
                     onClick = { onTabClick("Kajian", Icons.Rounded.PlayCircle) }
                 )
 
-                // Slot 3: Center Space for Elevated Mosque Button
-                Spacer(modifier = Modifier.weight(1f))
+                // Tab 3: Al-Qur'an Digital
+                BottomNavItem(
+                    label = "Al-Qur'an",
+                    icon = if (activeTab == "Al-Qur'an") Icons.Rounded.MenuBook else Icons.Outlined.MenuBook,
+                    selected = activeTab == "Al-Qur'an",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onTabClick("Al-Qur'an", Icons.Rounded.MenuBook) }
+                )
 
-                // Slot 4: Kegiatan
+                // Tab 4: Kegiatan
                 BottomNavItem(
                     label = "Kegiatan",
                     icon = if (activeTab == "Kegiatan") Icons.Rounded.CalendarMonth else Icons.Outlined.CalendarToday,
@@ -1306,7 +1340,7 @@ private fun DkmBottomNavBar(
                     onClick = { onTabClick("Kegiatan", Icons.Rounded.CalendarMonth) }
                 )
 
-                // Slot 5: Profil Masjid
+                // Tab 5: Profil Masjid
                 BottomNavItem(
                     label = "Profil Masjid",
                     icon = if (activeTab == "Profil Masjid") Icons.Rounded.Mosque else Icons.Outlined.Mosque,
@@ -1315,32 +1349,6 @@ private fun DkmBottomNavBar(
                     onClick = { onTabClick("Profil Masjid", Icons.Rounded.Mosque) }
                 )
             }
-        }
-
-        // Floating Elevated Center Mosque Button
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .size(66.dp)
-                .shadow(12.dp, CircleShape)
-                .clip(CircleShape)
-                .background(Color.White)
-                .padding(4.dp)
-                .clip(CircleShape)
-                .background(
-                    Brush.linearGradient(
-                        listOf(EmeraldPrimary, EmeraldDeep)
-                    )
-                )
-                .clickable { onTabClick("Masjid An-Nur", Icons.Rounded.Mosque) },
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.Mosque,
-                contentDescription = "Masjid",
-                tint = Color.White,
-                modifier = Modifier.size(30.dp)
-            )
         }
     }
 }
@@ -1353,68 +1361,67 @@ private fun BottomNavItem(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    if (selected) {
+    val iconScale by animateFloatAsState(
+        targetValue = if (selected) 1.08f else 1f,
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = 420f),
+        label = "navIconScale"
+    )
+    val pillAlpha by animateFloatAsState(
+        targetValue = if (selected) 1f else 0f,
+        animationSpec = tween(durationMillis = 220),
+        label = "navPillAlpha"
+    )
+
+    Box(
+        modifier = modifier.fillMaxHeight(),
+        contentAlignment = Alignment.Center
+    ) {
         Box(
-            modifier = modifier,
+            modifier = Modifier
+                .width(54.dp)
+                .height(44.dp)
+                .clip(RoundedCornerShape(22.dp))
+                .background(
+                    Brush.linearGradient(
+                        listOf(
+                            EmeraldPrimary.copy(alpha = 0.18f * pillAlpha),
+                            EmeraldDeep.copy(alpha = 0.12f * pillAlpha)
+                        )
+                    )
+                )
+                .border(
+                    width = 1.dp,
+                    color = EmeraldPrimary.copy(alpha = 0.28f * pillAlpha),
+                    shape = RoundedCornerShape(22.dp)
+                )
+                .clickable(onClick = onClick),
             contentAlignment = Alignment.Center
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 2.dp, vertical = 5.dp)
-                    .clip(RoundedCornerShape(26.dp))
-                    .background(EmeraldDeep)
-                    .clickable(onClick = onClick)
-                    .padding(vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = label,
-                    tint = Color.White,
-                    modifier = Modifier.size(20.dp)
+                    tint = if (selected) EmeraldDeep else Color(0xFF4B5563),
+                    modifier = Modifier
+                        .size(25.dp)
+                        .graphicsLayer(
+                            scaleX = iconScale,
+                            scaleY = iconScale
+                        )
                 )
-                Spacer(modifier = Modifier.height(1.dp))
-                Text(
-                    text = label,
-                    fontSize = if (label.length > 9) 8.5.sp else 10.5.sp,
-                    letterSpacing = if (label.length > 9) (-0.2).sp else 0.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White,
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = TextOverflow.Ellipsis
-                )
+                if (selected) {
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(4.dp)
+                            .clip(CircleShape)
+                            .background(EmeraldDeep)
+                    )
+                }
             }
-        }
-    } else {
-        Column(
-            modifier = modifier
-                .fillMaxHeight()
-                .clip(RoundedCornerShape(16.dp))
-                .clickable(onClick = onClick)
-                .padding(vertical = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = TextPrimary,
-                modifier = Modifier.size(21.dp)
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = label,
-                fontSize = if (label.length > 9) 8.5.sp else 10.5.sp,
-                letterSpacing = if (label.length > 9) (-0.2).sp else 0.sp,
-                fontWeight = FontWeight.Medium,
-                color = TextPrimary,
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Ellipsis
-            )
         }
     }
 }
