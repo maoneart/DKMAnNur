@@ -1,0 +1,697 @@
+{
+  "guides": [
+    {
+      "id": "wudhu",
+      "category": "Thaharah",
+      "title": "Tata Cara Wudhu Lengkap",
+      "subtitle": "Niat, urutan fardhu & sunnah, serta doa setelah wudhu",
+      "summary": "Syarat sah sholat. Membasuh anggota wudhu secara tertib (berurutan), disunnahkan masing-masing 3 kali.",
+      "steps": [
+        {
+          "title": "Membaca Basmalah & Mencuci Telapak Tangan",
+          "description": "Awali dengan membaca basmalah, mencuci kedua telapak tangan hingga pergelangan (3x), berkumur (3x), dan menghirup air ke hidung lalu mengeluarkannya / istinsyaq (3x).",
+          "arabic": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+          "latin": "Bismillâhir-raḫmânir-raḫîm.",
+          "translation": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang."
+        },
+        {
+          "title": "Niat Wudhu & Membasuh Wajah (3x)",
+          "description": "Niat di dalam hati bersamaan dengan basuhan pertama pada wajah. Batas wajah adalah dari tempat tumbuh rambut kepala hingga dagu, dan dari telinga kanan hingga telinga kiri.",
+          "arabic": "نَوَيْتُ الْوُضُوْءَ لِرَفْعِ الْحَدَثِ الْاَصْغَرِ فَرْضًا لِلّٰهِ تَعَالٰى",
+          "latin": "Nawaitul-wudlû'a liraf'il-ḫadatsil-ashghari fardlan lillâhi ta'âlâ.",
+          "translation": "Aku niat berwudhu untuk menghilangkan hadas kecil fardhu karena Allah Ta'ala."
+        },
+        {
+          "title": "Membasuh Kedua Tangan Hingga Siku (3x)",
+          "description": "Basuh tangan kanan terlebih dahulu dari ujung jari hingga melewati siku (3x), kemudian tangan kiri dengan cara yang sama (3x), sambil menyela-nyela jari.",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        },
+        {
+          "title": "Mengusap Sebagian Kepala & Telinga (3x)",
+          "description": "Usap sebagian kepala dengan air (wajib), disunnahkan mengusap seluruh kepala lalu dilanjutkan mengusap kedua telinga bagian dalam dan luar (3x).",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        },
+        {
+          "title": "Membasuh Kedua Kaki Hingga Mata Kaki (3x)",
+          "description": "Basuh kaki kanan terlebih dahulu hingga melewati kedua mata kaki sambil menyela jari-jari kaki (3x), kemudian kaki kiri (3x). Pastikan seluruh bagian tertib (berurutan).",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        },
+        {
+          "title": "Doa Setelah Wudhu",
+          "description": "Disunnahkan menghadap kiblat dan mengangkat kedua tangan setelah selesai berwudhu.",
+          "arabic": "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ، اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ، وَاجْعَلْنِيْ مِنْ عِبَادِكَ الصَّالِحِيْنَ",
+          "latin": "Asyhadu allâ ilâha illallâhu waḫdahû lâ syarîka lahû wa asyhadu anna Muḫammadan 'abduhû wa rasûluh. Allâhummaj'alnî minat-tawwâbîna waj'alnî minal-mutathahhirîna waj'alnî min 'ibâdikash-shâliḫîn.",
+          "translation": "Aku bersaksi tiada Tuhan selain Allah Yang Maha Esa tiada sekutu bagi-Nya, dan aku bersaksi bahwa Nabi Muhammad adalah hamba dan utusan-Nya. Ya Allah, jadikanlah aku termasuk orang-orang yang bertaubat, jadikanlah aku termasuk orang-orang yang bersuci, dan jadikanlah aku termasuk hamba-hamba-Mu yang shalih."
+        }
+      ]
+    },
+    {
+      "id": "tayamum",
+      "category": "Thaharah",
+      "title": "Tata Cara Tayamum",
+      "subtitle": "Pengganti wudhu atau mandi wajib saat uzur/tidak ada air",
+      "summary": "Dilakukan dengan debu yang suci apabila tidak ada air atau ada uzur syar'i (sakit yang tidak boleh terkena air). Satu tayamum untuk satu sholat fardhu dan beberapa sholat sunnah.",
+      "steps": [
+        {
+          "title": "Menepuk Debu Suci & Niat Tayamum",
+          "description": "Tepukkan kedua telapak tangan ke permukaan yang mengandung debu suci, tiup tipis jika terlalu tebal, lalu berniat dalam hati saat mulai mengusap wajah.",
+          "arabic": "نَوَيْتُ التَّيَمُّمَ لِاسْتِبَاحَةِ الصَّلَاةِ فَرْضًا لِلّٰهِ تَعَالٰى",
+          "latin": "Nawaitut-tayammuma listibâḫatish-shalâti fardlan lillâhi ta'âlâ.",
+          "translation": "Aku niat bertayamum agar diperbolehkan melaksanakan sholat fardhu karena Allah Ta'ala."
+        },
+        {
+          "title": "Mengusap Seluruh Wajah (1x)",
+          "description": "Usapkan kedua telapak tangan ke seluruh permukaan wajah secara merata dari atas ke bawah dalam satu kali usapan.",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        },
+        {
+          "title": "Menepuk Debu Kedua & Mengusap Kedua Tangan Hingga Siku",
+          "description": "Tepukkan kedua telapak tangan ke debu suci di tempat berbeda. Usap punggung tangan kanan hingga siku menggunakan telapak tangan kiri, lalu putar ke bagian dalam lengan hingga pergelangan. Lakukan hal yang sama pada tangan kiri secara tertib.",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        }
+      ]
+    },
+    {
+      "id": "mandi_wajib",
+      "category": "Thaharah",
+      "title": "Tata Cara Mandi Wajib (Janabah)",
+      "subtitle": "Menghilangkan hadas besar sesuai tuntunan syariat",
+      "summary": "Rukun mandi wajib ada dua: niat dan meratakan air ke seluruh tubuh termasuk pangkal rambut dan lipatan kulit.",
+      "steps": [
+        {
+          "title": "Niat Mandi Wajib",
+          "description": "Niat diucapkan dalam hati bersamaan dengan siraman air pertama ke tubuh.",
+          "arabic": "نَوَيْتُ الْغُسْلَ لِرَفْعِ الْحَدَثِ الْاَكْبَرِ فَرْضًا لِلّٰهِ تَعَالٰى",
+          "latin": "Nawaitul-ghusla liraf'il-ḫadatsil-akbari fardlan lillâhi ta'âlâ.",
+          "translation": "Aku niat mandi untuk menghilangkan hadas besar fardhu karena Allah Ta'ala."
+        },
+        {
+          "title": "Urutan Sunnah Mandi Wajib",
+          "description": "1) Membaca basmalah dan mencuci kedua tangan (3x).\n2) Membersihkan kemaluan dan najis yang menempel di badan.\n3) Berwudhu secara sempurna seperti wudhu sholat.\n4) Menyela-nyela pangkal rambut kepala dengan air hingga basah merata (3x).\n5) Mengguyur seluruh tubuh dimulai dari sisi kanan lalu sisi kiri hingga merata ke seluruh kulit, rambut, dan lipatan tubuh.",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        }
+      ]
+    },
+    {
+      "id": "sholat_5_waktu",
+      "category": "Sholat Wajib",
+      "title": "Niat & Bacaan Sholat 5 Waktu",
+      "subtitle": "Lengkap: Subuh, Dzuhur, Ashar, Maghrib, Isya & seluruh bacaan gerakan",
+      "summary": "Panduan lengkap niat 5 waktu (sendiri/imam/makmum) beserta seluruh bacaan gerakan sholat dari Takbiratul Ihram hingga Salam, termasuk Doa Qunut Subuh.",
+      "steps": [
+        {
+          "title": "Niat Sholat Subuh (2 Rakaat)",
+          "description": "Jika menjadi makmum tambahkan مَأْمُوْمًا (ma'mûman), jika menjadi imam tambahkan إِمَامًا (imâman) sebelum لِلّٰهِ تَعَالٰى.",
+          "arabic": "أُصَلِّيْ فَرْضَ الصُّبْحِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî fardlash-shubḫi rak'ataini mustaqbilal-qiblati adâ'an (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat fardhu Subuh dua rakaat menghadap kiblat tepat waktu (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Niat Sholat Dzuhur (4 Rakaat)",
+          "description": "Dilaksanakan sejak matahari tergelincir ke barat hingga bayangan benda sama panjang.",
+          "arabic": "أُصَلِّيْ فَرْضَ الظُّهْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî fardladh-dhuhri arba'a raka'âtin mustaqbilal-qiblati adâ'an (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat fardhu Dzuhur empat rakaat menghadap kiblat tepat waktu (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Niat Sholat Ashar (4 Rakaat)",
+          "description": "Dilaksanakan sejak berakhirnya waktu Dzuhur hingga terbenam matahari.",
+          "arabic": "أُصَلِّيْ فَرْضَ الْعَصْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî fardlal-'ashri arba'a raka'âtin mustaqbilal-qiblati adâ'an (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat fardhu Ashar empat rakaat menghadap kiblat tepat waktu (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Niat Sholat Maghrib (3 Rakaat)",
+          "description": "Dilaksanakan sejak matahari terbenam hingga hilangnya mega merah di ufuk barat.",
+          "arabic": "أُصَلِّيْ فَرْضَ الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî fardlal-maghribi tsalâtsa raka'âtin mustaqbilal-qiblati adâ'an (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat fardhu Maghrib tiga rakaat menghadap kiblat tepat waktu (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Niat Sholat Isya (4 Rakaat)",
+          "description": "Dilaksanakan sejak hilangnya mega merah hingga terbit fajar shadiq (waktu Subuh).",
+          "arabic": "أُصَلِّيْ فَرْضَ الْعِشَاءِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî fardlal-'isyâ'i arba'a raka'âtin mustaqbilal-qiblati adâ'an (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat fardhu Isya empat rakaat menghadap kiblat tepat waktu (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Takbiratul Ihram & Doa Iftitah",
+          "description": "Berdiri tegak menghadap kiblat, angkat kedua tangan sejajar bahu/telinga sambil membaca اَللّٰهُ أَكْبَرُ (Allâhu Akbar) disertai niat di hati, lalu bersedekap dan membaca Doa Iftitah pada rakaat pertama.",
+          "arabic": "اَللّٰهُ أَكْبَرُ كَبِيْرًا وَالْحَمْدُ لِلّٰهِ كَثِيْرًا وَسُبْحَانَ اللّٰهِ بُكْرَةً وَأَصِيْلًا، إِنِّيْ وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمٰوٰتِ وَالْأَرْضَ حَنِيْفًا مُسْلِمًا وَمَا أَنَا مِنَ الْمُشْرِكِيْنَ، إِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، لَا شَرِيْكَ لَهُ وَبِذٰلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِيْنَ",
+          "latin": "Allâhu akbar kabîrâ wal-ḫamdulillâhi katsîrâ wa subḫânallâhi bukrataw-wa ashîlâ. Innî wajjahtu wajhiya lilladzî fatharas-samâwâti wal-ardla ḫanîfam-muslimaw-wa mâ ana minal-musyrikîn. Inna shalâtî wa nusukî wa maḫyâya wa mamâtî lillâhi rabbil-'âlamîn. Lâ syarîka lahû wa bidzâlika umirtu wa ana minal-muslimîn.",
+          "translation": "Allah Maha Besar dengan sebesar-besarnya, segala puji bagi Allah dengan pujian yang banyak, Maha Suci Allah di waktu pagi dan petang. Sungguh aku hadapkan wajahku kepada Dzat yang menciptakan langit dan bumi dengan lurus dan berserah diri, dan aku bukan termasuk orang musyrik. Sungguh sholatku, ibadahku, hidupku, dan matiku hanyalah untuk Allah Tuhan semesta alam. Tiada sekutu bagi-Nya, demikianlah aku diperintahkan dan aku termasuk orang-orang muslim."
+        },
+        {
+          "title": "Membaca Surah Al-Fatihah & Surat Pendek",
+          "description": "Membaca Surah Al-Fatihah wajib di setiap rakaat. Pada rakaat ke-1 dan ke-2 dilanjutkan membaca surat pendek Al-Qur'an.",
+          "arabic": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۝ الرَّحْمٰنِ الرَّحِيْمِ ۝ مٰلِكِ يَوْمِ الدِّيْنِ ۝ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۝ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝ صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ ۝ اٰمِيْن",
+          "latin": "Bismillâhir-raḫmânir-raḫîm. Al-ḫamdulillâhi rabbil-'âlamîn. Ar-raḫmânir-raḫîm. Mâliki yaumid-dîn. Iyyâka na'budu wa iyyâka nasta'în. Ihdinash-shirâthal-mustaqîm. Shirâthalladzîna an'amta 'alaihim ghairil-maghdlûbi 'alaihim wa ladl-dlâllîn. Âmîn.",
+          "translation": "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah Tuhan semesta alam. Yang Maha Pengasih lagi Maha Penyayang. Pemilik hari pembalasan. Hanya kepada-Mu kami menyembah dan hanya kepada-Mu kami memohon pertolongan. Tunjukilah kami jalan yang lurus, yaitu jalan orang-orang yang telah Engkau beri nikmat, bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat. Kabulkanlah."
+        },
+        {
+          "title": "Ruku' dengan Tuma'ninah",
+          "description": "Membungkuk dengan punggung rata, kedua telapak tangan memegang lutut, lalu membaca tasbih ruku' 3 kali.",
+          "arabic": "سُبْحَانَ رَبِّيَ الْعَظِيْمِ وَبِحَمْدِهِ (٣×)",
+          "latin": "Subḫâna rabbiyal-'adhîmi wa biḫamdih (3x).",
+          "translation": "Maha Suci Tuhanku Yang Maha Agung dan dengan memuji-Nya (3x)."
+        },
+        {
+          "title": "I'tidal (Bangkit dari Ruku')",
+          "description": "Bangkit berdiri tegak sambil mengangkat kedua tangan membaca سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ (Sami'allâhu liman ḫamidah), lalu membaca doa i'tidal.",
+          "arabic": "رَبَّنَا لَكَ الْحَمْدُ مِلْءُ السَّمٰوٰتِ وَمِلْءُ الْأَرْضِ وَمِلْءُ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ",
+          "latin": "Rabbanâ lakal-ḫamdu mil'us-samâwâti wa mil'ul-ardli wa mil'u mâ syi'ta min syai'in ba'du.",
+          "translation": "Ya Tuhan kami, bagi-Mu segala puji sepenuh langit, sepenuh bumi, dan sepenuh segala sesuatu yang Engkau kehendaki setelahnya."
+        },
+        {
+          "title": "Doa Qunut (Khusus Rakaat ke-2 Sholat Subuh)",
+          "description": "Dibaca setelah i'tidal pada rakaat kedua sholat Subuh sambil mengangkat kedua tangan. Jika menjadi imam, ubah dhamir نِيْ (nî) menjadi نَا (nâ).",
+          "arabic": "اَللّٰهُمَّ اهْدِنِيْ فِيْمَنْ هَدَيْتَ، وَعَافِنِيْ فِيْمَنْ عَافَيْتَ، وَتَوَلَّنِيْ فِيْمَنْ تَوَلَّيْتَ، وَبَارِكْ لِيْ فِيْمَا أَعْطَيْتَ، وَقِنِيْ شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِيْ وَلَا يُقْضٰى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلٰى مَا قَضَيْتَ، وَأَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ، وَصَلَّى اللّٰهُ عَلٰى سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلٰى اٰلِهِ وَصَحْبِهِ وَسَلَّمَ",
+          "latin": "Allâhummahdinî fîman hadait, wa 'âfinî fîman 'âfait, wa tawallanî fîman tawallait, wa bârik lî fîmâ a'thait, wa qinî syarra mâ qadlait, fa innaka taqdlî wa lâ yuqdlâ 'alaik, wa innahû lâ yadzillu maw-wâlait, wa lâ ya'izzu man 'âdait, tabârakta rabbanâ wa ta'âlait, falakal-ḫamdu 'alâ mâ qadlait, wa astaghfiruka wa atûbu ilaik, wa shallallâhu 'alâ sayyidinâ Muḫammadinin-nabiyyil-ummiyyi wa 'alâ âlihî wa shaḫbihî wa sallam.",
+          "translation": "Ya Allah, berilah aku petunjuk sebagaimana orang yang Engkau beri petunjuk, berilah aku kesehatan sebagaimana orang yang Engkau beri kesehatan, pimpinlah aku sebagaimana orang yang Engkau pimpin, berkahilah apa yang Engkau karuniakan kepadaku, dan lindungilah aku dari keburukan yang Engkau tetapkan. Sesungguhnya Engkau yang menetapkan dan tidak ada yang menetapkan atas-Mu. Tidak akan hina orang yang Engkau pimpin dan tidak akan mulia orang yang Engkau musuhi. Maha Berkah dan Maha Tinggi Engkau wahai Tuhan kami. Bagi-Mu segala puji atas ketetapan-Mu, aku memohon ampun dan bertaubat kepada-Mu. Semoga shalawat dan salam tercurah kepada Nabi Muhammad, keluarga, dan sahabatnya."
+        },
+        {
+          "title": "Sujud dengan Tuma'ninah",
+          "description": "Sujud dengan menempelkan 7 anggota sujud (dahi beserta hidung, kedua telapak tangan, kedua lutut, dan ujung jari kedua kaki), lalu membaca tasbih sujud 3 kali.",
+          "arabic": "سُبْحَانَ رَبِّيَ الْأَعْلٰى وَبِحَمْدِهِ (٣×)",
+          "latin": "Subḫâna rabbiyal-a'lâ wa biḫamdih (3x).",
+          "translation": "Maha Suci Tuhanku Yang Maha Tinggi dan dengan memuji-Nya (3x)."
+        },
+        {
+          "title": "Duduk di Antara Dua Sujud (Iftirasy)",
+          "description": "Duduk tenang di antara dua sujud sambil membaca doa berikut.",
+          "arabic": "رَبِّ اغْفِرْ لِيْ وَارْحَمْنِيْ وَاجْبُرْنِيْ وَارْفَعْنِيْ وَارْزُقْنِيْ وَاهْدِنِيْ وَعَافِنِيْ وَاعْفُ عَنِّيْ",
+          "latin": "Rabbighfir lî warḫamnî wajburnî warfa'nî warzuqnî wahdinî wa 'âfinî wa'fu 'annî.",
+          "translation": "Ya Tuhanku, ampunilah aku, rahmatilah aku, cukupilah kekuranganku, angkatlah derajatku, berilah aku rezeki, tunjukilah aku, sehatkanlah aku, dan maafkanlah aku."
+        },
+        {
+          "title": "Tasyahud Awal & Tasyahud Akhir (Tahiyat)",
+          "description": "Pada Tasyahud Awal (rakaat ke-2 sholat 3/4 rakaat) membaca sampai Shalawat Nabi. Pada Tasyahud Akhir (duduk tawarruk) menyempurnakan dengan Shalawat Ibrahimiyah.",
+          "arabic": "اَلتَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ، اَلسَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ، اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلٰى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلٰى اٰلِ سَيِّدِنَا إِبْرَاهِيْمَ، وَبَارِكْ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلٰى اٰلِ سَيِّدِنَا إِبْرَاهِيْمَ، فِي الْعَالَمِيْنَ إِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+          "latin": "At-taḫiyyâtul-mubârakâtush-shalawâtuth-thayyibâtu lillâh. As-salâmu 'alaika ayyuhan-nabiyyu wa raḫmatullâhi wa barakâtuh. As-salâmu 'alainâ wa 'alâ 'ibâdillâhish-shâliḫîn. Asyhadu allâ ilâha illallâh wa asyhadu anna Muḫammadar-rasûlullâh. Allâhumma shalli 'alâ sayyidinâ Muḫammad wa 'alâ âli sayyidinâ Muḫammad, kamâ shallaita 'alâ sayyidinâ Ibrâhîm wa 'alâ âli sayyidinâ Ibrâhîm, wa bârik 'alâ sayyidinâ Muḫammad wa 'alâ âli sayyidinâ Muḫammad, kamâ bârakta 'alâ sayyidinâ Ibrâhîm wa 'alâ âli sayyidinâ Ibrâhîm, fil-'âlamîna innaka ḫamîdum-majîd.",
+          "translation": "Segala penghormatan yang penuh berkah, shalawat, dan kebaikan hanyalah milik Allah. Semoga kesejahteraan, rahmat Allah, dan berkah-Nya tercurah kepadamu wahai Nabi. Semoga kesejahteraan tercurah kepada kami dan hamba-hamba Allah yang shalih. Aku bersaksi tiada Tuhan selain Allah dan Nabi Muhammad utusan Allah. Ya Allah, limpahkan shalawat dan keberkahan kepada Nabi Muhammad beserta keluarganya sebagaimana Engkau limpahkan kepada Nabi Ibrahim beserta keluarganya. Di seluruh alam, sesungguhnya Engkau Maha Terpuji lagi Maha Mulia."
+        },
+        {
+          "title": "Doa Sebelum Salam & Salam",
+          "description": "Disunnahkan membaca doa perlindungan dari empat fitnah sebelum salam, kemudian menoleh ke kanan dan ke kiri sambil mengucapkan salam.",
+          "arabic": "اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيْحِ الدَّجَّالِ.\nالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ",
+          "latin": "Allâhumma innî a'ûdzu bika min 'adzâbi jahannam, wa min 'adzâbil-qabri, wa min fitnatil-maḫyâ wal-mamât, wa min syarri fitnatil-masîḫid-dajjâl.\nAs-salâmu 'alaikum wa raḫmatullâh.",
+          "translation": "Ya Allah, aku berlindung kepada-Mu dari siksa neraka Jahannam, dari siksa kubur, dari fitnah kehidupan dan kematian, serta dari keburukan fitnah Al-Masih Dajjal.\nSemoga keselamatan dan rahmat Allah tercurah atas kalian."
+        }
+      ]
+    },
+    {
+      "id": "sholat_jumat",
+      "category": "Sholat Wajib",
+      "title": "Panduan Sholat Jumat",
+      "subtitle": "Niat, adab Jumat, dan pelaksanaan 2 rakaat berjamaah",
+      "summary": "Wajib bagi muslim laki-laki mukim yang memenuhi syarat, dilaksanakan 2 rakaat secara berjamaah pada waktu Dzuhur didahului dua khutbah.",
+      "steps": [
+        {
+          "title": "Sunnah Sebelum Sholat Jumat",
+          "description": "Disunnahkan mandi Jumat, memakai pakaian terbaik (diutamakan putih), memakai wewangian, memotong kuku, memperbanyak shalawat & membaca Surah Al-Kahfi, datang lebih awal, dan melaksanakan sholat Tahiyatul Masjid.",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        },
+        {
+          "title": "Mendengarkan Dua Khutbah Jumat",
+          "description": "Saat khatib menyampaikan dua khutbah, jamaah wajib mendengarkan dengan khusyuk dan tidak berbicara atau bermain ponsel agar pahala Jumat tidak sia-sia.",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        },
+        {
+          "title": "Niat Sholat Jumat (2 Rakaat)",
+          "description": "Setelah iqamah, berdiri lurus merapatkan shaf dan berniat sholat Jumat 2 rakaat berjamaah.",
+          "arabic": "أُصَلِّيْ فَرْضَ الْجُمُعَةِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً مَأْمُوْمًا لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî fardlal-jumu'ati rak'ataini mustaqbilal-qiblati adâ'an ma'mûman lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat fardhu Jumat dua rakaat menghadap kiblat tepat waktu sebagai makmum karena Allah Ta'ala."
+        }
+      ]
+    },
+    {
+      "id": "jamak_qashar",
+      "category": "Sholat Wajib",
+      "title": "Sholat Jamak & Qashar (Musafir)",
+      "subtitle": "Panduan menggabung & meringkas sholat saat perjalanan jauh",
+      "summary": "Rukhshah (keringanan) bagi musafir dengan jarak perjalanan minimal ±82 km dan bukan perjalanan maksiat. Hanya Dzuhur, Ashar, dan Isya yang boleh diqashar (jadi 2 rakaat); Maghrib tetap 3 rakaat dan Subuh tidak boleh dijamak/diqashar.",
+      "steps": [
+        {
+          "title": "Ketentuan Jamak Taqdim & Jamak Ta'khir",
+          "description": "• Jamak Taqdim: Menggabungkan dua sholat di waktu sholat pertama (Dzuhur+Ashar di waktu Dzuhur; Maghrib+Isya di waktu Maghrib). Wajib tertib (sholat pertama dulu), niat jamak di sholat pertama, dan berkesinambungan (muwalat).\n• Jamak Ta'khir: Menggabungkan dua sholat di waktu sholat kedua (Dzuhur+Ashar di waktu Ashar; Maghrib+Isya di waktu Isya). Wajib berniat jamak ta'khir sejak masih berada di waktu sholat pertama.",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        },
+        {
+          "title": "Niat Jamak Taqdim & Qashar (Dzuhur + Ashar)",
+          "description": "Lakukan sholat Dzuhur 2 rakaat terlebih dahulu, salam, lalu langsung berdiri untuk sholat Ashar 2 rakaat.",
+          "arabic": "أُصَلِّيْ فَرْضَ الظُّهْرِ رَكْعَتَيْنِ قَصْرًا مَجْمُوْعًا إِلَيْهِ الْعَصْرُ جَمْعَ تَقْدِيْمٍ لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî fardladh-dhuhri rak'ataini qashran majmû'an ilaihil-'ashru jam'a taqdîmin lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat fardhu Dzuhur dua rakaat secara qashar digabungkan dengan Ashar dengan jamak taqdim karena Allah Ta'ala."
+        },
+        {
+          "title": "Niat Jamak Ta'khir & Qashar (Dzuhur + Ashar)",
+          "description": "Dilaksanakan di waktu Ashar, masing-masing 2 rakaat (jika tanpa qashar tetap 4 rakaat).",
+          "arabic": "أُصَلِّيْ فَرْضَ الظُّهْرِ رَكْعَتَيْنِ قَصْرًا مَجْمُوْعًا إِلَى الْعَصْرِ جَمْعَ تَأْخِيْرٍ لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî fardladh-dhuhri rak'ataini qashran majmû'an ilal-'ashri jam'a ta'khîrin lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat fardhu Dzuhur dua rakaat secara qashar digabungkan ke waktu Ashar dengan jamak ta'khir karena Allah Ta'ala."
+        },
+        {
+          "title": "Niat Jamak Taqdim Maghrib (3) & Isya Qashar (2)",
+          "description": "Sholat Maghrib tetap 3 rakaat, salam, lalu langsung sholat Isya 2 rakaat (qashar) atau 4 rakaat (tanpa qashar).",
+          "arabic": "أُصَلِّيْ فَرْضَ الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ مَجْمُوْعًا إِلَيْهِ الْعِشَاءُ جَمْعَ تَقْدِيْمٍ لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî fardlal-maghribi tsalâtsa raka'âtin majmû'an ilaihil-'isyâ'u jam'a taqdîmin lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat fardhu Maghrib tiga rakaat digabungkan dengan Isya secara jamak taqdim karena Allah Ta'ala."
+        }
+      ]
+    },
+    {
+      "id": "sujud_sahwi",
+      "category": "Sholat Wajib",
+      "title": "Sujud Sahwi, Tilawah & Syukur",
+      "subtitle": "Panduan sujud saat lupa dalam sholat, ayat sajdah, dan bersyukur",
+      "summary": "Sujud Sahwi dilakukan 2 kali sebelum salam saat lupa sunnah ab'adh (seperti Tasyahud Awal atau Qunut), ragu jumlah rakaat, atau kelebihan gerakan karena lupa.",
+      "steps": [
+        {
+          "title": "Sujud Sahwi (2x Sujud Sebelum Salam)",
+          "description": "Setelah selesai Tasyahud Akhir sebelum salam, bertakbir lalu sujud sambil membaca bacaan berikut (3x), duduk sejenak, sujud lagi (3x), lalu duduk dan salam.",
+          "arabic": "سُبْحَانَ مَنْ لَا يَنَامُ وَلَا يَسْهُوْ (٣×)",
+          "latin": "Subḫâna man lâ yanâmu wa lâ yashû (3x).",
+          "translation": "Maha Suci Dzat yang tidak pernah tidur dan tidak pernah lupa (3x)."
+        },
+        {
+          "title": "Sujud Tilawah (Saat Membaca/Mendengar Ayat Sajdah)",
+          "description": "Dilakukan 1 kali sujud (baik di dalam maupun di luar sholat) ketika membaca atau mendengar ayat sajdah, lalu membaca doa berikut.",
+          "arabic": "سَجَدَ وَجْهِيَ لِلَّذِيْ خَلَقَهُ وَصَوَّرَهُ وَشَقَّ سَمْعَهُ وَبَصَرَهُ بِحَوْلِهِ وَقُوَّتِهِ، فَتَبَارَكَ اللّٰهُ أَحْسَنُ الْخَالِقِيْنَ",
+          "latin": "Sajada wajhiya lilladzî khalaqahû wa shawwarahû wa syaqqa sam'ahû wa basharahû biḫaulihî wa quwwatihî, fatabârakallâhu aḫsanul-khâliqîn.",
+          "translation": "Wajahku bersujud kepada Dzat yang menciptakannya, membentuk rupanya, dan membuka pendengaran serta penglihatannya dengan daya dan kekuatan-Nya. Maha Suci Allah sebaik-baik Pencipta."
+        },
+        {
+          "title": "Sujud Syukur (Di Luar Sholat)",
+          "description": "Dilakukan 1 kali sujud menghadap kiblat dalam keadaan suci ketika mendapat nikmat besar atau terhindar dari musibah, disertai pujian dan syukur kepada Allah.",
+          "arabic": "سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ، رَبِّ أَوْزِعْنِيْ أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِيْ أَنْعَمْتَ عَلَيَّ وَعَلٰى وَالِدَيَّ",
+          "latin": "Subḫânallâhi wal-ḫamdulillâhi wa lâ ilâha illallâhu wallâhu akbar. Rabbi auzi'nî an asykura ni'matakallatî an'amta 'alayya wa 'alâ wâlidayya.",
+          "translation": "Maha Suci Allah, segala puji bagi Allah, tiada Tuhan selain Allah, Allah Maha Besar. Ya Tuhanku, berilah aku ilham untuk mensyukuri nikmat-Mu yang telah Engkau anugerahkan kepadaku dan kedua orang tuaku."
+        }
+      ]
+    },
+    {
+      "id": "idul_fitri",
+      "category": "Hari Raya & Jenazah",
+      "title": "Panduan Sholat Idul Fitri",
+      "subtitle": "Niat, 7x & 5x takbir zawaid, bacaan tasbih, dan sunnah hari raya",
+      "summary": "Hukumnya sunnah muakkadah (sangat dianjurkan), dilaksanakan 2 rakaat berjamaah pada pagi 1 Syawal tanpa adzan dan iqamah, dilanjutkan 2 khutbah.",
+      "steps": [
+        {
+          "title": "Sunnah Sebelum Sholat Idul Fitri",
+          "description": "1) Mandi sunnah hari raya dan memakai pakaian terbaik serta wewangian.\n2) Makan terlebih dahulu (disunnahkan kurma dalam jumlah ganjil) sebelum berangkat sholat.\n3) Memperbanyak takbir sejak malam 1 Syawal hingga imam memulai sholat.\n4) Menempuh jalan pulang yang berbeda dari jalan berangkat.",
+          "arabic": "اَللّٰهُ أَكْبَرُ اَللّٰهُ أَكْبَرُ اَللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ وَلِلّٰهِ الْحَمْدُ",
+          "latin": "Allâhu akbar, Allâhu akbar, Allâhu akbar, lâ ilâha illallâhu wallâhu akbar, Allâhu akbar wa lillâhil-ḫamd.",
+          "translation": "Allah Maha Besar (3x), tiada Tuhan selain Allah dan Allah Maha Besar, Allah Maha Besar dan bagi-Nya segala puji."
+        },
+        {
+          "title": "Niat Sholat Idul Fitri (2 Rakaat)",
+          "description": "Dilaksanakan tanpa adzan & iqamah (cukup seruan 'Ash-shalâtu jâmi'ah').",
+          "arabic": "أُصَلِّيْ سُنَّةً لِعِيْدِ الْفِطْرِ رَكْعَتَيْنِ (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatan li'îdil-fithri rak'ataini (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah Idul Fitri dua rakaat (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Rakaat 1: Takbir 7 Kali & Bacaan Sela Takbir",
+          "description": "Setelah Takbiratul Ihram dan Doa Iftitah, bertakbir tambahan 7 kali (sambil mengangkat tangan). Di antara tiap takbir membaca tasbih berikut, lalu dilanjutkan Al-Fatihah dan surat (disunnahkan Al-A'la atau Qaf), ruku', i'tidal, dan sujud seperti biasa.",
+          "arabic": "سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ",
+          "latin": "Subḫânallâhi wal-ḫamdulillâhi wa lâ ilâha illallâhu wallâhu akbar.",
+          "translation": "Maha Suci Allah, segala puji bagi Allah, tiada Tuhan selain Allah, dan Allah Maha Besar."
+        },
+        {
+          "title": "Rakaat 2: Takbir 5 Kali, Salam & Khutbah",
+          "description": "Setelah berdiri dari sujud (takbir intiqal), bertakbir tambahan 5 kali sambil membaca tasbih yang sama di setiap sela takbir. Dilanjutkan Al-Fatihah, surat (disunnahkan Al-Ghasyiyah atau Al-Qamar), ruku', sujud, tasyahud akhir, dan salam. Setelah salam, disunnahkan tetap duduk mendengarkan 2 khutbah Idul Fitri.",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        }
+      ]
+    },
+    {
+      "id": "idul_adha",
+      "category": "Hari Raya & Jenazah",
+      "title": "Panduan Sholat Idul Adha",
+      "subtitle": "Niat, 7x & 5x takbir zawaid, sunnah qurban, dan hari tasyrik",
+      "summary": "Hukumnya sunnah muakkadah, dilaksanakan 2 rakaat berjamaah pada pagi 10 Dzulhijjah. Berbeda dengan Idul Fitri, disunnahkan tidak makan sebelum sholat agar bisa menikmati hidangan setelah sholat/qurban.",
+      "steps": [
+        {
+          "title": "Sunnah Sebelum Sholat Idul Adha",
+          "description": "1) Mandi sunnah Idul Adha, berpakaian rapi/terbaik, dan memakai wewangian.\n2) Disunnahkan menahan makan hingga selesai melaksanakan sholat Idul Adha.\n3) Memperbanyak takbir mulai Subuh 9 Dzulhijjah (Hari Arafah) hingga Ashar 13 Dzulhijjah (akhir Hari Tasyrik).",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        },
+        {
+          "title": "Niat Sholat Idul Adha (2 Rakaat)",
+          "description": "Berdiri tegak menghadap kiblat tanpa adzan & iqamah.",
+          "arabic": "أُصَلِّيْ سُنَّةً لِعِيْدِ الْأَضْحٰى رَكْعَتَيْنِ (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatan li'îdil-adlhâ rak'ataini (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah Idul Adha dua rakaat (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Rakaat 1: Takbir 7 Kali & Tasbih Sela Takbir",
+          "description": "Setelah Takbiratul Ihram dan Doa Iftitah, bertakbir tambahan 7 kali sambil membaca tasbih berikut di antara setiap takbir, lalu membaca Al-Fatihah dan surat (disunnahkan Al-A'la), ruku', i'tidal, dan sujud.",
+          "arabic": "سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ",
+          "latin": "Subḫânallâhi wal-ḫamdulillâhi wa lâ ilâha illallâhu wallâhu akbar.",
+          "translation": "Maha Suci Allah, segala puji bagi Allah, tiada Tuhan selain Allah, dan Allah Maha Besar."
+        },
+        {
+          "title": "Rakaat 2: Takbir 5 Kali, Salam, Khutbah & Qurban",
+          "description": "Pada rakaat kedua setelah berdiri tegak, bertakbir tambahan 5 kali sambil membaca tasbih di sela takbir, lalu membaca Al-Fatihah dan surat (disunnahkan Al-Ghasyiyah), hingga tasyahud akhir dan salam. Kemudian mendengarkan 2 khutbah Idul Adha dan menyembelih hewan qurban bagi yang berkemampuan.",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        }
+      ]
+    },
+    {
+      "id": "sholat_jenazah",
+      "category": "Hari Raya & Jenazah",
+      "title": "Panduan Sholat Jenazah (4 Takbir)",
+      "subtitle": "Lengkap: niat jenazah laki-laki & perempuan, serta bacaan 4 takbir",
+      "summary": "Hukumnya fardhu kifayah. Dilaksanakan dalam posisi berdiri dengan 4 kali takbir tanpa ruku' dan tanpa sujud. Imam berdiri sejajar kepala jenazah laki-laki, atau sejajar pinggang jenazah perempuan.",
+      "steps": [
+        {
+          "title": "Niat Sholat Jenazah Laki-Laki",
+          "description": "Niat dalam hati bersamaan dengan Takbir pertama (Takbiratul Ihram).",
+          "arabic": "أُصَلِّيْ عَلٰى هٰذَا الْمَيِّتِ أَرْبَعَ تَكْبِيْرَاتٍ فَرْضَ كِفَايَةٍ (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî 'alâ hâdzal-mayyiti arba'a takbîrâtin fardla kifâyatin (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat mensholati jenazah laki-laki ini empat takbir fardhu kifayah (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Niat Sholat Jenazah Perempuan",
+          "description": "Jika jenazah perempuan, gunakan lafaz هٰذِهِ الْمَيِّتَةِ (hâdzihil-mayyitati).",
+          "arabic": "أُصَلِّيْ عَلٰى هٰذِهِ الْمَيِّتَةِ أَرْبَعَ تَكْبِيْرَاتٍ فَرْضَ كِفَايَةٍ (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî 'alâ hâdzihil-mayyitati arba'a takbîrâtin fardla kifâyatin (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat mensholati jenazah perempuan ini empat takbir fardhu kifayah (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Takbir Pertama: Membaca Surah Al-Fatihah",
+          "description": "Setelah Takbiratul Ihram (Allâhu Akbar), langsung membaca Surah Al-Fatihah secara sirr (pelan) tanpa Doa Iftitah dan tanpa surat pendek.",
+          "arabic": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ... (hingga akhir Al-Fatihah)",
+          "latin": "Bismillâhir-raḫmânir-raḫîm. Al-ḫamdulillâhi rabbil-'âlamîn... (hingga waladl-dlâllîn, âmîn).",
+          "translation": "Membaca Surah Al-Fatihah secara lengkap."
+        },
+        {
+          "title": "Takbir Kedua: Membaca Shalawat Nabi",
+          "description": "Bertakbir kedua (Allâhu Akbar), lalu membaca shalawat kepada Nabi Muhammad SAW (paling utama Shalawat Ibrahimiyah).",
+          "arabic": "اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلٰى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلٰى اٰلِ سَيِّدِنَا إِبْرَاهِيْمَ، وَبَارِكْ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلٰى اٰلِ سَيِّدِنَا إِبْرَاهِيْمَ، فِي الْعَالَمِيْنَ إِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+          "latin": "Allâhumma shalli 'alâ sayyidinâ Muḫammad wa 'alâ âli sayyidinâ Muḫammad, kamâ shallaita 'alâ sayyidinâ Ibrâhîm wa 'alâ âli sayyidinâ Ibrâhîm, wa bârik 'alâ sayyidinâ Muḫammad wa 'alâ âli sayyidinâ Muḫammad, kamâ bârakta 'alâ sayyidinâ Ibrâhîm wa 'alâ âli sayyidinâ Ibrâhîm, fil-'âlamîna innaka ḫamîdum-majîd.",
+          "translation": "Ya Allah, limpahkan shalawat dan keberkahan kepada junjungan kami Nabi Muhammad dan keluarganya sebagaimana Engkau limpahkan kepada Nabi Ibrahim dan keluarganya. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia."
+        },
+        {
+          "title": "Takbir Ketiga: Doa Khusus untuk Jenazah",
+          "description": "Bertakbir ketiga (Allâhu Akbar). Untuk jenazah laki-laki pakai هُ (hu), untuk jenazah perempuan ubah menjadi هَا (hâ).",
+          "arabic": "اَللّٰهُمَّ اغْفِرْ لَهُ (لَهَا) وَارْحَمْهُ (وَارْحَمْهَا) وَعَافِهِ (وَعَافِهَا) وَاعْفُ عَنْهُ (عَنْهَا)",
+          "latin": "Allâhummaghfir lahû (lahâ) warḫamhu (warḫamhâ) wa 'âfihî (wa 'âfihâ) wa'fu 'anhu ('anhâ).",
+          "translation": "Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia, dan maafkanlah kesalahannya."
+        },
+        {
+          "title": "Takbir Keempat: Doa Penutup & Salam",
+          "description": "Bertakbir keempat (Allâhu Akbar), membaca doa berikut (ubah هُ menjadi هَا untuk jenazah perempuan), lalu salam ke kanan dan ke kiri.",
+          "arabic": "اَللّٰهُمَّ لَا تَحْرِمْنَا أَجْرَهُ (أَجْرَهَا) وَلَا تَفْتِنَّا بَعْدَهُ (بَعْدَهَا) وَاغْفِرْ لَنَا وَلَهُ (وَلَهَا).\nالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ",
+          "latin": "Allâhumma lâ taḫrimnâ ajrahû (ajrahâ) wa lâ taftinnâ ba'dahû (ba'dahâ) waghfir lanâ wa lahû (wa lahâ).\nAs-salâmu 'alaikum wa raḫmatullâh.",
+          "translation": "Ya Allah, janganlah Engkau halangi pahala kami atas musibah ini, janganlah Engkau beri kami fitnah sepeninggalnya, serta ampunilah kami dan dia.\nSemoga keselamatan dan rahmat Allah tercurah atas kalian."
+        }
+      ]
+    },
+    {
+      "id": "sholat_gerhana",
+      "category": "Hari Raya & Jenazah",
+      "title": "Sholat Gerhana (Kusuf & Khusuf)",
+      "subtitle": "Gerhana Matahari (Kusuf) & Gerhana Bulan (Khusuf)",
+      "summary": "Sunnah muakkadah 2 rakaat saat terjadi gerhana. Keunikannya: setiap rakaat terdiri dari 2 kali berdiri (2x baca Al-Fatihah & surat) dan 2 kali ruku', dilanjutkan 2 khutbah.",
+      "steps": [
+        {
+          "title": "Niat Sholat Gerhana Matahari (Kusuf) / Bulan (Khusuf)",
+          "description": "Untuk gerhana matahari pakai كُسُوْفِ الشَّمْسِ (kusûfisy-syamsi), untuk gerhana bulan pakai خُسُوْفِ الْقَمَرِ (khusûfil-qamari).",
+          "arabic": "أُصَلِّيْ سُنَّةً لِكُسُوْفِ الشَّمْسِ (لِخُسُوْفِ الْقَمَرِ) رَكْعَتَيْنِ (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatan likusûfisy-syamsi (likhusûfil-qamari) rak'ataini (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah gerhana matahari (gerhana bulan) dua rakaat (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Tata Cara 2 Rakaat dengan 4 Ruku'",
+          "description": "1) Rakaat 1: Takbiratul Ihram → Al-Fatihah + Surat → Ruku' ke-1 → I'tidal → (langsung baca lagi) Al-Fatihah + Surat → Ruku' ke-2 → I'tidal → Sujud 2x seperti biasa.\n2) Rakaat 2: Sama persis seperti rakaat 1 (2x Al-Fatihah & 2x ruku'), kemudian sujud 2x, tasyahud akhir, dan salam.\n3) Setelah sholat berjamaah, khatib menyampaikan 2 khutbah berisi anjuran taubat, dzikir, doa, dan sedekah.",
+          "arabic": "",
+          "latin": "",
+          "translation": ""
+        }
+      ]
+    },
+    {
+      "id": "sholat_istisqa",
+      "category": "Hari Raya & Jenazah",
+      "title": "Sholat Istisqa (Memohon Hujan)",
+      "subtitle": "Sholat sunnah 2 rakaat saat kemarau panjang",
+      "summary": "Sunnah muakkadah 2 rakaat di tanah lapang untuk memohon turunnya hujan. Didahului anjuran puasa 3 hari, bertaubat, dan memperbanyak istighfar.",
+      "steps": [
+        {
+          "title": "Niat Sholat Istisqa (2 Rakaat)",
+          "description": "Tata cara sholatnya seperti sholat hari raya (7x takbir di rakaat pertama dan 5x takbir di rakaat kedua), kemudian 2 khutbah yang memperbanyak istighfar.",
+          "arabic": "أُصَلِّيْ سُنَّةَ الْاِسْتِسْقَاءِ رَكْعَتَيْنِ (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatal-istisqâ'i rak'ataini (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah Istisqa dua rakaat (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Doa Memohon Hujan",
+          "description": "Dibaca pada khutbah dan doa setelah sholat dengan penuh harap dan rendah hati.",
+          "arabic": "اَللّٰهُمَّ اسْقِنَا غَيْثًا مُغِيْثًا مَرِيْئًا مَرِيْعًا نَافِعًا غَيْرَ ضَارٍّ عَاجِلًا غَيْرَ اٰجِلٍ",
+          "latin": "Allâhummasqinâ ghaitsam-mughîtsam-marî'am-marî'an nâfi'an ghaira dlârrin 'âjilan ghaira âjil.",
+          "translation": "Ya Allah, turunkanlah kepada kami hujan yang menolong, menyejukkan, menyuburkan, bermanfaat tidak membahayakan, segera dan tidak ditunda."
+        }
+      ]
+    },
+    {
+      "id": "sholat_rawatib",
+      "category": "Sholat Sunnah",
+      "title": "Sholat Sunnah Rawatib",
+      "subtitle": "Sholat Qabliyah (sebelum) & Ba'diyah (sesudah) sholat fardhu",
+      "summary": "Rawatib Muakkad (10–12 rakaat): 2 sebelum Subuh, 2/4 sebelum Dzuhur, 2 sesudah Dzuhur, 2 sesudah Maghrib, dan 2 sesudah Isya.",
+      "steps": [
+        {
+          "title": "Niat Qabliyah Subuh (2 Rakaat)",
+          "description": "Sholat sunnah yang paling utama nilainya (lebih baik dari dunia dan seisinya).",
+          "arabic": "أُصَلِّيْ سُنَّةَ الصُّبْحِ رَكْعَتَيْنِ قَبْلِيَّةً لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatash-shubḫi rak'ataini qabliyyatan lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah qabliyah Subuh dua rakaat karena Allah Ta'ala."
+        },
+        {
+          "title": "Pola Niat Qabliyah & Ba'diyah Lainnya",
+          "description": "Ganti nama sholatnya: الظُّهْرِ (Dzuhur), الْعَصْرِ (Ashar - hanya qabliyah), الْمَغْرِبِ (Maghrib), atau الْعِشَاءِ (Isya); lalu pilih قَبْلِيَّةً (sebelum) atau بَعْدِيَّةً (sesudah).",
+          "arabic": "أُصَلِّيْ سُنَّةَ الظُّهْرِ رَكْعَتَيْنِ قَبْلِيَّةً / بَعْدِيَّةً لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatadh-dhuhri rak'ataini qabliyyatan / ba'diyyatan lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah sebelum / sesudah Dzuhur dua rakaat karena Allah Ta'ala."
+        }
+      ]
+    },
+    {
+      "id": "sholat_dhuha",
+      "category": "Sholat Sunnah",
+      "title": "Panduan Sholat Dhuha",
+      "subtitle": "Waktu, niat 2 rakaat, dan Doa Dhuha lengkap",
+      "summary": "Dilaksanakan sejak matahari naik setinggi tombak (±15–20 menit setelah syuruq) hingga menjelang waktu Dzuhur. Minimal 2 rakaat, paling utama 4 hingga 8 rakaat (salam tiap 2 rakaat).",
+      "steps": [
+        {
+          "title": "Niat Sholat Dhuha (2 Rakaat)",
+          "description": "Pada rakaat 1 disunnahkan membaca Surah Asy-Syams dan rakaat 2 Surah Ad-Dhuha (atau Al-Kafirun dan Al-Ikhlas).",
+          "arabic": "أُصَلِّيْ سُنَّةَ الضُّحٰى رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatadl-dluḫâ rak'ataini mustaqbilal-qiblati lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah Dhuha dua rakaat menghadap kiblat karena Allah Ta'ala."
+        },
+        {
+          "title": "Doa Setelah Sholat Dhuha",
+          "description": "Dibaca setelah selesai sholat Dhuha untuk memohon keberkahan dan kelapangan rezeki.",
+          "arabic": "اَللّٰهُمَّ إِنَّ الضُّحَاءَ ضُحَاؤُكَ، وَالْبَهَاءَ بَهَاؤُكَ، وَالْجَمَالَ جَمَالُكَ، وَالْقُوَّةَ قُوَّتُكَ، وَالْقُدْرَةَ قُدْرَتُكَ، وَالْعِصْمَةَ عِصْمَتُكَ. اَللّٰهُمَّ إِنْ كَانَ رِزْقِيْ فِي السَّمَاءِ فَأَنْزِلْهُ، وَإِنْ كَانَ فِي الْأَرْضِ فَأَخْرِجْهُ، وَإِنْ كَانَ مُعَسِّرًا فَيَسِّرْهُ، وَإِنْ كَانَ حَرَامًا فَطَهِّرْهُ، وَإِنْ كَانَ بَعِيْدًا فَقَرِّبْهُ، بِحَقِّ ضُحَائِكَ وَبَهَائِكَ وَجَمَالِكَ وَقُوَّتِكَ وَقُدْرَتِكَ، اٰتِنِيْ مَا اٰتَيْتَ عِبَادَكَ الصَّالِحِيْنَ",
+          "latin": "Allâhumma innadl-dluḫâ'a dluḫâ'uka, wal-bahâ'a bahâ'uka, wal-jamâla jamâluka, wal-quwwata quwwatuka, wal-qudrata qudratuka, wal-'ishmata 'ishmatuka. Allâhumma in kâna rizqî fis-samâ'i fa anzilhu, wa in kâna fil-ardli fa akhrijhu, wa in kâna mu'assiran fa yassirhu, wa in kâna ḫarâman fa thahhirhu, wa in kâna ba'îdan fa qarribhu, biḫaqqi dluḫâ'ika wa bahâ'ika wa jamâlika wa quwwatika wa qudratika, âtinî mâ âtaita 'ibâdakash-shâliḫîn.",
+          "translation": "Ya Allah, sesungguhnya waktu dhuha adalah waktu dhuha-Mu, keagungan adalah keagungan-Mu, keindahan adalah keindahan-Mu, kekuatan adalah kekuatan-Mu, kekuasaan adalah kekuasaan-Mu, dan penjagaan adalah penjagaan-Mu. Ya Allah, jika rezekiku berada di langit maka turunkanlah, jika di bumi maka keluarkanlah, jika sukar maka mudahkanlah, jika haram maka sucikanlah, dan jika jauh maka dekatkanlah. Dengan hak waktu dhuha, keagungan, keindahan, kekuatan, dan kekuasaan-Mu, datangkanlah kepadaku apa yang Engkau datangkan kepada hamba-hamba-Mu yang shalih."
+        }
+      ]
+    },
+    {
+      "id": "sholat_tahajud",
+      "category": "Sholat Sunnah",
+      "title": "Panduan Sholat Tahajud",
+      "subtitle": "Sholat malam setelah tidur beserta Doa Tahajud lengkap",
+      "summary": "Dilaksanakan pada malam hari setelah bangun tidur (paling utama di sepertiga malam terakhir). Minimal 2 rakaat tanpa batas maksimal, salam setiap 2 rakaat, dan ditutup dengan sholat Witir.",
+      "steps": [
+        {
+          "title": "Niat Sholat Tahajud (2 Rakaat)",
+          "description": "Berdiri dengan khusyuk setelah berwudhu dari bangun tidur.",
+          "arabic": "أُصَلِّيْ سُنَّةَ التَّهَجُّدِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatat-tahajjudi rak'ataini mustaqbilal-qiblati lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah Tahajud dua rakaat menghadap kiblat karena Allah Ta'ala."
+        },
+        {
+          "title": "Doa Setelah Sholat Tahajud",
+          "description": "Doa ma'tsur Rasulullah SAW setelah melaksanakan sholat Tahajud.",
+          "arabic": "اَللّٰهُمَّ لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمٰوٰتِ وَالْأَرْضِ وَمَنْ فِيْهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ نُوْرُ السَّمٰوٰتِ وَالْأَرْضِ وَمَنْ فِيْهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ الْحَقُّ وَوَعْدُكَ الْحَقُّ وَلِقَاؤُكَ حَقٌّ وَقَوْلُكَ حَقٌّ وَالْجَنَّةُ حَقٌّ وَالنَّارُ حَقٌّ وَالنَّبِيُّوْنَ حَقٌّ وَمُحَمَّدٌ ﷺ حَقٌّ وَالسَّاعَةُ حَقٌّ. اَللّٰهُمَّ لَكَ أَسْلَمْتُ وَبِكَ اٰمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَإِلَيْكَ أَنَبْتُ وَبِكَ خَاصَمْتُ وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِيْ مَا قَدَّمْتُ وَمَا أَخَّرْتُ وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ لَا إِلٰهَ إِلَّا أَنْتَ",
+          "latin": "Allâhumma lakal-ḫamdu anta qayyimus-samâwâti wal-ardli wa man fîhinna, wa lakal-ḫamdu anta nûrus-samâwâti wal-ardli wa man fîhinna, wa lakal-ḫamdu antal-ḫaqqu wa wa'dukal-ḫaqqu wa liqâ'uka ḫaqqun wa qauluka ḫaqqun wal-jannatu ḫaqqun wan-nâru ḫaqqun wan-nabiyyûna ḫaqqun wa Muḫammadun shallallâhu 'alaihi wa sallama ḫaqqun was-sâ'atu ḫaqqun. Allâhumma laka aslamtu wa bika âmantu wa 'alaika tawakkaltu wa ilaika anabtu wa bika khâshamtu wa ilaika ḫâkamtu, faghfir lî mâ qaddamtu wa mâ akhkhaltu wa mâ asrartu wa mâ a'lantu, antal-muqaddimu wa antal-mu'akhkhiru lâ ilâha illâ anta.",
+          "translation": "Ya Allah, bagi-Mu segala puji, Engkau penegak langit dan bumi beserta isinya. Bagi-Mu segala puji, Engkau cahaya langit dan bumi beserta isinya. Bagi-Mu segala puji, Engkau Yang Maha Benar, janji-Mu benar, pertemuan dengan-Mu benar, firman-Mu benar, surga benar, neraka benar, para nabi benar, Nabi Muhammad SAW benar, dan hari kiamat benar. Ya Allah, kepada-Mu aku berserah diri, kepada-Mu aku beriman, kepada-Mu aku bertawakal, kepada-Mu aku kembali, karena-Mu aku membela, dan kepada-Mu aku berhukum. Maka ampunilah dosaku yang telah lalu maupun yang akan datang, yang tersembunyi maupun yang terang-terangan. Engkaulah Yang Maha Mendahulukan dan Maha Mengakhirkan, tiada Tuhan selain Engkau."
+        }
+      ]
+    },
+    {
+      "id": "sholat_witir",
+      "category": "Sholat Sunnah",
+      "title": "Panduan Sholat Witir",
+      "subtitle": "Penutup sholat malam berjumlah ganjil (1 atau 3 rakaat)",
+      "summary": "Sunnah muakkadah sebagai penutup sholat malam setelah Isya hingga sebelum Subuh. Umumnya dikerjakan 3 rakaat (2 rakaat salam + 1 rakaat salam) atau 1 rakaat.",
+      "steps": [
+        {
+          "title": "Niat Witir 2 Rakaat (Bagian Pertama)",
+          "description": "Jika mengerjakan 3 rakaat dengan 2 kali salam, awali dengan 2 rakaat berikut.",
+          "arabic": "أُصَلِّيْ سُنَّةً مِنَ الْوِتْرِ رَكْعَتَيْنِ (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatan minal-witri rak'ataini (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah bagian dari Witir dua rakaat (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Niat Witir 1 Rakaat (Penutup)",
+          "description": "Disunnahkan membaca Surah Al-Ikhlas, Al-Falaq, dan An-Nas pada rakaat terakhir.",
+          "arabic": "أُصَلِّيْ سُنَّةَ الْوِتْرِ رَكْعَةً (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatal-witri rak'atan (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah Witir satu rakaat (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Dzikir Setelah Sholat Witir",
+          "description": "Membaca Subḫânal-malikil-quddûs 3 kali (suara agak dipanjangkan di bacaan ketiga) dilanjutkan doa.",
+          "arabic": "سُبْحَانَ الْمَلِكِ الْقُدُّوْسِ (٣×) رَبِّ الْمَلَائِكَةِ وَالرُّوْحِ",
+          "latin": "Subḫânal-malikil-quddûs (3x), rabbil-malâ'ikati war-rûḫ.",
+          "translation": "Maha Suci Allah Raja Yang Maha Suci (3x), Tuhan para malaikat dan Jibril."
+        }
+      ]
+    },
+    {
+      "id": "sholat_tarawih",
+      "category": "Sholat Sunnah",
+      "title": "Panduan Sholat Tarawih",
+      "subtitle": "Niat Tarawih Ramadhan & ringkasan Doa Kamilin",
+      "summary": "Sunnah muakkadah khusus di malam bulan Ramadhan setelah sholat Isya. Dikerjakan 20 rakaat (atau 8 rakaat) dengan salam setiap 2 rakaat, lalu ditutup sholat Witir 3 rakaat.",
+      "steps": [
+        {
+          "title": "Niat Sholat Tarawih (2 Rakaat)",
+          "description": "Dikerjakan setiap 2 rakaat sekali salam, baik berjamaah maupun sendiri.",
+          "arabic": "أُصَلِّيْ سُنَّةَ التَّرَاوِيْحِ رَكْعَتَيْنِ (مَأْمُوْمًا/إِمَامًا) لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatat-tarâwîḫi rak'ataini (ma'mûman/imâman) lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah Tarawih dua rakaat (sebagai makmum/imam) karena Allah Ta'ala."
+        },
+        {
+          "title": "Doa Kamilin (Setelah Selesai Tarawih)",
+          "description": "Salah satu doa yang masyhur dibaca setelah selesai rangkaian sholat Tarawih.",
+          "arabic": "اَللّٰهُمَّ اجْعَلْنَا بِالْإِيْمَانِ كَامِلِيْنَ، وَلِلْفَرَائِضِ مُؤَدِّيْنَ، وَلِلصَّلَاةِ حَافِظِيْنَ، وَلِلزَّكَاةِ فَاعِلِيْنَ، وَلِمَا عِنْدَكَ طَالِبِيْنَ، وَلِعَفْوِكَ رَاجِيْنَ، وَبِالْهُدٰى مُتَمَسِّكِيْنَ، وَعَنِ اللَّغْوِ مُعْرِضِيْنَ، وَفِي الدُّنْيَا زَاهِدِيْنَ، وَفِي الْاٰخِرَةِ رَاغِبِيْنَ، وَبِالْقَضَاءِ رَاضِيْنَ، وَلِلنَّعْمَاءِ شَاكِرِيْنَ، وَعَلَى الْبَلَاءِ صَابِرِيْنَ، وَتَحْتَ لِوَاءِ سَيِّدِنَا مُحَمَّدٍ ﷺ يَوْمَ الْقِيَامَةِ سَائِرِيْنَ، وَإِلَى الْحَوْضِ وَارِدِيْنَ، وَإِلَى الْجَنَّةِ دَاخِلِيْنَ، وَمِنَ النَّارِ نَاجِيْنَ",
+          "latin": "Allâhummaj'alnâ bil-îmâni kâmilîn, wa lil-farâ'idli mu'addîn, wa lish-shalâti ḫâfidhîn, wa liz-zakâti fâ'ilîn, wa limâ 'indaka thâlibîn, wa li'afwika râjîn, wa bil-hudâ mutamassikîn, wa 'anil-laghwi mu'ridlîn, wa fid-dunyâ zâhidîn, wa fil-âkhirati râghibîn, wa bil-qadlâ'i râdlîn, wa lin-na'mâ'i syâkirîn, wa 'alal-balâ'i shâbirîn, wa taḫta liwâ'i sayyidinâ Muḫammadin shallallâhu 'alaihi wa sallama yaumal-qiyâmati sâ'irîn, wa ilal-ḫaudli wâridîn, wa ilal-jannati dâkhilîn, wa minan-nâri nâjîn.",
+          "translation": "Ya Allah, jadikanlah kami orang-orang yang sempurna imannya, menunaikan kewajiban, memelihara sholat, menunaikan zakat, mencari apa yang ada di sisi-Mu, mengharap ampunan-Mu, berpegang teguh pada petunjuk, berpaling dari hal sia-sia, zuhud di dunia, mencintai akhirat, ridha terhadap takdir, bersyukur atas nikmat, sabar atas ujian, berjalan di bawah panji Nabi Muhammad SAW pada hari kiamat, mendatangi telaga beliau, masuk ke dalam surga, dan selamat dari api neraka."
+        }
+      ]
+    },
+    {
+      "id": "sholat_hajat",
+      "category": "Sholat Sunnah",
+      "title": "Panduan Sholat Hajat",
+      "subtitle": "Memohon dikabulkannya keinginan atau kebutuhan mendesak",
+      "summary": "Sholat sunnah 2 rakaat (hingga 12 rakaat) yang dikerjakan ketika memiliki hajat/keinginan penting kepada Allah SWT, dianjurkan pada malam hari.",
+      "steps": [
+        {
+          "title": "Niat Sholat Hajat (2 Rakaat)",
+          "description": "Dikerjakan 2 rakaat seperti sholat sunnah biasa dengan khusyuk.",
+          "arabic": "أُصَلِّيْ سُنَّةَ الْحَاجَةِ رَكْعَتَيْنِ لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatal-ḫâjati rak'ataini lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah Hajat dua rakaat karena Allah Ta'ala."
+        },
+        {
+          "title": "Doa Setelah Sholat Hajat",
+          "description": "Setelah salam, perbanyak istighfar dan shalawat, baca doa berikut, lalu sampaikan hajat secara khusus kepada Allah.",
+          "arabic": "لَا إِلٰهَ إِلَّا اللّٰهُ الْحَلِيْمُ الْكَرِيْمُ، سُبْحَانَ اللّٰهِ رَبِّ الْعَرْشِ الْعَظِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، أَسْأَلُكَ مُوْجِبَاتِ رَحْمَتِكَ وَعَزَائِمَ مَغْفِرَتِكَ وَالْغَنِيْمَةَ مِنْ كُلِّ بِرٍّ وَالسَّلَامَةَ مِنْ كُلِّ إِثْمٍ، لَا تَدَعْ لِيْ ذَنْبًا إِلَّا غَفَرْتَهُ وَلَا هَمًّا إِلَّا فَرَّجْتَهُ وَلَا حَاجَةً هِيَ لَكَ رِضًا إِلَّا قَضَيْتَهَا يَا أَرْحَمَ الرَّاحِمِيْنَ",
+          "latin": "Lâ ilâha illallâhul-ḫalîmul-karîm, subḫânallâhi rabbil-'arsyil-'adhîm, al-ḫamdulillâhi rabbil-'âlamîn. As'aluka mûjibâti raḫmatika wa 'azâ'ima maghfiratika wal-ghanîmata min kulli birrin was-salâmata min kulli itsmin. Lâ tada' lî dzanban illâ ghafartahû wa lâ hamman illâ farrajtahû wa lâ ḫâjatan hiya laka ridlan illâ qadlaitahâ yâ arḫamar-râḫimîn.",
+          "translation": "Tiada Tuhan selain Allah Yang Maha Penyantun lagi Maha Mulia, Maha Suci Allah Tuhan Arsy yang agung, segala puji bagi Allah Tuhan semesta alam. Aku memohon kepada-Mu segala sebab rahmat-Mu, keteguhan ampunan-Mu, keuntungan dari setiap kebaikan, dan keselamatan dari segala dosa. Janganlah Engkau biarkan satu dosa pun padaku kecuali Engkau ampuni, tiada kesusahan kecuali Engkau lapangkan, dan tiada satu hajat pun yang Engkau ridhai kecuali Engkau kabulkan, wahai Dzat Yang Maha Penyayang."
+        }
+      ]
+    },
+    {
+      "id": "sholat_istikharah",
+      "category": "Sholat Sunnah",
+      "title": "Panduan Sholat Istikharah",
+      "subtitle": "Memohon petunjuk pilihan terbaik kepada Allah SWT",
+      "summary": "Sholat sunnah 2 rakaat ketika bimbang menentukan keputusan penting (pekerjaan, jodoh, usaha, dll.) agar Allah mantapkan hati pada pilihan terbaik.",
+      "steps": [
+        {
+          "title": "Niat Sholat Istikharah (2 Rakaat)",
+          "description": "Dikerjakan 2 rakaat selain waktu yang dilarang sholat; sangat utama di malam hari.",
+          "arabic": "أُصَلِّيْ سُنَّةَ الْاِسْتِخَارَةِ رَكْعَتَيْنِ لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatal-istikhârati rak'ataini lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah Istikharah dua rakaat karena Allah Ta'ala."
+        },
+        {
+          "title": "Doa Sholat Istikharah",
+          "description": "Sebutkan perkara yang sedang dimintakan petunjuk ketika sampai pada lafaz هٰذَا الْأَمْرَ (hâdzal-amra).",
+          "arabic": "اَللّٰهُمَّ إِنِّيْ أَسْتَخِيْرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيْمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ وَتَعْلَمُ وَلَا أَعْلَمُ وَأَنْتَ عَلَّامُ الْغُيُوْبِ. اَللّٰهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هٰذَا الْأَمْرَ خَيْرٌ لِيْ فِيْ دِيْنِيْ وَمَعَاشِيْ وَعَاقِبَةِ أَمْرِيْ فَاقْدُرْهُ لِيْ وَيَسِّرْهُ لِيْ ثُمَّ بَارِكْ لِيْ فِيْهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هٰذَا الْأَمْرَ شَرٌّ لِيْ فِيْ دِيْنِيْ وَمَعَاشِيْ وَعَاقِبَةِ أَمْرِيْ فَاصْرِفْهُ عَنِّيْ وَاصْرِفْنِيْ عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِيْ بِهِ",
+          "latin": "Allâhumma innî astakhîruka bi'ilmika wa astaqdiruka biqudratika wa as'aluka min fadllikal-'adhîm, fa innaka taqdiru wa lâ aqdiru wa ta'lamu wa lâ a'lamu wa anta 'allâmul-ghuyûb. Allâhumma in kunta ta'lamu anna hâdzal-amra khairul-lî fî dînî wa ma'âsyî wa 'âqibati amrî faqdurhu lî wa yassirhu lî tsumma bârik lî fîh. Wa in kunta ta'lamu anna hâdzal-amra syarrul-lî fî dînî wa ma'âsyî wa 'âqibati amrî fashrifhu 'annî washrifnî 'anhu waqdur liyal-khaira ḫaitsu kâna tsumma ardlinî bih.",
+          "translation": "Ya Allah, sungguh aku memohon pilihan terbaik dengan ilmu-Mu, memohon kemampuan dengan kekuasaan-Mu, dan memohon karunia-Mu yang agung. Sesungguhnya Engkau Maha Kuasa sedang aku tidak kuasa, Engkau Maha Mengetahui sedang aku tidak tahu, dan Engkau Maha Mengetahui hal ghaib. Ya Allah, jika Engkau mengetahui perkara ini baik bagiku dalam agama, penghidupan, dan akibat urusanku, maka takdirkanlah, mudahkanlah, dan berkahilah untukku. Dan jika Engkau mengetahui perkara ini buruk bagiku dalam agama, penghidupan, dan akibat urusanku, maka jauhkanlah ia dariku dan jauhkanlah aku darinya, lalu takdirkanlah kebaikan bagiku di mana pun berada serta jadikanlah aku ridha dengannya."
+        }
+      ]
+    },
+    {
+      "id": "sholat_taubat",
+      "category": "Sholat Sunnah",
+      "title": "Panduan Sholat Taubat",
+      "subtitle": "Memohon ampunan Allah & Sayyidul Istighfar",
+      "summary": "Sholat sunnah 2 rakaat disertai penyesalan tulus atas dosa, bertekad tidak mengulangi, dan memperbanyak istighfar.",
+      "steps": [
+        {
+          "title": "Niat Sholat Taubat (2 Rakaat)",
+          "description": "Dikerjakan 2 rakaat secara sendiri (munfarid) dengan hati penuh penyesalan dan harap ampunan Allah.",
+          "arabic": "أُصَلِّيْ سُنَّةَ التَّوْبَةِ رَكْعَتَيْنِ لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnatat-taubati rak'ataini lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah Taubat dua rakaat karena Allah Ta'ala."
+        },
+        {
+          "title": "Membaca Sayyidul Istighfar",
+          "description": "Setelah salam, perbanyak istighfar dan baca Sayyidul Istighfar berikut.",
+          "arabic": "اَللّٰهُمَّ أَنْتَ رَبِّيْ لَا إِلٰهَ إِلَّا أَنْتَ، خَلَقْتَنِيْ وَأَنَا عَبْدُكَ وَأَنَا عَلٰى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ فَإِنَّهُ لَا يَغْفِرُ الذُّنُوْبَ إِلَّا أَنْتَ",
+          "latin": "Allâhumma anta rabbî lâ ilâha illâ anta, khalaqtanî wa ana 'abduka wa ana 'alâ 'ahdika wa wa'dika mastatha'tu, a'ûdzu bika min syarri mâ shana'tu, abû'u laka bini'matika 'alayya wa abû'u bidzanbî faghfir lî fa innahû lâ yaghfirudz-dzunûba illâ anta.",
+          "translation": "Ya Allah, Engkau adalah Tuhanku, tiada Tuhan selain Engkau. Engkau menciptakanku dan aku adalah hamba-Mu, aku berada di atas perjanjian dan janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan perbuatanku, aku mengakui nikmat-Mu kepadaku dan aku mengakui dosaku, maka ampunilah aku karena sesungguhnya tiada yang mengampuni dosa selain Engkau."
+        }
+      ]
+    },
+    {
+      "id": "tahiyatul_masjid",
+      "category": "Sholat Sunnah",
+      "title": "Sholat Tahiyatul Masjid",
+      "subtitle": "Penghormatan masjid 2 rakaat sebelum duduk",
+      "summary": "Sholat sunnah 2 rakaat ketika baru masuk masjid sebelum duduk. Jika sudah berniat sholat qabliyah atau fardhu, kesunnahan Tahiyatul Masjid sudah ikut tercapai.",
+      "steps": [
+        {
+          "title": "Doa Masuk Masjid",
+          "description": "Langkahkan kaki kanan terlebih dahulu saat memasuki masjid sambil membaca doa berikut.",
+          "arabic": "اَللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ",
+          "latin": "Allâhummaftaḫ lî abwâba raḫmatik.",
+          "translation": "Ya Allah, bukakanlah bagiku pintu-pintu rahmat-Mu."
+        },
+        {
+          "title": "Niat Sholat Tahiyatul Masjid (2 Rakaat)",
+          "description": "Kerjakan 2 rakaat ringan sebelum duduk di dalam masjid.",
+          "arabic": "أُصَلِّيْ سُنَّةَ تَحِيَّةِ الْمَسْجِدِ رَكْعَتَيْنِ لِلّٰهِ تَعَالٰى",
+          "latin": "Ushallî sunnata taḫiyyatil-masjidi rak'ataini lillâhi ta'âlâ.",
+          "translation": "Aku niat sholat sunnah Tahiyatul Masjid dua rakaat karena Allah Ta'ala."
+        }
+      ]
+    }
+  ]
+}

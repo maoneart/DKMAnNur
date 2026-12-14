@@ -82,6 +82,7 @@ import id.maoneart.dkmannur.maulid.MaulidRatibScreen
 import id.maoneart.dkmannur.kitab.KitabScreen
 import id.maoneart.dkmannur.tasbih.TasbihScreen
 import id.maoneart.dkmannur.wirid.WiridTahlilScreen
+import id.maoneart.dkmannur.panduan.PanduanIbadahScreen
 import id.maoneart.dkmannur.zakat.ZakatCalculatorScreen
 import id.maoneart.dkmannur.infak.InfakScreen
 import id.maoneart.dkmannur.kegiatan.KegiatanScreen
@@ -148,6 +149,7 @@ fun DkmMainScreen() {
     var showMaulidScreen by remember { mutableStateOf(false) }
     var showKitabScreen by remember { mutableStateOf(false) }
     var showWiridScreen by remember { mutableStateOf(false) }
+    var showPanduanScreen by remember { mutableStateOf(false) }
     var showZakatScreen by remember { mutableStateOf(false) }
     var showInfakScreen by remember { mutableStateOf(false) }
     var showMediaShareScreen by remember { mutableStateOf(false) }
@@ -233,6 +235,10 @@ fun DkmMainScreen() {
             "wirid_tahlil" -> {
                 showAllMenusScreen = false
                 showWiridScreen = true
+            }
+            "panduan_ibadah" -> {
+                showAllMenusScreen = false
+                showPanduanScreen = true
             }
             "zakat" -> {
                 showAllMenusScreen = false
@@ -320,6 +326,11 @@ fun DkmMainScreen() {
 
     if (showWiridScreen) {
         WiridTahlilScreen(onBackToHome = { showWiridScreen = false })
+        return
+    }
+
+    if (showPanduanScreen) {
+        PanduanIbadahScreen(onBackToHome = { showPanduanScreen = false })
         return
     }
 

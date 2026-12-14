@@ -103,6 +103,15 @@ object MenuCatalog {
             bgBrush = Brush.linearGradient(listOf(Color(0xFF059669), Color(0xFF047857))),
             accentColor = Color(0xFF047857)
         ),
+        DkmMenuItem(
+            id = "panduan_ibadah",
+            gridLabel = "Panduan\nIbadah",
+            fullTitle = "Panduan Ibadah Praktis",
+            category = MenuCategory.IBADAH,
+            icon = Icons.Rounded.FactCheck,
+            bgBrush = Brush.linearGradient(listOf(Color(0xFF0EA5E9), Color(0xFF0284C7))),
+            accentColor = Color(0xFF0284C7)
+        ),
 
         // Dakwah & Edukasi
         DkmMenuItem(
@@ -205,13 +214,13 @@ object MenuCatalog {
     )
 
     val defaultShortcutIds = listOf(
+        "panduan_ibadah",
         "ratib",
         "maulid",
         "kitab",
         "wirid_tahlil",
         "prayer",
-        "tasbih",
-        "media_share"
+        "tasbih"
     )
 
     fun getById(id: String): DkmMenuItem? = allMenus.find { it.id == id }
