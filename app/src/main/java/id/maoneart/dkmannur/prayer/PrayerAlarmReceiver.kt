@@ -8,6 +8,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
+import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Build
 import androidx.core.app.NotificationCompat
@@ -17,24 +18,47 @@ import java.util.Calendar
 
 object PrayerAdzanPlayer {
     private var mediaPlayer: MediaPlayer? = null
+    private var activeNotifId: Int = 0
+
+    fun isDeviceSilentOrDnd(context: Context): Boolean {
+        val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+        val ringerMode = audioManager?.ringerMode ?: AudioManager.RINGER_MODE_NORMAL
+        if (ringerMode != AudioManager.RINGER_MODE_NORMAL) return true
+
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+        val filter = nm?.currentInterruptionFilter ?: NotificationManager.INTERRUPTION_FILTER_ALL
+        return filter != NotificationManager.INTERRUPTION_FILTER_ALL &&
+            filter != NotificationManager.INTERRUPTION_FILTER_UNKNOWN
+    }
 
     @Synchronized
-    fun start(context: Context, rawResId: Int) {
-        stop()
+    fun start(context: Context, rawResId: Int, notifId: Int = 0) {
+        stop(context)
+        if (isDeviceSilentOrDnd(context)) return
+        val appContext = context.applicationContext
         try {
             val mp = MediaPlayer()
-            val afd = context.resources.openRawResourceFd(rawResId) ?: return
+            val afd = appContext.resources.openRawResourceFd(rawResId) ?: return
             mp.setAudioAttributes(
                 AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ALARM)
+                    .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
                     .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                     .build()
             )
             mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
             afd.close()
+            activeNotifId = notifId
             mp.setOnCompletionListener {
                 synchronized(this) {
-                    if (mediaPlayer === it) mediaPlayer = null
+                    if (mediaPlayer === it) {
+                        mediaPlayer = null
+                        val finishedId = activeNotifId
+                        activeNotifId = 0
+                        if (finishedId != 0) {
+                            val nm = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+                            nm?.cancel(finishedId)
+                        }
+                    }
                     runCatching { it.release() }
                 }
             }
@@ -42,19 +66,25 @@ object PrayerAdzanPlayer {
             mp.start()
             mediaPlayer = mp
         } catch (_: Exception) {
-            stop()
+            stop(appContext)
         }
     }
 
     @Synchronized
-    fun stop() {
+    fun stop(context: Context? = null) {
         val mp = mediaPlayer
         mediaPlayer = null
+        val prevNotifId = activeNotifId
+        activeNotifId = 0
         if (mp != null) {
             runCatching {
                 if (mp.isPlaying) mp.stop()
             }
             runCatching { mp.release() }
+        }
+        if (context != null && prevNotifId != 0) {
+            val nm = context.applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            nm?.cancel(prevNotifId)
         }
     }
 }
@@ -127,7 +157,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (intent.action == ACTION_STOP_ADZAN) {
-            PrayerAdzanPlayer.stop()
+            PrayerAdzanPlayer.stop(context)
             val notifId = intent.getIntExtra("notif_id", 0)
             if (notifId != 0) nm.cancel(notifId) else nm.cancelAll()
             return
@@ -144,6 +174,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 
         if (mode == PrayerNotifyMode.OFF) return
 
+        val isSilent = PrayerAdzanPlayer.isDeviceSilentOrDnd(context)
         val voice = PrayerPreferences.getSelectedAdzanVoice(context)
         val channelId = if (mode == PrayerNotifyMode.ADZAN) {
             "dkm_adzan_player_v2"
@@ -186,14 +217,15 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        val willPlayAdzan = mode == PrayerNotifyMode.ADZAN && !isSilent
         val builder = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_launcher_fg)
             .setContentTitle("Waktu $prayerName Telah Tiba ($prayerTime)")
             .setContentText(
-                if (mode == PrayerNotifyMode.ADZAN) {
-                    "Mengumandangkan ${voice.title} • Ketuk untuk hentikan"
-                } else {
-                    "Mari tunaikan sholat $prayerName tepat waktu."
+                when {
+                    willPlayAdzan -> "Mengumandangkan ${voice.title} • Ketuk untuk hentikan"
+                    mode == PrayerNotifyMode.ADZAN -> "Mode senyap aktif — suara adzan diredam"
+                    else -> "Mari tunaikan sholat $prayerName tepat waktu."
                 }
             )
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -201,14 +233,14 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
             .setContentIntent(openIntent)
             .setDeleteIntent(stopIntent)
 
-        if (mode == PrayerNotifyMode.ADZAN) {
+        if (willPlayAdzan) {
             builder.addAction(0, "Hentikan Adzan", stopIntent)
         }
 
         nm.notify(notifId, builder.build())
 
-        if (mode == PrayerNotifyMode.ADZAN) {
-            PrayerAdzanPlayer.start(context, voice.rawResId)
+        if (willPlayAdzan) {
+            PrayerAdzanPlayer.start(context, voice.rawResId, notifId)
         }
 
         PrayerAlarmScheduler.rescheduleAll(context)
