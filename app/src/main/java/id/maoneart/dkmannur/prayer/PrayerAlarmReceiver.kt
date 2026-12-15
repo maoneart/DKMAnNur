@@ -151,7 +151,7 @@ object PrayerAlarmScheduler {
 
 class PrayerAlarmReceiver : BroadcastReceiver() {
     companion object {
-        const val ACTION_STOP_ADZAN = "id.maoneart.dkmannur.ACTION_STOP_ADZAN"
+        const val ACTION_STOP_ADZAN = "id.maoneart.dkmannur.kotlin.ACTION_STOP_ADZAN"
     }
 
     override fun onReceive(context: Context, intent: Intent) {
